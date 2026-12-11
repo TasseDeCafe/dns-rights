@@ -31,6 +31,14 @@ export const SOURCES = {
     publisher: 'Chambre des représentants',
     url: 'https://petitions.lachambre.be/fr/questions-frequentes',
   },
+  filing: {
+    title: 'Bloquer les sites, pas l’annuaire d’internet : réformer les ordres de blocage DNS',
+    publisher: 'Plateforme des pétitions de la Chambre',
+    // The address shown while the petition is "Soumise"; replace it with the published
+    // address (it will probably gain the petition number), see docs/petition-filing.md.
+    url: 'https://petitions.lachambre.be/fr/petitions/bloquer-les-sites-pas-lannuaire-dinternet-reformer-les-ordres-de-blocage-dns',
+    published: '2026-12-11',
+  },
   torrentfreak: {
     title: 'DNS Resolver Quad9 Will Leave France After Court Orders Piracy Blocking Penalty',
     publisher: 'TorrentFreak',
@@ -54,6 +62,8 @@ export const FACTS = {
   'law-abroad': { source: 'law', checked: '2026-12-11' },
   'platform-login': { source: 'platform', checked: '2026-12-11' },
   'platform-paper': { source: 'platform', checked: '2026-12-11' },
+  'platform-review': { source: 'platform', checked: '2026-12-11' },
+  'petition-filed': { source: 'filing', checked: '2026-12-11' },
   'quad9-france': { source: 'torrentfreak', checked: '2026-12-11' },
 } as const satisfies Record<string, { source: SourceId; checked: string | null }>;
 

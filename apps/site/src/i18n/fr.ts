@@ -32,8 +32,9 @@ export const fr: Dict = {
       { name: 'applications', result: 'ne se chargent pas' },
     ],
     ctaPrelaunch: 'Prévenez-moi à l’ouverture de la pétition',
+    // fact: petition-filed, platform-review
     notePrelaunch:
-      'La pétition n’est pas encore ouverte. Nous vous prévenons dès que vous pouvez signer.',
+      'La pétition a été déposée à la Chambre le 11 décembre 2026. La Chambre vérifie d’abord qu’elle remplit les conditions, en principe en une vingtaine de jours, avant de la publier. Nous vous prévenons dès que vous pouvez signer.',
     ctaLive: 'Signer sur le site de la Chambre',
     // fact: platform-login
     noteLive: 'Vous vous y identifiez avec itsme ou votre eID. Nous ne voyons jamais vos données.',
@@ -142,9 +143,9 @@ export const fr: Dict = {
     title: 'Partager cette page',
     intro:
       'Envoyez-la à ceux qui pourraient utiliser 1.1.1.1. Chaque bouton ouvre votre propre application.',
-    // fact: cf-cutoff
+    // fact: cf-cutoff, petition-filed
     messagePrelaunch:
-      'Le 2 janvier, l’annuaire de Cloudflare (1.1.1.1) disparaît de Belgique : ceux qui l’utilisent ne pourront plus charger sites et applications. Une pétition à la Chambre va demander de changer les règles :',
+      'Le 2 janvier, l’annuaire de Cloudflare (1.1.1.1) disparaît de Belgique : ceux qui l’utilisent ne pourront plus charger sites et applications. Une pétition déposée à la Chambre demande de changer les règles :',
     messageLive: 'Signez la pétition à la Chambre : visez les fautifs, pas l’annuaire d’internet.',
     emailSubject: 'Le 2 janvier, un annuaire d’internet disparaît de Belgique',
     email: 'E-mail',
@@ -288,6 +289,10 @@ export const fr: Dict = {
           'La signature en ligne se fait sur la plateforme de la Chambre, après une identification électronique via CSAM, avec itsme ou un lecteur de carte eID.',
         'platform-paper':
           'Les signatures papier et en ligne peuvent être combinées. La récolte des signatures peut durer jusqu’à deux ans.',
+        'platform-review':
+          'La Chambre vérifie d’abord si une pétition est recevable et ne la publie qu’ensuite. Elle communique sa décision en principe dans les 20 jours environ.',
+        'petition-filed':
+          'Cette pétition a été déposée sur la plateforme de la Chambre le 11 décembre 2026, en français, en néerlandais et en allemand, avec une demande d’audition.',
         'quad9-france':
           'Quad9, un résolveur DNS suisse à but non lucratif, a annoncé qu’il ne servirait plus les utilisateurs en France à partir du 24 novembre 2026, après une décision d’un tribunal parisien demandée par beIN Sports.',
       },

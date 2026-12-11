@@ -34,7 +34,9 @@ export const nl = {
       { name: 'apps', result: 'laden niet' },
     ],
     ctaPrelaunch: 'Laat me weten wanneer de petitie opent',
-    notePrelaunch: 'De petitie is nog niet open. We laten je weten wanneer je kan tekenen.',
+    // fact: petition-filed, platform-review
+    notePrelaunch:
+      'De petitie is op 11 december 2026 bij de Kamer ingediend. De Kamer kijkt eerst na of ze aan de voorwaarden voldoet, in principe binnen een twintigtal dagen, voor ze gepubliceerd wordt. We laten je weten wanneer je kan tekenen.',
     ctaLive: 'Teken op de website van de Kamer',
     // fact: platform-login
     noteLive: 'Je meldt je daar aan met itsme of je eID. Wij zien je gegevens nooit.',
@@ -144,9 +146,9 @@ export const nl = {
   share: {
     title: 'Deel deze pagina',
     intro: 'Stuur ze naar wie 1.1.1.1 zou kunnen gebruiken. Elke knop opent je eigen app.',
-    // fact: cf-cutoff
+    // fact: cf-cutoff, petition-filed
     messagePrelaunch:
-      'Op 2 januari verdwijnt het telefoonboek van Cloudflare (1.1.1.1) uit België: wie het gebruikt, ziet websites en apps niet meer laden. Er komt een petitie aan de Kamer om de regels te veranderen:',
+      'Op 2 januari verdwijnt het telefoonboek van Cloudflare (1.1.1.1) uit België: wie het gebruikt, ziet websites en apps niet meer laden. Een petitie bij de Kamer vraagt om de regels te veranderen:',
     messageLive:
       'Teken de petitie aan de Kamer: pak de overtreders aan, niet het telefoonboek van het internet.',
     emailSubject: 'Op 2 januari verdwijnt een telefoonboek van het internet uit België',
@@ -290,6 +292,10 @@ export const nl = {
           'Online tekenen gebeurt op het platform van de Kamer, na een elektronische aanmelding via CSAM, met itsme of een eID-kaartlezer.',
         'platform-paper':
           'Papieren en online handtekeningen kunnen gecombineerd worden. Handtekeningen mogen tot twee jaar lang verzameld worden.',
+        'platform-review':
+          'De Kamer gaat eerst na of een petitie ontvankelijk is en publiceert ze pas daarna. Ze deelt haar beslissing in principe binnen ongeveer 20 dagen mee.',
+        'petition-filed':
+          'Deze petitie werd op 11 december 2026 ingediend op het platform van de Kamer, in het Frans, Nederlands en Duits, met een vraag om gehoord te worden.',
         'quad9-france':
           'Quad9, een Zwitserse non-profit DNS-resolver, kondigde aan dat het vanaf 24 november 2026 geen gebruikers in Frankrijk meer bedient, na een bevel van een Parijse rechtbank op vraag van beIN Sports.',
       },
