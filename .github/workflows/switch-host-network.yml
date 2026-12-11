@@ -1,0 +1,97 @@
+name: Switch Caddy to the host network (one-off)
+
+# One-off for issue #1 and pull request #2, approved by the owner for the morning of
+# 12 December 2026 only. Deploys the pull request's commit to production, then staging,
+# checks the result, puts main back on both if a check fails, and merges the pull request
+# only on success. It does nothing unless the pull request is still open at exactly the
+# commit in the repository variable SWITCH_SHA. DELETE THIS FILE once the switch is done.
+on:
+  schedule:
+    - cron: "7 6 12 12 *" # 07:07 in Brussels on 12 December
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    if: vars.DEPLOY_ENABLED == 'true' && vars.SWITCH_SHA != ''
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: "2"
+      SWITCH_SHA: ${{ vars.SWITCH_SHA }}
+      MAX_REQUESTS_PER_10_MIN: "200"
+    steps:
+      - name: Still wanted, and still the approved morning?
+        run: |
+          state="$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json state,headRefOid --jq '.state + " " + .headRefOid')"
+          if [ "$state" != "OPEN $SWITCH_SHA" ]; then
+            echo "::error::Not deployed: pull request #$PR is '$state', expected 'OPEN $SWITCH_SHA'."
+            exit 1
+          fi
+          now="$(date -u +%Y-%m-%dT%H:%M)"
+          if [ "${now%T*}" != "2026-12-12" ] || [ "${now#*T}" \> "07:30" ]; then
+            echo "::error::Not deployed: it is $now UTC, outside the approved window (12 December before 08:30 in Brussels)."
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ vars.SWITCH_SHA }}
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - name: SSH access to the server
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+          HOST: ${{ vars.DEPLOY_HOST }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf 'Host dnspetition\n  HostName %s\n  User deploy\n  IdentityFile ~/.ssh/deploy\n  IdentitiesOnly yes\n' "$HOST" > ~/.ssh/config
+      - name: Quiet enough?
+        run: |
+          recent="$(ssh dnspetition 'docker exec -i dns-rights-caddy-1 sh -s' << 'REMOTE'
+          awk -v now="$(date +%s)" 'match($0, /"ts":[0-9]+/) && substr($0, RSTART + 5, RLENGTH - 5) + 0 >= now - 600 { n++ } END { print n + 0 }' /data/logs/access.log
+          REMOTE
+          )"
+          echo "Requests in the last 10 minutes: $recent"
+          if [ "$recent" -gt "$MAX_REQUESTS_PER_10_MIN" ]; then
+            echo "::error::Not deployed: $recent requests in the last 10 minutes (limit $MAX_REQUESTS_PER_10_MIN)."
+            exit 1
+          fi
+      # Production first: the compose file is shared, so the other order would leave
+      # production's Caddy pointing at an API name it can no longer resolve.
+      - name: Deploy production
+        id: production
+        run: |
+          scripts/deploy.sh production
+          echo "since=$(date +%s)" >> "$GITHUB_OUTPUT"
+      - name: Deploy staging
+        run: scripts/deploy.sh staging
+      - name: Check the server
+        run: scripts/verify-server.sh "${{ steps.production.outputs.since }}"
+      - name: Put main back (only if the deploy or a check failed)
+        if: failure() && steps.production.outcome != 'skipped'
+        run: |
+          git checkout --force origin/main
+          pnpm install --frozen-lockfile
+          scripts/deploy.sh production
+          scripts/deploy.sh staging
+          echo "::error::The switch failed and main was put back on production and staging."
+      - name: Merge the pull request
+        run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --rebase --delete-branch --match-head-commit "$SWITCH_SHA"

@@ -76,11 +76,24 @@ automatic security updates) behind the Hetzner firewall `dnspetition-web`
 
 ### Deploys from GitHub
 
-`.github/workflows/deploy.yml` stays off until the repository variable `DEPLOY_ENABLED`
-is `true`. It needs a dedicated SSH key for GitHub (secret `DEPLOY_SSH_KEY`, its public
-half in the server's `~deploy/.ssh/authorized_keys`), and the variables `DEPLOY_HOST`
-and `DEPLOY_KNOWN_HOSTS` (output of `ssh-keyscan <host>`). Production stays manual; set
-`PRODUCTION_LIVE=true` after launch for the nightly rebuild.
+`.github/workflows/deploy.yml` deploys staging on every push to `main` and production
+when started by hand (Actions → Deploy → Run workflow). It stays off until the owner
+runs, once:
+
+```sh
+sh scripts/enable-github-deploys.sh
+```
+
+That gives GitHub its own SSH key to the server (the private half exists only as the
+GitHub secret `DEPLOY_SSH_KEY`) and sets the variables `DEPLOY_HOST`,
+`DEPLOY_KNOWN_HOSTS` and `DEPLOY_ENABLED`. Run it again to replace the key, or with
+`--off` to remove it everywhere. The key can do on the server what the `deploy` user
+can, so anyone who can push to `main` or start a workflow can change the server.
+`PRODUCTION_LIVE=true` would add a nightly production rebuild (not needed for now).
+
+After a deploy that changes Caddy or `deploy/docker-compose.yml`, run
+`scripts/verify-server.sh`: it checks both sites, the signup path (without sending an
+email), that visitors are logged with real addresses and that the API port is closed.
 
 ### OVH API access (DNS, VPS, email redirects)
 
