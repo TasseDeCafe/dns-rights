@@ -18,7 +18,14 @@ test('the signup works without JavaScript', async ({ page, request }) => {
   await page.getByRole('button', { name: 'Hou me op de hoogte' }).click();
 
   await expect(page).toHaveURL('/nl/signup/check-inbox/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kijk in je mailbox');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Nog één stap: bevestig je e-mailadres',
+  );
+  // The page names the email to look for, so nobody thinks the form was the last step.
+  await expect(page.getByText('Je bent nog niet ingeschreven.')).toBeVisible();
+  await expect(
+    page.getByRole('listitem').filter({ hasText: 'DNS-petitie / Pétition DNS' }),
+  ).toContainText('Bevestig je inschrijving voor de DNS-petitie');
 
   const outbox = await (await request.get('/api/dev/outbox')).json();
   expect(outbox).toContainEqual({
