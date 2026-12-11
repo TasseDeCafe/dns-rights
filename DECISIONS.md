@@ -15,3 +15,4 @@ One line per deviation from the brief (`docs/brief.md`), newest last.
 - 2026-12-11: The Decidim GraphQL counter idea does not apply to the real platform; the automatic counter needs a new approach (the petition page shows totals per region).
 - 2026-12-11: Server is a Hetzner Cloud CX23 in Falkenstein (Germany): OVH VPS had no stock in EU datacenters with anti-DDoS, and OVH's Public Cloud checkout refused the owner's card. Domains and DNS stay at OVH.
 - 2026-12-11: Staging (staging.dnspetition.be, noindex, signups only logged) and production share one server, one Caddy and separate API processes; public build settings live in deploy/env/<env>.env so the owner can switch to live mode by editing one committed file.
+- 2026-12-11: Production launched on https://dnspetition.be in pre-launch mode, with the owner's approval; dnspetitie.be and www redirect to it. Email tracking stays off (no branded tracking subdomain in Brevo).

@@ -96,11 +96,19 @@ outside the repository. To create or renew the token (valid 30 days):
 
 ### Mailing provider (Brevo)
 
-1. Create a list, and contact attributes `LANG` (text) and `REGION` (text).
-2. Create one double opt-in template per language. It must contain the confirmation
-   link and the unsubscribe link.
-3. Sign Brevo's data-processing agreement.
-4. Put the API key, list id and template ids in the server's `.env`.
+Set up on 2026-12-11:
+
+- Domain dnspetition.be authenticated (brevo-code TXT, DKIM CNAMEs, DMARC at OVH).
+- Sender `DNS-petitie / Pétition DNS <contact@dnspetition.be>`; contact@ forwards to the
+  owner's inbox (OVH email redirect).
+- List 3 "Campagne DNS-petitie / Pétition DNS"; contact attributes `LANG`, `REGION`.
+- Double opt-in templates: #2 Dutch, #1 French, both with the tag `optin` (required:
+  without it Brevo answers "An active DOI template does not exist"). Source in
+  `docs/emails/`.
+- API key `dnspetition-server`: Contacts only, usable only from the server's IPs. Stored
+  in `/opt/dns-rights/.env.production` with `sh scripts/set-server-secret.sh production
+  BREVO_API_KEY` (hidden input, sent over SSH standard input).
+- Turn off open and click tracking in every campaign (the privacy notice promises it).
 
 ## Project files
 
