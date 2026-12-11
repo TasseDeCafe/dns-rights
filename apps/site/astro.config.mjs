@@ -25,8 +25,10 @@ export default defineConfig({
   },
   env: {
     schema: {
-      // Empty = pre-launch mode. Set it to the petition's address to switch to live mode.
-      PETITION_URL: envField.string({ context: 'server', access: 'public', optional: true }),
+      // Both empty = pre-launch mode. Setting either switches the site to live mode
+      // (a language without its own address links to the other one).
+      PETITION_URL_NL: envField.string({ context: 'server', access: 'public', optional: true }),
+      PETITION_URL_FR: envField.string({ context: 'server', access: 'public', optional: true }),
       OWNER_NAME: envField.string({ context: 'server', access: 'public', optional: true }),
       CONTACT_EMAIL: envField.string({ context: 'server', access: 'public', optional: true }),
       REPO_URL: envField.string({

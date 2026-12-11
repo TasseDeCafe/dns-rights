@@ -14,7 +14,7 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const live = config.mode === 'live';
-const petitionUrl = petitionUrlFor(config.petitionUrl, lang);
+const petitionUrl = petitionUrlFor(config.petitionUrls, lang);
 const n = (v: number) => formatNumber(lang, v);
 ---
 

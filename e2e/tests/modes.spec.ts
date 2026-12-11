@@ -12,9 +12,9 @@ test.describe('pre-launch mode', () => {
 });
 
 test.describe('live mode', () => {
-  for (const [lang, host, label] of [
-    ['nl', 'dekamer.mijnopinie.belgium.be', 'Teken op de website van de Kamer'],
-    ['fr', 'lachambre.monopinion.belgium.be', 'Signer sur le site de la Chambre'],
+  for (const [lang, path, label] of [
+    ['nl', '/nl/petitie/test-petitie', 'Teken op de website van de Kamer'],
+    ['fr', '/fr/petitions/test-petition', 'Signer sur le site de la Chambre'],
   ] as const) {
     test(`${lang}: the main action links to the petition in the visitor's language`, async ({
       page,
@@ -23,8 +23,8 @@ test.describe('live mode', () => {
       const cta = page.locator('[data-cta]');
       await expect(cta).toHaveText(label);
       const href = new URL((await cta.getAttribute('href')) ?? '');
-      expect(href.hostname).toBe(host);
-      expect(href.searchParams.get('locale')).toBe(lang);
+      expect(href.hostname).toBe('petitions.lachambre.be');
+      expect(href.pathname).toBe(path);
     });
   }
 
@@ -32,7 +32,7 @@ test.describe('live mode', () => {
     await page.goto(`${LIVE}/nl/`);
     // The petition link is the first link in the main content.
     const first = page.locator('main a').first();
-    await expect(first).toHaveAttribute('href', /dekamer\.mijnopinie\.belgium\.be/);
+    await expect(first).toHaveAttribute('href', /petitions\.lachambre\.be\/nl\//);
   });
 
   test('the signature counter is shown', async ({ page }) => {

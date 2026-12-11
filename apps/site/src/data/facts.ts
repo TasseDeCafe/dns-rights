@@ -27,9 +27,9 @@ export const SOURCES = {
     url: 'https://www.lachambre.be/kvvcr/pdf_sections/publications/reglement/p%C3%A9titions_02_loi_2_mai_2019_vmb20230217.pdf',
   },
   platform: {
-    title: 'Petitions platform of the Chamber of Representatives',
-    publisher: 'Chambre des représentants / Kamer van volksvertegenwoordigers',
-    url: 'https://petitions.lachambre.be/fr',
+    title: 'Questions fréquentes (plateforme des pétitions)',
+    publisher: 'Chambre des représentants',
+    url: 'https://petitions.lachambre.be/fr/questions-frequentes',
   },
   torrentfreak: {
     title: 'DNS Resolver Quad9 Will Leave France After Court Orders Piracy Blocking Penalty',
@@ -52,8 +52,8 @@ export const FACTS = {
   'law-threshold': { source: 'law', checked: '2026-12-11' },
   'law-conditions': { source: 'law', checked: '2026-12-11' },
   'law-abroad': { source: 'law', checked: '2026-12-11' },
-  'platform-login': { source: 'platform', checked: null },
-  'platform-paper': { source: 'platform', checked: null },
+  'platform-login': { source: 'platform', checked: '2026-12-11' },
+  'platform-paper': { source: 'platform', checked: '2026-12-11' },
   'quad9-france': { source: 'torrentfreak', checked: '2026-12-11' },
 } as const satisfies Record<string, { source: SourceId; checked: string | null }>;
 

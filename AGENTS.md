@@ -82,7 +82,8 @@ with a throwaway script (keep it in the session scratchpad, not the repo).
 - **No JavaScript required** for the core path (read, sign link, signup). JS only enhances
   (live countdown, copy buttons). The e2e suite runs the signup with JS disabled.
 - **No third-party requests** on page load (e2e-tested). Share buttons are plain links.
-- **Modes.** `PETITION_URL` empty = pre-launch; set = live. No code change to switch.
+- **Modes.** `PETITION_URL_NL`/`PETITION_URL_FR` both empty = pre-launch; either set = live
+  (a language without its own address links to the other). No code change to switch.
 - **Privacy.** Never log email addresses or full IPs. The API stores nothing.
 
 ## Gotchas
@@ -96,5 +97,6 @@ with a throwaway script (keep it in the session scratchpad, not the repo).
   `minimumReleaseAgeExclude`.
 - Port 8081 is used by something else on the owner's Mac, so e2e uses 18080/18081.
 - Biome cannot see usage inside Astro templates; unused-import rules are off for `.astro`.
-- The Chamber's petitions platform shows a bot check to automated requests. Read it
-  through Claude in Chrome with the owner's browser, or ask the owner to paste text.
+- The Chamber's petitions platform is petitions.lachambre.be (Drupal 11, not Decidim as the
+  brief assumed). It shows a bot check to automated requests: read it through Claude in
+  Chrome with the owner's browser, or ask the owner to paste text.

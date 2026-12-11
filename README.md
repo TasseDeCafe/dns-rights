@@ -15,9 +15,10 @@ platform. It never collects signatures itself.
 
 ### Switch to live mode when the Chamber publishes the petition
 
-1. In GitHub: **Settings → Environments → production → Variables**, set `PETITION_URL`
-   to the petition's address on the Chamber's platform (either the Dutch or the French
-   address; the site links each language to its own address).
+1. In GitHub: **Settings → Environments → production → Variables**, set
+   `PETITION_URL_NL` and `PETITION_URL_FR` to the petition's Dutch and French pages on
+   petitions.lachambre.be (switch the language on the petition page to get the other
+   address). Setting just one already works: both languages then link to it.
 2. **Actions → Deploy → Run workflow → production**, then approve the run.
 
 Every call to action now says "Sign on the Chamber's website" and links to the petition.
@@ -73,7 +74,7 @@ link check on every push and pull request.
    certificates automatically.
 5. In GitHub, create the environments `staging` and `production` (production with
    "Required reviewers": you). In each, set the variables `SITE_URL`, `OWNER_NAME`,
-   `CONTACT_EMAIL`, `PETITION_URL` (empty for now), `DEPLOY_HOST`, `DEPLOY_USER`,
+   `CONTACT_EMAIL`, `PETITION_URL_NL` and `PETITION_URL_FR` (empty for now), `DEPLOY_HOST`, `DEPLOY_USER`,
    `DEPLOY_DIR` (`/opt/dns-rights`), `DEPLOY_KNOWN_HOSTS` (output of
    `ssh-keyscan <host>`), and the secret `DEPLOY_SSH_KEY` (a key allowed for `deploy`).
    Finally set the repository variable `DEPLOY_ENABLED=true`.

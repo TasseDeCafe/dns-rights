@@ -1,39 +1,32 @@
 import { describe, expect, it } from 'vitest';
 import { petitionUrlFor, siteMode } from './petition.ts';
 
-const NL = 'https://dekamer.mijnopinie.belgium.be/processes/petitions/f/1/petitions/42';
+const FR = 'https://petitions.lachambre.be/fr/petitions/pas-de-blocage-des-resolveurs-dns';
+const NL = 'https://petitions.lachambre.be/nl/petitie/geen-blokkering-van-dns-resolvers';
 
 describe('siteMode', () => {
-  it('is prelaunch when the URL is missing or blank', () => {
-    expect(siteMode(undefined)).toBe('prelaunch');
-    expect(siteMode('')).toBe('prelaunch');
-    expect(siteMode('   ')).toBe('prelaunch');
+  it('is prelaunch when no address is set, or only blanks', () => {
+    expect(siteMode({})).toBe('prelaunch');
+    expect(siteMode({ nl: '', fr: '   ' })).toBe('prelaunch');
   });
-  it('is live when a URL is set', () => {
-    expect(siteMode(NL)).toBe('live');
+  it('is live as soon as one address is set', () => {
+    expect(siteMode({ fr: FR })).toBe('live');
   });
 });
 
 describe('petitionUrlFor', () => {
   it('returns null in prelaunch mode', () => {
-    expect(petitionUrlFor('', 'nl')).toBeNull();
+    expect(petitionUrlFor({}, 'nl')).toBeNull();
   });
-  it('keeps the Dutch host for Dutch and sets the locale', () => {
-    expect(petitionUrlFor(NL, 'nl')).toBe(`${NL}?locale=nl`);
+  it("uses each language's own address", () => {
+    expect(petitionUrlFor({ nl: NL, fr: FR }, 'nl')).toBe(NL);
+    expect(petitionUrlFor({ nl: NL, fr: FR }, 'fr')).toBe(FR);
   });
-  it('switches to the French host for French', () => {
-    expect(petitionUrlFor(NL, 'fr')).toBe(
-      'https://lachambre.monopinion.belgium.be/processes/petitions/f/1/petitions/42?locale=fr',
-    );
+  it('falls back to the other language when one address is missing', () => {
+    expect(petitionUrlFor({ fr: FR }, 'nl')).toBe(FR);
+    expect(petitionUrlFor({ nl: ' ', fr: FR }, 'nl')).toBe(FR);
   });
-  it('works whichever host was configured', () => {
-    const fr = NL.replace('dekamer.mijnopinie', 'lachambre.monopinion');
-    expect(petitionUrlFor(fr, 'nl')).toBe(`${NL}?locale=nl`);
-  });
-  it('replaces an existing locale parameter', () => {
-    expect(petitionUrlFor(`${NL}?locale=fr`, 'nl')).toBe(`${NL}?locale=nl`);
-  });
-  it('leaves URLs outside the platform untouched', () => {
-    expect(petitionUrlFor('https://example.org/x', 'fr')).toBe('https://example.org/x');
+  it('rejects a malformed address instead of linking to it', () => {
+    expect(() => petitionUrlFor({ fr: 'not a url' }, 'fr')).toThrow();
   });
 });

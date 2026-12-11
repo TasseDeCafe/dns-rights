@@ -6,8 +6,8 @@
     "test": "playwright test",
     "typecheck": "tsc -p .",
     "build": "pnpm --filter api build && pnpm run build:prelaunch && pnpm run build:live",
-    "build:prelaunch": "SITE_URL=http://localhost:18080 OUT_DIR=./dist-e2e/prelaunch PETITION_URL= OWNER_NAME='Test Owner' CONTACT_EMAIL=test@example.invalid pnpm --filter site exec astro build",
-    "build:live": "SITE_URL=http://localhost:18081 OUT_DIR=./dist-e2e/live PETITION_URL=https://dekamer.mijnopinie.belgium.be/processes/petitions/f/1/petitions/42 OWNER_NAME='Test Owner' CONTACT_EMAIL=test@example.invalid pnpm --filter site exec astro build",
+    "build:prelaunch": "SITE_URL=http://localhost:18080 OUT_DIR=./dist-e2e/prelaunch PETITION_URL_NL= PETITION_URL_FR= OWNER_NAME='Test Owner' CONTACT_EMAIL=test@example.invalid pnpm --filter site exec astro build",
+    "build:live": "SITE_URL=http://localhost:18081 OUT_DIR=./dist-e2e/live PETITION_URL_NL=https://petitions.lachambre.be/nl/petitie/test-petitie PETITION_URL_FR=https://petitions.lachambre.be/fr/petitions/test-petition OWNER_NAME='Test Owner' CONTACT_EMAIL=test@example.invalid pnpm --filter site exec astro build",
     "lighthouse": "lhci autorun"
   },
   "devDependencies": {

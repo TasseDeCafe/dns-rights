@@ -40,7 +40,8 @@ jobs:
         run: pnpm build
         env:
           SITE_URL: ${{ vars.SITE_URL }}
-          PETITION_URL: ${{ vars.PETITION_URL }}
+          PETITION_URL_NL: ${{ vars.PETITION_URL_NL }}
+          PETITION_URL_FR: ${{ vars.PETITION_URL_FR }}
           OWNER_NAME: ${{ vars.OWNER_NAME }}
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
           REQUIRE_OWNER: "true"

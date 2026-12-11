@@ -11,5 +11,5 @@ One line per deviation from the brief (`docs/brief.md`), newest last.
 - 2026-12-11: URL slugs are English in every language (/nl/privacy/, /fr/sources/) to keep one route per page.
 - 2026-12-11: Share kit adds Telegram and Facebook links; Signal and Mastodon have no share URL, so visitors copy a ready-made message.
 - 2026-12-11: Walkthrough screenshots are omitted rather than shown as placeholders until the owner supplies them.
-- 2026-12-11: The Chamber's platform also answers on petitions.lachambre.be (seen by the owner); deep links still use the two addresses in the brief until verified.
-- 2026-12-11: Paper-form facts and CSAM login facts are shown but marked "to verify" on the sources page until read on the live platform.
+- 2026-12-11: The petitions platform is petitions.lachambre.be (Drupal 11), not the Decidim addresses in the brief. Dutch and French petition pages have different, translated addresses, so the one switch value became two (PETITION_URL_NL, PETITION_URL_FR); setting either one switches the site to live mode.
+- 2026-12-11: The Decidim GraphQL counter idea does not apply to the real platform; the automatic counter needs a new approach (the petition page shows totals per region).
