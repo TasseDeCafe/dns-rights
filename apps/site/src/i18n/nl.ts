@@ -177,7 +177,7 @@ export const nl = {
     consent: 'Ik wil e-mails over deze campagne ontvangen. Ik kan me altijd uitschrijven.',
     privacy: 'Lees de privacyverklaring',
     submit: 'Hou me op de hoogte',
-    after: 'Daarna krijg je een e-mail. Klik op de knop erin: pas dan ben je ingeschreven.',
+    after: 'Daarna krijg je een e-mail. Klik op de link erin: pas dan ben je ingeschreven.',
     honeypot: 'Laat dit veld leeg',
   },
   faq: {
@@ -237,14 +237,11 @@ export const nl = {
       notYet: 'Je bent nog niet ingeschreven.',
       steps: [
         'Open de e-mail van {sender}. Het onderwerp is “{subject}”.',
-        'Klik in die e-mail op de knop “{button}”. Pas dan ben je ingeschreven.',
+        'Klik op de link in die e-mail. Pas dan ben je ingeschreven.',
       ],
       why: 'Zo weten we zeker dat het adres van jou is.',
       noEmail:
         'Geen e-mail na een paar minuten? Kijk bij je spam of ongewenste e-mail. Nog altijd niets? Schrijf je opnieuw in, als het kan met een ander e-mailadres.',
-      // Same words as the confirmation email (docs/emails), so people recognise it.
-      emailSubject: 'Bevestig je inschrijving voor de DNS-petitie',
-      emailButton: 'Bevestig mijn inschrijving',
     },
     confirmed: {
       title: 'Je inschrijving is bevestigd',
@@ -258,6 +255,7 @@ export const nl = {
         rate: 'Te veel pogingen kort na elkaar. Probeer het over tien minuten opnieuw.',
         origin: 'Het formulier kwam niet van deze site. Probeer opnieuw vanaf de campagnepagina.',
         server: 'Het versturen is mislukt. Probeer het later opnieuw.',
+        link: 'Deze bevestigingslink werkt niet of niet meer. Schrijf je opnieuw in: je krijgt dan een nieuwe link.',
       },
       retry: 'Opnieuw proberen',
     },
@@ -330,7 +328,7 @@ export const nl = {
         },
         {
           title: 'Wie verwerkt ze voor ons?',
-          text: '{mailProcessor} beheert de mailinglijst en verstuurt de e-mails. De bevestigingsmail bevat een onzichtbare afbeelding en volglinks van Brevo: Brevo telt openingen en klikken anoniem, zonder ze aan je adres te koppelen. In de campagnemails zetten we dat volgen uit. {hostProcessor} host deze site. Met beide is een verwerkersovereenkomst gesloten. Je gegevens blijven in de Europese Unie.',
+          text: '{mailProcessor} beheert de mailinglijst en verstuurt de e-mails. De bevestigingsmail is gewone tekst en de link erin gaat rechtstreeks naar deze site. Brevo voegt er een onzichtbare afbeelding aan toe en telt openingen anoniem, zonder ze aan je adres te koppelen. Kan die e-mail niet verstuurd worden, dan krijg je de standaardbevestiging van Brevo, waarin ook klikken zo geteld worden. In de campagnemails zetten we dat volgen uit. {hostProcessor} host deze site. Met beide is een verwerkersovereenkomst gesloten. Je gegevens blijven in de Europese Unie.',
         },
         {
           title: 'Hoe lang?',

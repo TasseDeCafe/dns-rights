@@ -14,6 +14,7 @@ function provider(response: Response) {
     apiKey: 'k',
     listId: 7,
     templates: { nl: 11, fr: 12, en: 13 },
+    sender: { name: 'Campaign', email: 'contact@example.be' },
     fetch,
   });
   return { p, fetch };
@@ -45,5 +46,39 @@ describe('BrevoProvider', () => {
   it('throws on other errors', async () => {
     const { p } = provider(new Response(JSON.stringify({ code: 'unauthorized' }), { status: 401 }));
     await expect(p.requestOptIn(request)).rejects.toBeInstanceOf(BrevoError);
+  });
+
+  it('sends our own confirmation as a text-only email', async () => {
+    const { p, fetch } = provider(new Response('{}', { status: 201 }));
+    await p.sendConfirmation({ to: 'jan@example.be', subject: 'Confirm', text: 'Link: https://x' });
+    const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe('https://api.brevo.com/v3/smtp/email');
+    expect(JSON.parse(init.body as string)).toEqual({
+      sender: { name: 'Campaign', email: 'contact@example.be' },
+      to: [{ email: 'jan@example.be' }],
+      subject: 'Confirm',
+      textContent: 'Link: https://x',
+      tags: ['optin'],
+    });
+  });
+
+  it('adds a confirmed contact to the list, marked as double opt-in', async () => {
+    const { p, fetch } = provider(new Response(null, { status: 204 }));
+    await p.addContact({ email: 'jan@example.be', lang: 'fr', region: undefined });
+    const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe('https://api.brevo.com/v3/contacts');
+    expect(JSON.parse(init.body as string)).toEqual({
+      email: 'jan@example.be',
+      attributes: { LANG: 'fr', 'DOUBLE_OPT-IN': '1' },
+      listIds: [7],
+      updateEnabled: true,
+    });
+  });
+
+  it('throws when sending or adding fails', async () => {
+    const { p } = provider(new Response(JSON.stringify({ code: 'unauthorized' }), { status: 401 }));
+    await expect(
+      p.sendConfirmation({ to: 'a@example.be', subject: 's', text: 't' }),
+    ).rejects.toBeInstanceOf(BrevoError);
   });
 });

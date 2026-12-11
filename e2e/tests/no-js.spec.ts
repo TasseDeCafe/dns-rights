@@ -27,13 +27,32 @@ test('the signup works without JavaScript', async ({ page, request }) => {
     page.getByRole('listitem').filter({ hasText: 'DNS-petitie / Pétition DNS' }),
   ).toContainText('Bevestig je inschrijving voor de DNS-petitie');
 
-  const outbox = await (await request.get('/api/dev/outbox')).json();
-  expect(outbox).toContainEqual({
-    email,
-    lang: 'nl',
-    region: 'flanders',
-    confirmedUrl: 'http://localhost:18080/nl/signup/confirmed/',
-  });
+  // The confirmation email is our own: plain text, with one link back to this site.
+  type Mail = { to: string; subject: string; text: string };
+  const mails = (await (await request.get('/api/dev/mails')).json()) as Mail[];
+  const mail = mails.find((m) => m.to === email);
+  expect(mail?.subject).toBe('Bevestig je inschrijving voor de DNS-petitie');
+  const link = /http:\/\/localhost:18080\/api\/confirm\S+/.exec(mail?.text ?? '')?.[0] ?? '';
+  expect(link).not.toContain('nojs-');
+
+  // Nobody is on the list before the link is opened.
+  const before = await (await request.get('/api/dev/contacts')).json();
+  expect(before).not.toContainEqual({ email, lang: 'nl', region: 'flanders' });
+
+  await page.goto(link);
+  await expect(page).toHaveURL('/nl/signup/confirmed/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Je inschrijving is bevestigd');
+  const after = await (await request.get('/api/dev/contacts')).json();
+  expect(after).toContainEqual({ email, lang: 'nl', region: 'flanders' });
+});
+
+test('a confirmation link that does not work says so and offers to sign up again', async ({
+  page,
+}) => {
+  await page.goto('/api/confirm?lang=fr&t=not-a-real-link');
+  await expect(page).toHaveURL('/fr/signup/error/link/');
+  await expect(page.getByText('Ce lien de confirmation ne fonctionne pas ou plus.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Réessayer' })).toBeVisible();
 });
 
 test('the countdown is rendered on the server', async ({ page }) => {

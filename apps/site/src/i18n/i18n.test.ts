@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { LANGS } from '@dns-rights/shared';
+import { CONFIRMATION_SUBJECTS, LANGS, MAIL_SENDER_NAME } from '@dns-rights/shared';
 import { describe, expect, it } from 'vitest';
-import { CONFIRMATION_SENDER } from '../data/email.ts';
 import { FACT_IDS, FACTS, SOURCES } from '../data/facts.ts';
 import { dictionaries, fill } from './index.ts';
 
@@ -51,15 +50,14 @@ describe.each(LANGS)('%s dictionary', (lang) => {
     expect(dict.signup.notSignature.length).toBeGreaterThan(0);
   });
 
-  it('describes the confirmation email in the words of the email itself', () => {
+  it('names the confirmation email by the subject and sender it really has', () => {
     const emails = new URL('../../../../docs/emails/', import.meta.url);
     const read = (name: string) => readFileSync(new URL(name, emails), 'utf8');
-    const { emailSubject, emailButton, steps } = dict.pages.checkInbox;
-    expect(read(`subject-${lang}.txt`).trim()).toBe(emailSubject);
-    expect(read(`doi-${lang}.html`)).toContain(`>${emailButton}</a>`);
-    expect(read('README.md')).toContain(`Sender: \`${CONFIRMATION_SENDER} <`);
-    const text = steps.join(' ');
-    for (const part of ['{sender}', '{subject}', '{button}']) expect(text).toContain(part);
+    // Brevo's fallback templates use the same subject as our own email.
+    expect(read(`subject-${lang}.txt`).trim()).toBe(CONFIRMATION_SUBJECTS[lang]);
+    expect(read('README.md')).toContain(`Sender: \`${MAIL_SENDER_NAME} <`);
+    const text = dict.pages.checkInbox.steps.join(' ');
+    for (const part of ['{sender}', '{subject}']) expect(text).toContain(part);
   });
 });
 

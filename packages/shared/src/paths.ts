@@ -1,7 +1,7 @@
 import type { Lang } from './langs.ts';
 
 /** Why a signup failed. Each reason has its own static page, so no JavaScript is needed. */
-export const SIGNUP_ERRORS = ['consent', 'email', 'rate', 'origin', 'server'] as const;
+export const SIGNUP_ERRORS = ['consent', 'email', 'rate', 'origin', 'server', 'link'] as const;
 export type SignupError = (typeof SIGNUP_ERRORS)[number];
 
 /** Pages the API redirects to after a form post. Kept here so site and API agree. */

@@ -44,7 +44,8 @@ everything else, including this file. The short version:
 
 ```
 apps/site        Astro 7, static output. Pages in src/pages/[lang]/, copy in src/i18n/
-apps/api         Hono 5 on Node 24: POST /api/subscribe (double opt-in via the mail provider)
+apps/api         Hono 5 on Node 24: POST /api/subscribe, GET /api/confirm (double opt-in: our own
+                 plain-text email with a link; the mail provider's flow as fallback)
 packages/shared  Languages, regions, campaign dates, petition deep links, shared paths
 e2e              Playwright + axe + Lighthouse CI, run against the production Caddy config
 deploy           Caddyfile + snippets, docker-compose.yml for the server
