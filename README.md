@@ -108,6 +108,10 @@ Set up on 2026-12-11:
 - API key `dnspetition-server`: Contacts only, usable only from the server's IPs. Stored
   in `/opt/dns-rights/.env.production` with `sh scripts/set-server-secret.sh production
   BREVO_API_KEY` (hidden input, sent over SSH standard input).
+- Transactional emails (the double opt-in confirmations): Brevo cannot switch tracking
+  off here, only make it anonymous. Set on 2026-12-11: Paramètres → Email transactionnel
+  → Suivi → "Suivi anonyme des emails ?" = Oui (opens and clicks are counted but not
+  linked to a contact).
 - Turn off open and click tracking in every campaign (the privacy notice promises it).
 
 ## Project files
