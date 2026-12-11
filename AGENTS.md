@@ -118,6 +118,9 @@ with a throwaway script (keep it in the session scratchpad, not the repo).
 - DNS records use a 300 s TTL. After changing an address, browsers that cached the old one
   (Firefox keeps its own cache) may need `about:networking#dns` → Clear DNS Cache.
 - Biome cannot see usage inside Astro templates; unused-import rules are off for `.astro`.
+- `gh issue view <n> --comments` prints only the comments when it is not run in a terminal,
+  so an issue without comments gives empty output. Read issues with
+  `gh issue view <n> --json title,state,body,comments`.
 - The Chamber's petitions platform is petitions.lachambre.be (Drupal 11, not Decidim as the
   brief assumed). It shows a bot check to automated requests: read it through Claude in
   Chrome with the owner's browser, or ask the owner to paste text.
