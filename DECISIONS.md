@@ -19,3 +19,4 @@ One line per deviation from the brief (`docs/brief.md`), newest last.
 - 2026-12-11: Petition filed in French, Dutch and German (the platform advises all three national languages when asking to be heard); the German text is not yet checked by a native speaker, while the site itself stays NL/FR for now.
 - 2026-12-11: Petition text puts the request first and states it targets neither the court order nor the pending appeal (platform tips; the Chamber refuses petitions about a judicial case); the cut-off is worded as Cloudflare's announcement so the unchangeable published text stays true after 2 January.
 - 2026-12-11: No GitHub deploy key for now (owner's choice): without JavaScript the countdown shows only the date, so it needs no daily rebuild.
+- 2026-12-11: The double opt-in emails keep Brevo's open pixel and click redirects (no switch for transactional emails); tracking is set to anonymous and the privacy notice discloses it, pending Brevo support's answer.

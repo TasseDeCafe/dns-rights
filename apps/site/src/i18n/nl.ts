@@ -318,7 +318,7 @@ export const nl = {
         },
         {
           title: 'Wie verwerkt ze voor ons?',
-          text: '{mailProcessor} beheert de mailinglijst en verstuurt de e-mails. {hostProcessor} host deze site. Met beide is een verwerkersovereenkomst gesloten. Je gegevens blijven in de Europese Unie.',
+          text: '{mailProcessor} beheert de mailinglijst en verstuurt de e-mails. De bevestigingsmail bevat een onzichtbare afbeelding en volglinks van Brevo: Brevo telt openingen en klikken anoniem, zonder ze aan je adres te koppelen. In de campagnemails zetten we dat volgen uit. {hostProcessor} host deze site. Met beide is een verwerkersovereenkomst gesloten. Je gegevens blijven in de Europese Unie.',
         },
         {
           title: 'Hoe lang?',

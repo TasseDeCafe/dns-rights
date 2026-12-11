@@ -11,4 +11,9 @@ personal confirmation link. Sender: `DNS-petitie / Pétition DNS <contact@dnspet
 
 The template ids go into the server's `/opt/dns-rights/.env.production` as
 `BREVO_TEMPLATE_NL` and `BREVO_TEMPLATE_FR`.
-Turn off open and click tracking for every campaign: the privacy notice promises no trackers.
+Turn off open and click tracking for every campaign (the privacy notice promises it).
+
+The double opt-in emails themselves are tracked: Brevo adds a 1×1 open pixel and routes every
+link through its click tracker (`sendibt2.com/tr/…`), and offers no switch to turn that off for
+transactional emails, only "anonymous tracking" (on since 2026-12-11). The privacy notice says
+so.

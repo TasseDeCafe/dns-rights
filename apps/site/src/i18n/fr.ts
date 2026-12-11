@@ -315,7 +315,7 @@ export const fr: Dict = {
         },
         {
           title: 'Qui les traite pour nous ?',
-          text: '{mailProcessor} gère la liste de diffusion et envoie les e-mails. {hostProcessor} héberge ce site. Un contrat de sous-traitance est conclu avec chacun. Vos données restent dans l’Union européenne.',
+          text: '{mailProcessor} gère la liste de diffusion et envoie les e-mails. L’e-mail de confirmation contient une image invisible et des liens de suivi de Brevo : Brevo compte les ouvertures et les clics de façon anonyme, sans les lier à votre adresse. Nous désactivons ce suivi dans les e-mails de la campagne. {hostProcessor} héberge ce site. Un contrat de sous-traitance est conclu avec chacun. Vos données restent dans l’Union européenne.',
         },
         {
           title: 'Combien de temps ?',
