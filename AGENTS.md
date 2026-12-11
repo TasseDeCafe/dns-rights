@@ -86,6 +86,15 @@ with a throwaway script (keep it in the session scratchpad, not the repo).
   (a language without its own address links to the other). No code change to switch.
 - **Privacy.** Never log email addresses or full IPs. The API stores nothing.
 
+## Infrastructure access
+
+- Domains dnspetition.be (main) and dnspetitie.be (redirect) are registered at OVHcloud
+  with OVH DNS. The server is an OVH VPS.
+- `scripts/ovh <command>` runs the OVH CLI in Docker with a scoped, time-limited token
+  from `~/.config/dnspetition/ovh.env`. Never print that file. When it expires, the owner
+  renews it (README, "OVH API access"); open the IDE terminal for them to paste the keys.
+- SSH key for the server: `~/.ssh/dnspetition_ed25519` (on the owner's Mac, not in the repo).
+
 ## Gotchas
 
 - TypeScript is pinned to 6.x: `@astrojs/check` does not support TypeScript 7 (the Go port).

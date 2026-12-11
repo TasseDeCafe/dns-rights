@@ -1,0 +1,15 @@
+#!/bin/sh
+# Runs the official OVHcloud CLI (Docker image ovhcom/ovhcloud-cli) with the
+# credentials from ~/.config/dnspetition/ovh.env (see ovh-set-credentials.sh).
+# The Homebrew build is not notarized for macOS; the container avoids a
+# Gatekeeper exception. Example: scripts/ovh domain-zone list
+set -eu
+env_file="${OVH_ENV_FILE:-$HOME/.config/dnspetition/ovh.env}"
+if [ ! -f "$env_file" ]; then
+  echo "No OVH credentials at $env_file. Run scripts/ovh-set-credentials.sh first." >&2
+  exit 1
+fi
+tty_flag=""
+[ -t 0 ] && [ -t 1 ] && tty_flag="-it"
+exec docker run --rm $tty_flag --platform linux/amd64 --env-file "$env_file" \
+  ovhcom/ovhcloud-cli:latest "$@"

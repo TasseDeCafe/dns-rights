@@ -83,6 +83,18 @@ Pushes to `main` then deploy to staging. Production deploys are started by hand 
 need your approval; a nightly run keeps the countdown correct for visitors without
 JavaScript. Each deploy keeps the last five releases on the server.
 
+### OVH API access (DNS, VPS, email redirects)
+
+`scripts/ovh <command>` runs OVH's official CLI in Docker (the Homebrew build is not
+notarized for macOS). It reads a scoped API token from `~/.config/dnspetition/ovh.env`,
+outside the repository. To create or renew the token (valid 30 days):
+
+1. Open https://eu.api.ovh.com/createToken/ with rights limited to `/domain`, `/domain/zone`,
+   `/vps` and `/email/domain` (GET, plus POST/PUT/DELETE on the zones, POST on VPS and
+   email domains).
+2. Run `sh scripts/ovh-set-credentials.sh` and paste the three values (input is hidden).
+3. Check: `scripts/ovh domain-zone list`.
+
 ### Mailing provider (Brevo)
 
 1. Create a list, and contact attributes `LANG` (text) and `REGION` (text).
