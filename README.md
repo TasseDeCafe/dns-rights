@@ -95,6 +95,29 @@ After a deploy that changes Caddy or `deploy/docker-compose.yml`, run
 `scripts/verify-server.sh`: it checks both sites, the signup path (without sending an
 email), that visitors are logged with real addresses and that the API port is closed.
 
+### Monitoring
+
+No analytics, no cookies: only the server's own logs and the mail provider's totals.
+
+- **Alerts.** `.github/workflows/monitor.yml` runs `scripts/check-live.sh` every ten
+  minutes from GitHub: the pages load and show the signup form, the signup API answers
+  and accepts a form (a test without consent, so no email is sent), the mail provider is
+  not refusing signups, the redirects work and the certificate is not about to expire.
+  When the checks fail twice in a row it opens an issue labelled `monitor` that mentions
+  the owner (GitHub emails them), and closes it when the checks pass again. GitHub pauses
+  scheduled workflows after 60 days without a commit; it emails the owner before it does.
+- **Report.** `scripts/status.sh [hours]` prints the same checks plus, from the server:
+  load, containers, page views, server errors, signup outcomes per reason, and Brevo's
+  totals (sent, delivered, refused per mailbox provider, what is left of the plan).
+  Counts only, never an address.
+- The signup API logs one line per attempt (`[subscribe] ok lang=nl`: outcome and
+  language, nothing else) and `/api/health` says `"mail":"failing"` after two mail
+  provider errors in a row.
+- Brevo's totals need a second API key, `dnspetition-status`: restricted, "Emails
+  transactionnels" and "Compte" read-only. It lives only on the server, outside the
+  signup API's settings: `SECRET_FILE=/opt/dns-rights/.env.status sh
+  scripts/set-server-secret.sh production BREVO_STATS_KEY`.
+
 ### OVH API access (DNS, VPS, email redirects)
 
 `scripts/ovh <command>` runs OVH's official CLI in Docker (the Homebrew build is not

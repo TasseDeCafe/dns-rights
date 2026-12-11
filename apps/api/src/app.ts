@@ -58,6 +58,17 @@ export function isSharedAddress(ip: string): boolean {
   return lower === 'unknown' || lower === '::1' || /^f[cd]/.test(lower) || /^fe[89ab]/.test(lower);
 }
 
+/** After this many provider errors in a row, /api/health reports the mail as failing. */
+const MAIL_FAILING_AFTER = 2;
+
+/**
+ * One line per signup attempt, so the status report can count outcomes.
+ * Only the outcome and the language: never the address or where it came from.
+ */
+function logOutcome(outcome: SignupError | 'ok' | 'honeypot', lang: Lang): void {
+  console.info(`[subscribe] ${outcome} lang=${lang}`);
+}
+
 function sameOrigin(c: Context, siteOrigin: string): boolean {
   const origin = c.req.header('origin');
   // Browsers send Origin on POST; old ones may not. Absent is allowed, foreign is not.
@@ -69,8 +80,16 @@ export function createApp(deps: AppDeps): Hono {
   const sharedLimiter = deps.sharedLimiter ?? new RateLimiter(120, 10 * 60_000);
   const emailLimiter = deps.emailLimiter ?? new RateLimiter(3, 24 * 60 * 60_000);
   const app = new Hono();
+  // Provider errors in a row: one blip is not an outage, a second one probably is.
+  let providerErrors = 0;
 
-  app.get('/api/health', (c) => c.json({ ok: true, provider: deps.provider.name }));
+  app.get('/api/health', (c) =>
+    c.json({
+      ok: true,
+      provider: deps.provider.name,
+      mail: providerErrors >= MAIL_FAILING_AFTER ? 'failing' : 'ok',
+    }),
+  );
 
   app.post(
     '/api/subscribe',
@@ -89,12 +108,18 @@ export function createApp(deps: AppDeps): Hono {
 
       const rawLang = field(F.lang);
       const lang: Lang = isLang(rawLang) ? rawLang : FALLBACK_LANG;
-      const fail = (reason: SignupError) => c.redirect(signupPaths.error(lang, reason), 303);
+      const fail = (reason: SignupError) => {
+        logOutcome(reason, lang);
+        return c.redirect(signupPaths.error(lang, reason), 303);
+      };
 
       if (!sameOrigin(c, deps.siteOrigin)) return fail('origin');
 
       // Honeypot filled: answer like a success, send nothing.
-      if (field(F.website)) return c.redirect(signupPaths.checkInbox(lang), 303);
+      if (field(F.website)) {
+        logOutcome('honeypot', lang);
+        return c.redirect(signupPaths.checkInbox(lang), 303);
+      }
 
       if (field(F.consent) !== 'yes') return fail('consent');
 
@@ -118,8 +143,11 @@ export function createApp(deps: AppDeps): Hono {
       } catch (err) {
         // Never log the address itself.
         console.error('[subscribe] provider error:', err instanceof Error ? err.message : err);
+        providerErrors += 1;
         return fail('server');
       }
+      providerErrors = 0;
+      logOutcome('ok', lang);
       return c.redirect(signupPaths.checkInbox(lang), 303);
     },
   );
