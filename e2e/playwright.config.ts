@@ -22,7 +22,8 @@ export default defineConfig({
   webServer: {
     command: 'docker compose -f compose.yml up --force-recreate',
     url: 'http://localhost:18080/api/health',
-    reuseExistingServer: !process.env.CI,
+    // CI starts the stack before the tests (Lighthouse and the link check reuse it).
+    reuseExistingServer: true,
     timeout: 120_000,
     gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },
   },
