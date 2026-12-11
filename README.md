@@ -57,10 +57,10 @@ link check on every push and pull request.
 
 ## Deployment
 
-### One-time server setup (Hetzner Cloud, about €5 per month)
+### One-time server setup (OVH Public Cloud, about €6 per month)
 
-1. Create an Ubuntu 24.04 server (CX22 or similar, location Nuremberg or Falkenstein)
-   with your SSH key. Enable the provider's firewall for ports 22, 80 and 443.
+1. Create an Ubuntu 26.04 instance (d2-2, region Gravelines) in the Public Cloud project
+   with the SSH key `~/.ssh/dnspetition_ed25519.pub`. Allow ports 22, 80 and 443.
 2. Install Docker, create a `deploy` user in the `docker` group and the app directory:
    ```sh
    apt-get update && apt-get install -y docker.io docker-compose-v2 rsync

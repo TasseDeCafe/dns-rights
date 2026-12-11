@@ -3,7 +3,7 @@
 One line per deviation from the brief (`docs/brief.md`), newest last.
 
 - 2026-12-11: Separate Hono API next to the static Astro site (not Astro server endpoints): pages stay plain files that survive an API outage.
-- 2026-12-11: Hosting on one Hetzner server (Caddy + API), no CDN: OONI reports Bunny CDN was also hit by the Spanish LaLiga IP blocks; the authoritative DNS server for the later resolver check also needs a server.
+- 2026-12-11: Hosting on one server (Caddy + API), no CDN: OONI reports Bunny CDN was also hit by the Spanish LaLiga IP blocks; the authoritative DNS server for the later resolver check also needs a server.
 - 2026-12-11: Double opt-in, storage and unsubscribe are run by the mail provider (draft: Brevo, France); our server stores no email addresses.
 - 2026-12-11: Spam protection is a honeypot, an Origin check and per-IP/per-address rate limits; no CAPTCHA, because every CAPTCHA either needs JavaScript or a third party.
 - 2026-12-11: Countdown counts whole days (Cloudflare gives no time of day); rendered at build, rebuilt daily, refreshed by a small script.
@@ -13,3 +13,4 @@ One line per deviation from the brief (`docs/brief.md`), newest last.
 - 2026-12-11: Walkthrough screenshots are omitted rather than shown as placeholders until the owner supplies them.
 - 2026-12-11: The petitions platform is petitions.lachambre.be (Drupal 11), not the Decidim addresses in the brief. Dutch and French petition pages have different, translated addresses, so the one switch value became two (PETITION_URL_NL, PETITION_URL_FR); setting either one switches the site to live mode.
 - 2026-12-11: The Decidim GraphQL counter idea does not apply to the real platform; the automatic counter needs a new approach (the petition page shows totals per region).
+- 2026-12-11: Server is an OVH Public Cloud instance (d2-2, Gravelines) in the owner's OVH account: OVH VPS had no stock in EU datacenters with anti-DDoS, and one provider keeps billing simple.

@@ -89,7 +89,7 @@ with a throwaway script (keep it in the session scratchpad, not the repo).
 ## Infrastructure access
 
 - Domains dnspetition.be (main) and dnspetitie.be (redirect) are registered at OVHcloud
-  with OVH DNS. The server is an OVH VPS.
+  with OVH DNS. The server is an OVH Public Cloud instance (project "dnspetition").
 - `scripts/ovh <command>` runs the OVH CLI in Docker with a scoped, time-limited token
   from `~/.config/dnspetition/ovh.env`. Never print that file. When it expires, the owner
   renews it (README, "OVH API access"); open the IDE terminal for them to paste the keys.
