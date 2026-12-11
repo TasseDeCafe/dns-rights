@@ -16,5 +16,12 @@ export const CONFIRMATION_SUBJECTS: Record<Lang, string> = {
   en: 'Confirm your sign-up for the DNS petition',
 };
 
+/** Label of the button in the confirmation email, also named on the page after signing up. */
+export const CONFIRMATION_BUTTONS: Record<Lang, string> = {
+  nl: 'Bevestig mijn inschrijving',
+  fr: 'Confirmer mon inscription',
+  en: 'Confirm my sign-up',
+};
+
 /** The confirmation link in our own email leads here; the API adds the address to the list. */
 export const CONFIRM_PATH = '/api/confirm';

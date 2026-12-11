@@ -48,15 +48,21 @@ describe('BrevoProvider', () => {
     await expect(p.requestOptIn(request)).rejects.toBeInstanceOf(BrevoError);
   });
 
-  it('sends our own confirmation as a text-only email', async () => {
+  it('sends our own confirmation in a formatted and a text version', async () => {
     const { p, fetch } = provider(new Response('{}', { status: 201 }));
-    await p.sendConfirmation({ to: 'jan@example.be', subject: 'Confirm', text: 'Link: https://x' });
+    await p.sendConfirmation({
+      to: 'jan@example.be',
+      subject: 'Confirm',
+      text: 'Link: https://x',
+      html: '<a href="https://x">Confirm</a>',
+    });
     const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe('https://api.brevo.com/v3/smtp/email');
     expect(JSON.parse(init.body as string)).toEqual({
       sender: { name: 'Campaign', email: 'contact@example.be' },
       to: [{ email: 'jan@example.be' }],
       subject: 'Confirm',
+      htmlContent: '<a href="https://x">Confirm</a>',
       textContent: 'Link: https://x',
       tags: ['optin'],
     });
@@ -78,7 +84,7 @@ describe('BrevoProvider', () => {
   it('throws when sending or adding fails', async () => {
     const { p } = provider(new Response(JSON.stringify({ code: 'unauthorized' }), { status: 401 }));
     await expect(
-      p.sendConfirmation({ to: 'a@example.be', subject: 's', text: 't' }),
+      p.sendConfirmation({ to: 'a@example.be', subject: 's', text: 't', html: 'h' }),
     ).rejects.toBeInstanceOf(BrevoError);
   });
 });

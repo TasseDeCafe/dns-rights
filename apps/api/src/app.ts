@@ -32,7 +32,7 @@ export interface AppDeps {
   emailLimiter?: RateLimiter;
   devOutbox?: boolean;
   /**
-   * Set: we send our own plain-text confirmation email and add the address to the list
+   * Set: we send our own confirmation email and add the address to the list
    * when its link is clicked. Not set, or when that email cannot be sent: the provider's
    * built-in double opt-in is used.
    */

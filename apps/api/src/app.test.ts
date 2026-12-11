@@ -213,7 +213,17 @@ describe('our own confirmation email', () => {
     expect(mail?.subject).toBe('Confirmez votre inscription à la pétition DNS');
     expect(mail?.text).toContain('Test Owner');
     // The link does not show the address, and nothing else in the email is a link elsewhere.
-    expect(linkIn(mail?.text ?? '').search).not.toContain('jan');
+    const link = linkIn(mail?.text ?? '');
+    expect(link.search).not.toContain('jan');
+    // The formatted version has the same link as a button, and printed in full under it.
+    const html = mail?.html ?? '';
+    const escaped = link.href.replace(/&/g, '&amp;');
+    expect(html).toContain(`<a href="${escaped}"`);
+    expect(html).toContain('>Confirmer mon inscription</a>');
+    expect(html).toContain(`<span style="word-break:break-all;">${escaped}</span>`);
+    expect(
+      html.match(/href="https?:\/\/[^"/]+/g)?.every((u) => u === 'href="https://example.be'),
+    ).toBe(true);
     expect(
       (mail?.text ?? '').match(/https?:\/\/[^\s/]+/g)?.every((u) => u === 'https://example.be'),
     ).toBe(true);

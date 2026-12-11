@@ -61,12 +61,16 @@ export class BrevoProvider implements MailingProvider {
     throw new BrevoError(res.status, code);
   }
 
-  /** POST /v3/smtp/email. Text only: Brevo leaves the links of a text email untouched. */
-  async sendConfirmation({ to, subject, text }: OutgoingMail): Promise<void> {
+  /**
+   * POST /v3/smtp/email. Brevo routes the links of the formatted version through its
+   * click counter and leaves the text version alone.
+   */
+  async sendConfirmation({ to, subject, text, html }: OutgoingMail): Promise<void> {
     const res = await this.#post('/smtp/email', {
       sender: this.#config.sender,
       to: [{ email: to }],
       subject,
+      htmlContent: html,
       textContent: text,
       tags: ['optin'],
     });
