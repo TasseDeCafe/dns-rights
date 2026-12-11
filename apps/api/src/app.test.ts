@@ -1,13 +1,16 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createApp } from './app.ts';
+import { createApp, isSharedAddress } from './app.ts';
 import { DevProvider } from './providers/dev.ts';
 import type { MailingProvider } from './providers/types.ts';
 import { RateLimiter } from './rate-limit.ts';
 
 const ORIGIN = 'https://example.be';
 
-function setup(provider: MailingProvider = new DevProvider()) {
-  const app = createApp({ provider, siteOrigin: ORIGIN });
+function setup(
+  provider: MailingProvider = new DevProvider(),
+  extra: Partial<Parameters<typeof createApp>[0]> = {},
+) {
+  const app = createApp({ provider, siteOrigin: ORIGIN, ...extra });
   const post = (fields: Record<string, string>, headers: Record<string, string> = {}) =>
     app.request('/api/subscribe', {
       method: 'POST',
@@ -94,6 +97,28 @@ describe('POST /api/subscribe', () => {
     expect(res.headers.get('location')).toBe('/fr/signup/error/rate/');
   });
 
+  it('does not let visitors behind the Docker gateway share the per-client limit', async () => {
+    const { post } = setup();
+    for (let i = 0; i < 20; i++) {
+      const ok = await post(
+        { ...valid, email: `v${i}@example.be` },
+        { 'x-forwarded-for': '172.18.0.1' },
+      );
+      expect(ok.headers.get('location'), `signup ${i}`).toContain('check-inbox');
+    }
+  });
+
+  it('still limits the shared bucket', async () => {
+    const { post } = setup(undefined, { sharedLimiter: new RateLimiter(2, 60_000) });
+    for (let i = 0; i < 2; i++)
+      await post({ ...valid, email: `s${i}@example.be` }, { 'x-forwarded-for': '172.18.0.1' });
+    const res = await post(
+      { ...valid, email: 's9@example.be' },
+      { 'x-forwarded-for': '172.18.0.1' },
+    );
+    expect(res.headers.get('location')).toBe('/fr/signup/error/rate/');
+  });
+
   it('shows a server error when the provider fails, without logging the address', async () => {
     const failing: MailingProvider = {
       name: 'failing',
@@ -123,4 +148,22 @@ describe('RateLimiter', () => {
     now = 1000;
     expect(limiter.hit('k')).toBe(true);
   });
+});
+
+describe('isSharedAddress', () => {
+  it.each([
+    '172.18.0.1',
+    '10.0.0.5',
+    '192.168.1.1',
+    '127.0.0.1',
+    '::ffff:172.18.0.1',
+    '::1',
+    'fd00::1',
+    'fe80::1',
+    'unknown',
+  ])('%s is shared', (ip) => expect(isSharedAddress(ip)).toBe(true));
+  it.each(['203.0.113.7', '172.32.0.1', '81.82.1.2', '2a02:a03f::1', '2001:db8::1'])(
+    '%s is a visitor',
+    (ip) => expect(isSharedAddress(ip)).toBe(false),
+  );
 });

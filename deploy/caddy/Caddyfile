@@ -1,5 +1,13 @@
 # Campaign server: one Caddy for staging and production.
 # Each environment has its own file in sites/; the production one is only copied to
 # the server by the first production deploy (which the owner approves).
+{
+	# Requests for hosts we don't serve (mostly bots on the bare IP) would otherwise be
+	# logged here with full IP addresses. The sites keep their own masked logs.
+	log default {
+		exclude http.log.access
+	}
+}
+
 import snippets/*.caddy
 import sites/*.caddy

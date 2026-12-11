@@ -19,6 +19,12 @@ export interface AppDeps {
   siteOrigin: string;
   /** Per-client limit: a handful of signups per 10 minutes. */
   ipLimiter?: RateLimiter;
+  /**
+   * Limit for requests whose client address is a private one. Docker hands IPv6
+   * connections to Caddy from its own gateway (172.x), so all those visitors share
+   * that address: they get one generous bucket instead of the per-client limit.
+   */
+  sharedLimiter?: RateLimiter;
   /** Per-address limit, so nobody can flood someone's inbox with confirmations. */
   emailLimiter?: RateLimiter;
   devOutbox?: boolean;
@@ -37,6 +43,21 @@ function clientKey(c: Context): string {
   return xff?.split(',').at(-1)?.trim() || 'unknown';
 }
 
+/**
+ * True for addresses that cannot be a visitor's own: loopback, private IPv4 ranges
+ * (including IPv4-mapped IPv6), IPv6 unique-local and link-local, and unknown.
+ */
+export function isSharedAddress(ip: string): boolean {
+  const v4 = ip.replace(/^::ffff:/i, '');
+  const m = /^(\d+)\.(\d+)\.\d+\.\d+$/.exec(v4);
+  if (m) {
+    const [a, b] = [Number(m[1]), Number(m[2])];
+    return a === 10 || a === 127 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168);
+  }
+  const lower = ip.toLowerCase();
+  return lower === 'unknown' || lower === '::1' || /^f[cd]/.test(lower) || /^fe[89ab]/.test(lower);
+}
+
 function sameOrigin(c: Context, siteOrigin: string): boolean {
   const origin = c.req.header('origin');
   // Browsers send Origin on POST; old ones may not. Absent is allowed, foreign is not.
@@ -45,6 +66,7 @@ function sameOrigin(c: Context, siteOrigin: string): boolean {
 
 export function createApp(deps: AppDeps): Hono {
   const ipLimiter = deps.ipLimiter ?? new RateLimiter(5, 10 * 60_000);
+  const sharedLimiter = deps.sharedLimiter ?? new RateLimiter(120, 10 * 60_000);
   const emailLimiter = deps.emailLimiter ?? new RateLimiter(3, 24 * 60 * 60_000);
   const app = new Hono();
 
@@ -79,7 +101,9 @@ export function createApp(deps: AppDeps): Hono {
       const email = field(F.email).toLowerCase();
       if (email.length > 254 || !EMAIL.test(email)) return fail('email');
 
-      if (!ipLimiter.hit(clientKey(c)) || !emailLimiter.hit(email)) return fail('rate');
+      const client = clientKey(c);
+      const limiter = isSharedAddress(client) ? sharedLimiter : ipLimiter;
+      if (!limiter.hit(client) || !emailLimiter.hit(email)) return fail('rate');
 
       const rawRegion = field(F.region);
       const region = isRegion(rawRegion) ? rawRegion : undefined;
