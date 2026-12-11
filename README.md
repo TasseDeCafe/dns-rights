@@ -74,6 +74,31 @@ The server was created with `deploy/cloud-init.yaml` (deploy user, Docker, key-o
 automatic security updates) behind the Hetzner firewall `dnspetition-web`
 (ports 22, 80, 443). Manage it with `hcloud` (context `dnspetition`).
 
+Caddy runs on the server's own network (`network_mode: host`), so it sees each visitor's
+real address; the signup APIs listen on the server's localhost only (production
+`127.0.0.1:8787`, staging `127.0.0.1:8788`). Caddy and `deploy/docker-compose.yml` are
+shared by both environments: a change to either reaches production with the next deploy
+of any environment.
+
+### Server logs
+
+| Log | Where | What is in it | Kept |
+| --- | --- | --- | --- |
+| Access log (both sites) | `/data/logs/access.log` in the Docker volume `caddy_data` | Time, address requested, status, size, duration and a shortened visitor address (IPv4: first two of four numbers; IPv6: first 32 bits). No headers, so no browser name, referrer or cookies. | New file every day; deleted 10 days after it is closed (at most 12 days, the privacy notice says 14) |
+| Caddy container log | `docker compose logs caddy` | Start-up, certificate and error messages. No visitor requests. | 3 files of 10 MB; emptied when the container is recreated |
+| API container logs | `docker compose logs api-production` (or `api-staging`) | Start-up line and mail provider errors, never an email or IP address. Staging also logs one line per signup (language only). | Same |
+| System journal | `journalctl` (root only) | SSH log-in attempts with full addresses, fail2ban bans. Nothing about site visitors. | Ubuntu's default |
+
+Read the access log with
+`ssh dnspetition 'cd /opt/dns-rights && docker compose exec -T caddy tail /data/logs/access.log'`.
+The container log limits come from `/etc/docker/daemon.json` (written by
+`deploy/cloud-init.yaml`), not from the compose file.
+
+If the API log (or `scripts/status.sh`) says "Caddy passed a private client address", Caddy is no longer
+passing visitors' real addresses (this happened to all IPv6 visitors on 2026-12-11, when
+Caddy sat behind Docker's published ports). Those signups then share one bucket of 120
+per 10 minutes instead of 5 per visitor; check `client_ip` in the access log.
+
 ### Deploys from GitHub
 
 `.github/workflows/deploy.yml` deploys staging on every push to `main` and production

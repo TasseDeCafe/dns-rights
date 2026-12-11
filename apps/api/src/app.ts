@@ -20,12 +20,13 @@ export interface AppDeps {
   provider: MailingProvider;
   /** Public origin of the site, without trailing slash. */
   siteOrigin: string;
-  /** Per-client limit: a handful of signups per 10 minutes. */
+  /** Per-client limit: a handful of signups per 10 minutes (IPv6: per /64 network). */
   ipLimiter?: RateLimiter;
   /**
-   * Limit for requests whose client address is a private one. Docker hands IPv6
-   * connections to Caddy from its own gateway (172.x), so all those visitors share
-   * that address: they get one generous bucket instead of the per-client limit.
+   * Safety net for requests whose client address is a private one, which means the
+   * proxy is not passing visitors' real addresses (on 2026-12-11 Docker handed every
+   * IPv6 connection to Caddy from its own gateway, 172.x). Those visitors would all
+   * share one per-client bucket, so they get one generous bucket instead.
    */
   sharedLimiter?: RateLimiter;
   /** Per-address limit, so nobody can flood someone's inbox with confirmations. */
@@ -93,6 +94,24 @@ function logOutcome(outcome: SignupError | 'ok' | 'honeypot', lang: Lang): void 
 
 const message = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
+/**
+ * What the per-client limit counts on. An IPv4 address stands for one connection.
+ * With IPv6 a home or phone gets a whole /64 network and can use any address in it,
+ * so the network is counted, not the single address.
+ */
+export function clientNetwork(ip: string): string {
+  const lower = ip.toLowerCase().replace(/^::ffff:(?=\d+\.)/, '');
+  if (!lower.includes(':')) return lower;
+  const [head = '', tail] = lower.split('::');
+  const groups = head ? head.split(':') : [];
+  if (tail !== undefined) {
+    const rest = tail ? tail.split(':') : [];
+    while (groups.length + rest.length < 8) groups.push('0');
+  }
+  const network = groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, ''));
+  return `${network.join(':')}::/64`;
+}
+
 function sameOrigin(c: Context, siteOrigin: string): boolean {
   const origin = c.req.header('origin');
   // Browsers send Origin on POST; old ones may not. Absent is allowed, foreign is not.
@@ -107,6 +126,16 @@ export function createApp(deps: AppDeps): Hono {
   const app = new Hono();
   // Provider errors in a row: one blip is not an outage, a second one probably is.
   let providerErrors = 0;
+
+  // Says so in the container log, at most once an hour, when the safety net is in use.
+  let warnedAt = Number.NEGATIVE_INFINITY;
+  const warnSharedAddress = () => {
+    if (Date.now() - warnedAt < 60 * 60_000) return;
+    warnedAt = Date.now();
+    console.warn(
+      '[proxy] Caddy passed a private client address: visitors share one rate-limit bucket (see README, "Server logs")',
+    );
+  };
 
   app.get('/api/health', (c) =>
     c.json({
@@ -152,8 +181,10 @@ export function createApp(deps: AppDeps): Hono {
       if (email.length > 254 || !EMAIL.test(email)) return fail('email');
 
       const client = clientKey(c);
-      const limiter = isSharedAddress(client) ? sharedLimiter : ipLimiter;
-      if (!limiter.hit(client) || !emailLimiter.hit(email)) return fail('rate');
+      const shared = isSharedAddress(client);
+      if (shared) warnSharedAddress();
+      const allowed = shared ? sharedLimiter.hit(client) : ipLimiter.hit(clientNetwork(client));
+      if (!allowed || !emailLimiter.hit(email)) return fail('rate');
 
       const rawRegion = field(F.region);
       const region = isRegion(rawRegion) ? rawRegion : undefined;

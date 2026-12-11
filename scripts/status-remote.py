@@ -143,13 +143,19 @@ def signup_outcomes():
     outcomes = collections.Counter()
     confirmations = collections.Counter()
     provider_errors = collections.Counter()
+    proxy_warnings = 0
     for line in (log.stdout + log.stderr).splitlines():
-        if line.startswith(("[subscribe] provider error:", "[confirm] provider error:")):
+        if line.startswith("[proxy] "):
+            proxy_warnings += 1
+        elif line.startswith(("[subscribe] provider error:", "[confirm] provider error:")):
             provider_errors[line.split("provider error:", 1)[1].strip()[:120]] += 1
         elif line.startswith("[subscribe] "):
             outcomes[line.split()[1]] += 1
         elif line.startswith("[confirm] "):
             confirmations[line.split()[1]] += 1
+    if proxy_warnings:
+        print("FAIL  Caddy passed a private client address: visitors share one rate-limit bucket")
+        print("      (README, \"Server logs\"; the API says so at most once an hour)")
     if not outcomes and not provider_errors and not confirmations:
         print("no signup attempts logged (the API logs outcomes since the monitoring release)")
         return
