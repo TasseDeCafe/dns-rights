@@ -21,3 +21,4 @@ One line per deviation from the brief (`docs/brief.md`), newest last.
 - 2026-12-11: No GitHub deploy key for now (owner's choice): without JavaScript the countdown shows only the date, so it needs no daily rebuild.
 - 2026-12-11: The double opt-in emails keep Brevo's open pixel and click redirects (no switch for transactional emails); tracking is set to anonymous and the privacy notice discloses it, pending Brevo support's answer.
 - 2026-12-11: English version added (en, unreviewed) ahead of German, for readers in Belgium who don't read Dutch or French well and for readers abroad; the English petition link falls back to the Dutch page, since the Chamber's platform has no English.
+- 2026-12-11: GitHub deploy key added after all (owner's choice, replaces the earlier "no deploy key" line): the server change for issue #1 has to run at a quiet hour without depending on the owner's Mac being on.

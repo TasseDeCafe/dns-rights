@@ -62,6 +62,7 @@ pnpm --filter e2e build      # build the API and the site in both modes for e2e
 pnpm test:e2e                # Playwright against Docker (Caddy :18080 prelaunch, :18081 live)
 pnpm lighthouse              # Lighthouse CI against the same stack (needs it running:
                              #   docker compose -f e2e/compose.yml up -d)
+scripts/verify-server.sh     # checks the live server after a deploy that touched Caddy or compose
 ```
 
 Screenshots for design review: start the e2e stack, then drive Playwright's Chromium
