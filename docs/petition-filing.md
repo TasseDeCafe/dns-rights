@@ -31,8 +31,10 @@ error, email the correction before publication.
 
 1. Open the published petition in French and in Dutch and copy both addresses from the
    address bar (they should contain the petition number).
-2. Paste them into `PETITION_URL_FR` and `PETITION_URL_NL` in `deploy/env/production.env`
+2. Replace `SOURCES.filing.url` in `apps/site/src/data/facts.ts` with the published French
+   address, and update the pre-launch note if it is still shown.
+3. Paste them into `PETITION_URL_FR` and `PETITION_URL_NL` in `deploy/env/production.env`
    (and `deploy/env/staging.env` to check on staging first), commit.
-3. `scripts/deploy.sh staging`, check https://staging.dnspetition.be, then (with the
+4. `scripts/deploy.sh staging`, check https://staging.dnspetition.be, then (with the
    owner's approval) `scripts/deploy.sh production`.
-4. Send the "petition is open" email to the list (owner's approval; open/click tracking off).
+5. Send the "petition is open" email to the list (owner's approval; open/click tracking off).
