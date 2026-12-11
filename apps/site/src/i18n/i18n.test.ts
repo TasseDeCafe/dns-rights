@@ -1,5 +1,10 @@
 import { readFileSync } from 'node:fs';
-import { CONFIRMATION_SUBJECTS, LANGS, MAIL_SENDER_NAME } from '@dns-rights/shared';
+import {
+  CONFIRMATION_BUTTONS,
+  CONFIRMATION_SUBJECTS,
+  LANGS,
+  MAIL_SENDER_NAME,
+} from '@dns-rights/shared';
 import { describe, expect, it } from 'vitest';
 import { FACT_IDS, FACTS, SOURCES } from '../data/facts.ts';
 import { dictionaries, fill } from './index.ts';
@@ -50,14 +55,15 @@ describe.each(LANGS)('%s dictionary', (lang) => {
     expect(dict.signup.notSignature.length).toBeGreaterThan(0);
   });
 
-  it('names the confirmation email by the subject and sender it really has', () => {
+  it('names the confirmation email by the subject, sender and button it really has', () => {
     const emails = new URL('../../../../docs/emails/', import.meta.url);
     const read = (name: string) => readFileSync(new URL(name, emails), 'utf8');
-    // Brevo's fallback templates use the same subject as our own email.
+    // Brevo's fallback templates use the same subject and button as our own email.
+    expect(read(`doi-${lang}.html`)).toContain(`>${CONFIRMATION_BUTTONS[lang]}</a>`);
     expect(read(`subject-${lang}.txt`).trim()).toBe(CONFIRMATION_SUBJECTS[lang]);
     expect(read('README.md')).toContain(`Sender: \`${MAIL_SENDER_NAME} <`);
     const text = dict.pages.checkInbox.steps.join(' ');
-    for (const part of ['{sender}', '{subject}']) expect(text).toContain(part);
+    for (const part of ['{sender}', '{subject}', '{button}']) expect(text).toContain(part);
   });
 });
 

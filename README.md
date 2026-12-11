@@ -146,7 +146,7 @@ Set up on 2026-12-11:
   with `sh scripts/set-server-secret.sh production BREVO_API_KEY` (hidden input, sent
   over SSH standard input). It replaces `dnspetition-server` (contacts only), which was
   enough for Brevo's own double opt-in but cannot send our confirmation email.
-- Confirmation emails: the API sends its own plain-text email and adds the address to
+- Confirmation emails: the API sends its own email (button, plus a text version) and adds the address to
   the list when its link is opened (`docs/emails/README.md` explains why). That needs
   two more lines in `/opt/dns-rights/.env.production`: `CONFIRM_SECRET` (random, made on
   the server with `openssl rand -base64 48`; never leaves it) and `OWNER_NAME` (signs the

@@ -27,13 +27,14 @@ test('the signup works without JavaScript', async ({ page, request }) => {
     page.getByRole('listitem').filter({ hasText: 'DNS-petitie / Pétition DNS' }),
   ).toContainText('Bevestig je inschrijving voor de DNS-petitie');
 
-  // The confirmation email is our own: plain text, with one link back to this site.
-  type Mail = { to: string; subject: string; text: string };
+  // The confirmation email is our own, with a button that leads back to this site.
+  type Mail = { to: string; subject: string; text: string; html: string };
   const mails = (await (await request.get('/api/dev/mails')).json()) as Mail[];
   const mail = mails.find((m) => m.to === email);
   expect(mail?.subject).toBe('Bevestig je inschrijving voor de DNS-petitie');
   const link = /http:\/\/localhost:18080\/api\/confirm\S+/.exec(mail?.text ?? '')?.[0] ?? '';
   expect(link).not.toContain('nojs-');
+  expect(mail?.html).toContain('>Bevestig mijn inschrijving</a>');
 
   // Nobody is on the list before the link is opened.
   const before = await (await request.get('/api/dev/contacts')).json();

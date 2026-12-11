@@ -3,8 +3,9 @@
 ## Our own email (the normal case)
 
 When `CONFIRM_SECRET` is set on the server, the signup API sends the confirmation
-itself: a plain-text email with one link, through Brevo's transactional API
-(`apps/api/src/emails.ts` has the three texts). The link is
+itself, through Brevo's transactional API (`apps/api/src/emails.ts` has the three
+texts): the campaign's design with a button, plus a text version for mail programs
+that show plain text. The link is
 `/api/confirm?lang=…&t=…`; `t` is the signup itself (address, language, region,
 expiry after 7 days), encrypted with `CONFIRM_SECRET`, so the server stores nothing.
 Opening the link adds the address to the Brevo list with the same attributes as
@@ -21,8 +22,12 @@ day, same sender, all signed correctly (SPF, DKIM, DMARC pass):
 | Plain text through the transactional API (links left alone) | 8 |
 | A plain email from Gmail containing a link to the site | 4 |
 
-Brevo leaves the links of a text-only email untouched, but still counts opens (it
-adds a 1×1 image); the privacy notice says so.
+Brevo routes every link of a formatted email through its click counter and adds a 1×1
+image to count opens (anonymously; no switch on this plan, and the privacy notice says
+so). It leaves text that is not a link alone, so the email also prints the link in full
+under the button: copying that confirms without being counted. The first version of our
+own email (2026-12-11, a few hours) was text only to avoid the click counter; the owner
+preferred a button, which is easier to use and scored no worse.
 
 ## Brevo templates (the fallback)
 

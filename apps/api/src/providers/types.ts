@@ -15,7 +15,7 @@ export interface OptInRequest {
 export interface MailingProvider {
   readonly name: string;
   requestOptIn(request: OptInRequest): Promise<void>;
-  /** Sends our own confirmation email (plain text) instead of the provider's. */
+  /** Sends our own confirmation email instead of the provider's. */
   sendConfirmation(mail: OutgoingMail): Promise<void>;
   /** Adds an address to the list once its owner has confirmed it. */
   addContact(contact: Contact): Promise<void>;
@@ -24,7 +24,10 @@ export interface MailingProvider {
 export interface OutgoingMail {
   to: string;
   subject: string;
+  /** Shown by mail programs that do not display formatted emails. */
   text: string;
+  /** The formatted version. */
+  html: string;
 }
 
 export interface Contact {
