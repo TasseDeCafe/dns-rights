@@ -7,7 +7,8 @@ name: Monitor
 # issue with a comment once the checks pass again.
 on:
   schedule:
-    - cron: "3-59/10 * * * *"
+    # Minutes 3, 13, 23, ... in the form GitHub documents (start/step).
+    - cron: "3/10 * * * *"
   workflow_dispatch:
     inputs:
       test_alert:
