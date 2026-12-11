@@ -264,6 +264,7 @@ export const fr: Dict = {
       intro:
         'Chaque affirmation factuelle de ce site provient de l’une de ces sources. À côté de chaque affirmation figure la date à laquelle nous avons vérifié la source.',
       checked: 'vérifié le {date}',
+      notPublic: 'pas encore publique : la Chambre la publie après sa vérification',
       unchecked: 'à vérifier',
       claims: {
         'cf-cutoff':

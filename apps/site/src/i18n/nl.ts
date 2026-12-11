@@ -267,6 +267,7 @@ export const nl = {
       intro:
         'Elke feitelijke bewering op deze site komt uit een van deze bronnen. Naast elke bewering staat de datum waarop we de bron gecontroleerd hebben.',
       checked: 'gecontroleerd op {date}',
+      notPublic: 'nog niet openbaar: de Kamer publiceert ze na haar controle',
       unchecked: 'nog te controleren',
       claims: {
         'cf-cutoff':

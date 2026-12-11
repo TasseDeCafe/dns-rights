@@ -31,8 +31,8 @@ error, email the correction before publication.
 
 1. Open the published petition in French and in Dutch and copy both addresses from the
    address bar (they should contain the petition number).
-2. Replace `SOURCES.filing.url` in `apps/site/src/data/facts.ts` with the published French
-   address, and update the pre-launch note if it is still shown.
+2. Add the published French address as `SOURCES.filing.url` in `apps/site/src/data/facts.ts`
+   (left out while the page answers "Accès refusé" to the public), and update the pre-launch note if it is still shown.
 3. Paste them into `PETITION_URL_FR` and `PETITION_URL_NL` in `deploy/env/production.env`
    (and `deploy/env/staging.env` to check on staging first), commit.
 4. `scripts/deploy.sh staging`, check https://staging.dnspetition.be, then (with the

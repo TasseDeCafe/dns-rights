@@ -10,7 +10,8 @@
 export interface Source {
   title: string;
   publisher: string;
-  url: string;
+  /** Omitted while the source is not public yet; the sources page then says so. */
+  url?: string;
   published?: string;
 }
 
@@ -34,9 +35,9 @@ export const SOURCES = {
   filing: {
     title: 'Bloquer les sites, pas l’annuaire d’internet : réformer les ordres de blocage DNS',
     publisher: 'Plateforme des pétitions de la Chambre',
-    // The address shown while the petition is "Soumise"; replace it with the published
-    // address (it will probably gain the petition number), see docs/petition-filing.md.
-    url: 'https://petitions.lachambre.be/fr/petitions/bloquer-les-sites-pas-lannuaire-dinternet-reformer-les-ordres-de-blocage-dns',
+    // No url until the Chamber publishes the petition: while it is "Soumise" its page
+    // answers "Accès refusé" to everyone but the petitioner. Add the published address
+    // then (it will probably gain the petition number), see docs/petition-filing.md.
     published: '2026-12-11',
   },
   torrentfreak: {

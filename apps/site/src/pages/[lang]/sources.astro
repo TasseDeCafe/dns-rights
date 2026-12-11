@@ -1,6 +1,6 @@
 ---
 import type { Lang } from '@dns-rights/shared';
-import { FACT_IDS, FACTS, SOURCES } from '../../data/facts';
+import { FACT_IDS, FACTS, SOURCES, type Source } from '../../data/facts';
 import { fill, formatDate, langPaths, t } from '../../i18n';
 import Base from '../../layouts/Base.astro';
 
@@ -17,12 +17,13 @@ const s = t(lang).pages.sources;
       {
         FACT_IDS.map((id) => {
           const fact = FACTS[id];
-          const source = SOURCES[fact.source];
+          const source: Source = SOURCES[fact.source];
           return (
             <li id={id}>
               <p>{s.claims[id]}</p>
               <p class="muted">
-                <a href={source.url}>{source.title}</a> ({source.publisher}),{' '}
+                {source.url ? <a href={source.url}>{source.title}</a> : source.title} ({source.publisher}
+                {source.url ? '' : `, ${s.notPublic}`}),{' '}
                 {fact.checked ? fill(s.checked, { date: formatDate(lang, fact.checked) }) : s.unchecked}
               </p>
             </li>
