@@ -106,6 +106,14 @@ No analytics, no cookies: only the server's own logs and the mail provider's tot
   When the checks fail twice in a row it opens an issue labelled `monitor` that mentions
   the owner (GitHub emails them), and closes it when the checks pass again. GitHub pauses
   scheduled workflows after 60 days without a commit; it emails the owner before it does.
+- **Second watcher, on the server.** GitHub does not always start scheduled workflows
+  (on launch day it started none). So the server also runs the same checks itself every
+  five minutes (`scripts/server-monitor.py`, a cron job of the `deploy` user that every
+  deploy reinstalls). After two failures in a row it emails the contact address through
+  Brevo, and once more when the checks pass again. It cannot notice the whole server
+  being unreachable, or Brevo itself being down: that is what the GitHub workflow is
+  for. `ssh dnspetition python3 /opt/dns-rights/monitor/scripts/server-monitor.py --test`
+  sends a test email.
 - **Report.** `scripts/status.sh [hours]` prints the same checks plus, from the server:
   load, containers, page views, server errors, signup outcomes per reason, and Brevo's
   totals (sent, delivered, refused per mailbox provider, what is left of the plan).

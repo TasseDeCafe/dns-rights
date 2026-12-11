@@ -56,6 +56,19 @@ def server():
         print(f"{flag} {name}: {state}")
 
 
+def monitors():
+    title("The server's own check (every five minutes)")
+    try:
+        state = json.load(open("/opt/dns-rights/monitor/state.json"))
+    except (OSError, ValueError):
+        print("CHECK no result yet: is the cron job installed? (crontab -l)")
+        return
+    flag = "FAIL " if state.get("failing") else "ok   "
+    what = "failing" if state.get("failing") else "all checks pass"
+    mailed = ", alert email sent" if state.get("alerted") else ""
+    print(f"{flag} last run {state.get('checked')} (Belgian time): {what}{mailed}")
+
+
 def access_log():
     """Yields the access-log entries of the period (current file and rotated ones)."""
     cat = 'for f in /data/logs/access*; do case "$f" in *.gz) zcat "$f";; *) cat "$f";; esac; done'
@@ -142,7 +155,7 @@ def signup_outcomes():
         return
     meaning = {
         "ok": "accepted, confirmation email requested",
-        "consent": "box not ticked (includes the monitor's test every 10 minutes)",
+        "consent": "box not ticked (almost all are the monitors' own tests)",
         "email": "address did not look valid",
         "rate": "too many attempts",
         "origin": "form sent from another site",
@@ -238,7 +251,7 @@ def brevo():
         print(f"FAIL  could not reach Brevo: {err}")
 
 
-for section in (server, traffic, signup_outcomes, brevo):
+for section in (server, monitors, traffic, signup_outcomes, brevo):
     try:
         section()
     except Exception as err:
