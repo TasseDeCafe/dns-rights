@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createApp, isSharedAddress } from './app.ts';
+import { clientNetwork, createApp, isSharedAddress } from './app.ts';
 import { DevProvider } from './providers/dev.ts';
 import type { MailingProvider } from './providers/types.ts';
 import { RateLimiter } from './rate-limit.ts';
@@ -111,6 +111,35 @@ describe('POST /api/subscribe', () => {
     expect(res.headers.get('location')).toBe('/fr/signup/error/rate/');
   });
 
+  it('counts IPv6 visitors per /64 network, not per address', async () => {
+    const { post } = setup();
+    for (let i = 0; i < 5; i++) {
+      const ok = await post(
+        { ...valid, email: `n${i}@example.be` },
+        { 'x-forwarded-for': `2a02:a03f:1:2:${i}::1` },
+      );
+      expect(ok.headers.get('location'), `signup ${i}`).toContain('check-inbox');
+    }
+    const same = await post(
+      { ...valid, email: 'n6@example.be' },
+      { 'x-forwarded-for': '2a02:a03f:1:2:ffff::9' },
+    );
+    expect(same.headers.get('location')).toBe('/fr/signup/error/rate/');
+    const other = await post(
+      { ...valid, email: 'n7@example.be' },
+      { 'x-forwarded-for': '2a02:a03f:1:3::1' },
+    );
+    expect(other.headers.get('location')).toContain('check-inbox');
+  });
+});
+
+describe('POST /api/subscribe behind a proxy that hides visitor addresses', () => {
+  let warn: ReturnType<typeof vi.spyOn>;
+  beforeEach(() => {
+    warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+  afterEach(() => warn.mockRestore());
+
   it('does not let visitors behind the Docker gateway share the per-client limit', async () => {
     const { post } = setup();
     for (let i = 0; i < 20; i++) {
@@ -133,6 +162,16 @@ describe('POST /api/subscribe', () => {
     expect(res.headers.get('location')).toBe('/fr/signup/error/rate/');
   });
 
+  it('warns once in the log, without the address', async () => {
+    const { post } = setup();
+    for (let i = 0; i < 3; i++)
+      await post({ ...valid, email: `w${i}@example.be` }, { 'x-forwarded-for': '172.18.0.1' });
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(JSON.stringify(warn.mock.calls)).not.toContain('172.18');
+  });
+});
+
+describe('POST /api/subscribe failures', () => {
   it('shows a server error when the provider fails, without logging the address', async () => {
     const failing: MailingProvider = {
       ...unused,
@@ -320,6 +359,18 @@ describe('RateLimiter', () => {
     now = 1000;
     expect(limiter.hit('k')).toBe(true);
   });
+});
+
+describe('clientNetwork', () => {
+  it.each([
+    ['203.0.113.7', '203.0.113.7'],
+    ['::ffff:203.0.113.7', '203.0.113.7'],
+    ['2a02:a03f:1:2:3:4:5:6', '2a02:a03f:1:2::/64'],
+    ['2A02:A03F:0001:0002::1', '2a02:a03f:1:2::/64'],
+    ['2a02:a03f::1', '2a02:a03f:0:0::/64'],
+    ['2a02:a03f:1:2::', '2a02:a03f:1:2::/64'],
+    ['2001:db8:0:1:2:3:4:5', '2001:db8:0:1::/64'],
+  ])('%s is counted as %s', (ip, network) => expect(clientNetwork(ip)).toBe(network));
 });
 
 describe('isSharedAddress', () => {

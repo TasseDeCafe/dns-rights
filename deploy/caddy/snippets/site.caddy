@@ -4,12 +4,16 @@
 	import security
 	encode zstd gzip
 
-	# Access log without full IP addresses (last two bytes of IPv4 removed) and
-	# without request headers; rotated and deleted after 14 days.
+	# Access log without full IP addresses (IPv4: last two bytes removed; IPv6: only
+	# the first 32 bits kept) and without request headers. A new file starts every day
+	# (or at 20 MiB) and files are deleted 10 days after they were closed, so entries
+	# are gone after 11 to 12 days: inside the 14 days the privacy notice promises.
+	# Without roll_interval a quiet site would keep one file far longer.
 	log {
 		output file /data/logs/access.log {
 			roll_size 20MiB
-			roll_keep_for 336h
+			roll_interval 24h
+			roll_keep_for 240h
 		}
 		format filter {
 			request>remote_ip ip_mask 16 32

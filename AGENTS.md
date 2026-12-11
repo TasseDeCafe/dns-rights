@@ -112,6 +112,12 @@ with a throwaway script (keep it in the session scratchpad, not the repo).
   very new releases are blocked by `minimumReleaseAge` unless listed in
   `minimumReleaseAgeExclude`.
 - Port 8081 is used by something else on the owner's Mac, so e2e uses 18080/18081.
+- One Caddy and one `deploy/docker-compose.yml` serve staging and production. Every deploy
+  uploads the compose file and the Caddy snippets, so a change to them reaches production
+  with a staging deploy too: treat such changes as production changes (owner's approval).
+- Caddy runs with `network_mode: host`; the APIs are published on the server's localhost
+  (production 8787, staging 8788). Never put Caddy back behind Docker's published ports:
+  IPv6 visitors then all arrive from the bridge gateway address.
 - The owner's home network intercepts plain DNS (port 53), even queries sent straight to
   OVH's nameservers. Verify DNS from the server (`ssh dnspetition dig ...`) or over
   DNS-over-HTTPS (`https://dns.google/resolve?name=...`), not with local `dig`.

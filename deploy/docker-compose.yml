@@ -4,13 +4,13 @@
 #   api/<env>.js      the signup API bundle per environment
 #   .env.<env>        API settings per environment (secrets, never in git)
 services:
+  # Caddy uses the server's own network (ports 80 and 443), so it sees every visitor's
+  # real address. Behind Docker's published ports, all IPv6 visitors arrived from the
+  # bridge gateway (172.18.0.1) and shared one rate-limit bucket.
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
+    network_mode: host
     volumes:
       - ./caddy:/etc/caddy:ro
       - ./releases:/srv/releases:ro
@@ -28,6 +28,9 @@ services:
       NODE_ENV: production
       HOST: 0.0.0.0
       PORT: 8787
+    # Reachable from Caddy on the server only, never from outside.
+    ports:
+      - "127.0.0.1:8788:8787"
     volumes:
       - ./api/staging.js:/app/server.js:ro
     read_only: true
@@ -43,6 +46,8 @@ services:
       NODE_ENV: production
       HOST: 0.0.0.0
       PORT: 8787
+    ports:
+      - "127.0.0.1:8787:8787"
     volumes:
       - ./api/production.js:/app/server.js:ro
     read_only: true
