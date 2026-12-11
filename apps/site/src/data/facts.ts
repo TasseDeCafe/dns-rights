@@ -64,6 +64,7 @@ export const FACTS = {
   'platform-login': { source: 'platform', checked: '2026-12-11' },
   'platform-paper': { source: 'platform', checked: '2026-12-11' },
   'platform-review': { source: 'platform', checked: '2026-12-11' },
+  'platform-languages': { source: 'platform', checked: '2026-12-11' },
   'petition-filed': { source: 'filing', checked: '2026-12-11' },
   'quad9-france': { source: 'torrentfreak', checked: '2026-12-11' },
 } as const satisfies Record<string, { source: SourceId; checked: string | null }>;

@@ -7,4 +7,5 @@ import type { Lang } from '@dns-rights/shared';
 export const processors: Record<Lang, { mail: string; host: string }> = {
   nl: { mail: 'Brevo (Frankrijk)', host: 'Hetzner Online (Duitsland)' },
   fr: { mail: 'Brevo (France)', host: 'Hetzner Online (Allemagne)' },
+  en: { mail: 'Brevo (France)', host: 'Hetzner Online (Germany)' },
 };

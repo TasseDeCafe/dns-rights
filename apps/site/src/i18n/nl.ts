@@ -295,6 +295,8 @@ export const nl = {
           'Papieren en online handtekeningen kunnen gecombineerd worden. Handtekeningen mogen tot twee jaar lang verzameld worden.',
         'platform-review':
           'De Kamer gaat eerst na of een petitie ontvankelijk is en publiceert ze pas daarna. Ze deelt haar beslissing in principe binnen ongeveer 20 dagen mee.',
+        'platform-languages':
+          'Het petitieplatform van de Kamer bestaat in het Nederlands, het Frans en het Duits.',
         'petition-filed':
           'Deze petitie werd op 11 december 2026 ingediend op het platform van de Kamer, in het Frans, Nederlands en Duits, met een vraag om gehoord te worden.',
         'quad9-france':

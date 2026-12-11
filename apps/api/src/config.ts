@@ -16,6 +16,7 @@ const schema = z
     BREVO_LIST_ID: id.optional(),
     BREVO_TEMPLATE_NL: id.optional(),
     BREVO_TEMPLATE_FR: id.optional(),
+    BREVO_TEMPLATE_EN: id.optional(),
     /** Exposes GET /api/dev/outbox. Only for local runs and end-to-end tests. */
     DEV_OUTBOX: z.stringbool().default(false),
   })
@@ -26,6 +27,7 @@ const schema = z
       'BREVO_LIST_ID',
       'BREVO_TEMPLATE_NL',
       'BREVO_TEMPLATE_FR',
+      'BREVO_TEMPLATE_EN',
     ] as const) {
       if (env[key] === undefined)
         ctx.addIssue({ code: 'custom', path: [key], message: 'required when MAIL_PROVIDER=brevo' });
@@ -49,7 +51,11 @@ export function createProvider(env: Env): MailingProvider {
     return new BrevoProvider({
       apiKey: env.BREVO_API_KEY as string,
       listId: env.BREVO_LIST_ID as number,
-      templates: { nl: env.BREVO_TEMPLATE_NL as number, fr: env.BREVO_TEMPLATE_FR as number },
+      templates: {
+        nl: env.BREVO_TEMPLATE_NL as number,
+        fr: env.BREVO_TEMPLATE_FR as number,
+        en: env.BREVO_TEMPLATE_EN as number,
+      },
     });
   }
   return new DevProvider();

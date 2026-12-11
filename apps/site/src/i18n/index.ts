@@ -1,10 +1,11 @@
 import { LANGS, type Lang } from '@dns-rights/shared';
+import { en } from './en.ts';
 import { fr } from './fr.ts';
 import { type Dict, nl } from './nl.ts';
 
 export type { Dict };
 
-export const dictionaries: Record<Lang, Dict> = { nl, fr };
+export const dictionaries: Record<Lang, Dict> = { nl, fr, en };
 
 export function t(lang: Lang): Dict {
   return dictionaries[lang];

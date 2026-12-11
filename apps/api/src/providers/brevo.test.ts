@@ -10,7 +10,12 @@ const request = {
 
 function provider(response: Response) {
   const fetch = vi.fn(async () => response);
-  const p = new BrevoProvider({ apiKey: 'k', listId: 7, templates: { nl: 11, fr: 12 }, fetch });
+  const p = new BrevoProvider({
+    apiKey: 'k',
+    listId: 7,
+    templates: { nl: 11, fr: 12, en: 13 },
+    fetch,
+  });
   return { p, fetch };
 }
 

@@ -292,6 +292,8 @@ export const fr: Dict = {
           'Les signatures papier et en ligne peuvent être combinées. La récolte des signatures peut durer jusqu’à deux ans.',
         'platform-review':
           'La Chambre vérifie d’abord si une pétition est recevable et ne la publie qu’ensuite. Elle communique sa décision en principe dans les 20 jours environ.',
+        'platform-languages':
+          'La plateforme des pétitions de la Chambre existe en néerlandais, en français et en allemand.',
         'petition-filed':
           'Cette pétition a été déposée sur la plateforme de la Chambre le 11 décembre 2026, en français, en néerlandais et en allemand, avec une demande d’audition.',
         'quad9-france':

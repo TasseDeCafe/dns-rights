@@ -19,9 +19,10 @@ test('other browsers get the language chooser', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Français' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Nederlands' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'English' })).toBeVisible();
 });
 
-for (const lang of ['nl', 'fr'] as const) {
+for (const lang of ['nl', 'fr', 'en'] as const) {
   test(`${lang}: every share link points at the ${lang} page`, async ({ page }) => {
     await page.goto(`/${lang}/`);
     const links = page.locator('[data-share]');

@@ -1,8 +1,9 @@
 /**
- * Languages the site is published in. Dutch and French block the launch;
- * German and English follow (add them here once their dictionaries exist).
+ * Languages the site is published in. The Chamber's platform has no English, so an
+ * English reader's petition link falls back to the first language with an address
+ * (see petition.ts). German follows once its dictionary exists.
  */
-export const LANGS = ['nl', 'fr'] as const;
+export const LANGS = ['nl', 'fr', 'en'] as const;
 export type Lang = (typeof LANGS)[number];
 
 /** Language used when nothing better is known (e.g. a malformed form post). */
