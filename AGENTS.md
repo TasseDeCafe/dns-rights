@@ -108,6 +108,11 @@ with a throwaway script (keep it in the session scratchpad, not the repo).
   very new releases are blocked by `minimumReleaseAge` unless listed in
   `minimumReleaseAgeExclude`.
 - Port 8081 is used by something else on the owner's Mac, so e2e uses 18080/18081.
+- The owner's home network intercepts plain DNS (port 53), even queries sent straight to
+  OVH's nameservers. Verify DNS from the server (`ssh dnspetition dig ...`) or over
+  DNS-over-HTTPS (`https://dns.google/resolve?name=...`), not with local `dig`.
+- DNS records use a 300 s TTL. After changing an address, browsers that cached the old one
+  (Firefox keeps its own cache) may need `about:networking#dns` → Clear DNS Cache.
 - Biome cannot see usage inside Astro templates; unused-import rules are off for `.astro`.
 - The Chamber's petitions platform is petitions.lachambre.be (Drupal 11, not Decidim as the
   brief assumed). It shows a bot check to automated requests: read it through Claude in
