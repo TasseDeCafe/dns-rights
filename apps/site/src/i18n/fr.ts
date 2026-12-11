@@ -37,6 +37,8 @@ export const fr: Dict = {
     ctaLive: 'Signer sur le site de la Chambre',
     // fact: platform-login
     noteLive: 'Vous vous y identifiez avec itsme ou votre eID. Nous ne voyons jamais vos données.',
+    // fact: cf-cutoff
+    countdownStatic: 'Arrêt de l’annuaire de Cloudflare en Belgique : le 2 janvier 2027.',
     countdownMany: 'Plus que {n} jours avant le 2 janvier.',
     countdownOne: 'Plus qu’un jour avant le 2 janvier.',
     countdownToday: 'C’est aujourd’hui, le 2 janvier.',
@@ -85,7 +87,7 @@ export const fr: Dict = {
         text: 'Des listes publiques des sites bloqués, un contrôle indépendant et un recours pour les sites bloqués à tort.',
       },
     ],
-    note: 'Ce sont les demandes en langage clair. Le texte définitif suivra dès que la pétition sera déposée.',
+    note: 'Ce sont les demandes en langage clair. Le texte déposé à la Chambre demande la même chose, de façon plus détaillée.',
   },
   threshold: {
     title: 'Quand la Chambre doit-elle écouter ?',

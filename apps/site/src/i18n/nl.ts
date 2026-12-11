@@ -38,6 +38,8 @@ export const nl = {
     ctaLive: 'Teken op de website van de Kamer',
     // fact: platform-login
     noteLive: 'Je meldt je daar aan met itsme of je eID. Wij zien je gegevens nooit.',
+    // fact: cf-cutoff
+    countdownStatic: 'Het telefoonboek van Cloudflare stopt in België op 2 januari 2027.',
     countdownMany: 'Nog {n} dagen tot 2 januari.',
     countdownOne: 'Nog 1 dag tot 2 januari.',
     countdownToday: 'Vandaag is het 2 januari.',
@@ -87,7 +89,7 @@ export const nl = {
         text: 'Openbare lijsten van geblokkeerde websites, onafhankelijk toezicht en een klachtenprocedure voor websites die ten onrechte geblokkeerd worden.',
       },
     ],
-    note: 'Dit zijn de vragen in gewone taal. De definitieve tekst volgt zodra de petitie ingediend is.',
+    note: 'Dit zijn de vragen in gewone taal. De tekst die bij de Kamer ingediend is, vraagt hetzelfde, in meer detail.',
   },
   threshold: {
     title: 'Wanneer moet de Kamer luisteren?',

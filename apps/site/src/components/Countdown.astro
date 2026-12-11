@@ -1,16 +1,15 @@
 ---
-import { CUTOFF_DATE, daysUntil, type Lang } from '@dns-rights/shared';
+import { CUTOFF_DATE, type Lang } from '@dns-rights/shared';
 import { t } from '../i18n';
-import { countdownText } from '../lib/countdown';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const h = t(lang).hero;
-// Rendered at build time (CI rebuilds the site daily), then refreshed in the
-// browser so a cached page never shows a stale number.
-const text = countdownText(daysUntil(CUTOFF_DATE), h);
+// Without JavaScript the page shows only the date, which never goes stale (there is
+// no daily rebuild). The script below replaces it with the number of days left.
+const text = h.countdownStatic;
 ---
 
 <p
