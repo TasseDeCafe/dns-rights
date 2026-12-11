@@ -158,8 +158,15 @@ def brevo_get(key, path, **params):
     if params:
         url += "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"api-key": key, "accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=20) as res:
-        return json.load(res)
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as res:
+                return json.load(res)
+        except urllib.error.HTTPError as err:
+            # Brevo allows only a few statistics calls per second: wait and try again.
+            if err.code != 429 or attempt == 3:
+                raise
+            time.sleep(2 * (attempt + 1))
 
 
 def mailbox(address):
@@ -187,7 +194,8 @@ def brevo():
         return
     try:
         for plan in brevo_get(key, "/account").get("plan", []):
-            print(f"plan {plan.get('type')}: {plan.get('credits')} {plan.get('creditsType', 'credits')} left")
+            unit = "emails" if plan.get("creditsType") == "sendLimit" else plan.get("creditsType", "credits")
+            print(f"plan ({plan.get('type')}): {plan.get('credits')} {unit} left")
         start = datetime.datetime.fromtimestamp(SINCE, datetime.timezone.utc).date().isoformat()
         end = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
         report = brevo_get(key, "/smtp/statistics/aggregatedReport", startDate=start, endDate=end)
@@ -195,7 +203,12 @@ def brevo():
         print(f"since {start}: {sent} sent, {report.get('delivered', 0)} delivered, {report.get('uniqueClicks', 0)} people clicked")
         refused = collections.Counter()
         reasons = collections.Counter()
-        for kind in ("softBounces", "hardBounces", "blocked", "invalid", "error", "spam"):
+        # The report's own totals say which kinds happened; only those are looked up.
+        kinds = {"softBounces": "softBounces", "hardBounces": "hardBounces", "blocked": "blocked", "invalid": "invalid", "spam": "spamReports"}
+        for kind, total_field in kinds.items():
+            if not report.get(total_field):
+                continue
+            time.sleep(1)
             events = brevo_get(key, "/smtp/statistics/events", startDate=start, endDate=end, event=kind, limit=500).get("events") or []
             for event in events:
                 refused[mailbox(event.get("email", ""))] += 1
