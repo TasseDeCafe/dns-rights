@@ -141,9 +141,16 @@ Set up on 2026-12-11:
 - Double opt-in templates: #2 Dutch, #1 French, #3 English, all with the tag `optin` (required:
   without it Brevo answers "An active DOI template does not exist"). Source in
   `docs/emails/`.
-- API key `dnspetition-server`: Contacts only, usable only from the server's IPs. Stored
-  in `/opt/dns-rights/.env.production` with `sh scripts/set-server-secret.sh production
-  BREVO_API_KEY` (hidden input, sent over SSH standard input).
+- API key `dnspetition-mail`: restricted to "contact" and "Emails transactionnels" (both
+  "Tous"), usable only from the server's IPs. Stored in `/opt/dns-rights/.env.production`
+  with `sh scripts/set-server-secret.sh production BREVO_API_KEY` (hidden input, sent
+  over SSH standard input). It replaces `dnspetition-server` (contacts only), which was
+  enough for Brevo's own double opt-in but cannot send our confirmation email.
+- Confirmation emails: the API sends its own plain-text email and adds the address to
+  the list when its link is opened (`docs/emails/README.md` explains why). That needs
+  two more lines in `/opt/dns-rights/.env.production`: `CONFIRM_SECRET` (random, made on
+  the server with `openssl rand -base64 48`; never leaves it) and `OWNER_NAME` (signs the
+  email). Remove `CONFIRM_SECRET` and restart the API to go back to Brevo's own flow.
 - Transactional emails (the double opt-in confirmations): Brevo cannot switch tracking
   off here, only make it anonymous. Set on 2026-12-11: Paramètres → Email transactionnel
   → Suivi → "Suivi anonyme des emails ?" = Oui (opens and clicks are counted but not

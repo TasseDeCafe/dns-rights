@@ -27,6 +27,12 @@ function setup(
 
 const valid = { email: 'Jan@Example.be', lang: 'fr', consent: 'yes', region: 'brussels' };
 
+/** For fake providers in tests that only care about one method. */
+const unused = {
+  sendConfirmation: () => Promise.reject(new Error('not expected')),
+  addContact: () => Promise.reject(new Error('not expected')),
+};
+
 // Every signup attempt logs one outcome line; keep the test output quiet and inspectable.
 let info: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {
@@ -129,6 +135,7 @@ describe('POST /api/subscribe', () => {
 
   it('shows a server error when the provider fails, without logging the address', async () => {
     const failing: MailingProvider = {
+      ...unused,
       name: 'failing',
       requestOptIn: () => Promise.reject(new Error('boom')),
     };
@@ -158,6 +165,7 @@ describe('POST /api/subscribe', () => {
   it('reports the mail as failing after two provider errors in a row, and recovers', async () => {
     let broken = true;
     const flaky: MailingProvider = {
+      ...unused,
       name: 'flaky',
       requestOptIn: () => (broken ? Promise.reject(new Error('boom')) : Promise.resolve()),
     };
@@ -181,6 +189,115 @@ describe('POST /api/subscribe', () => {
     const { post } = setup();
     const res = await post({ ...valid, email: `${'a'.repeat(5000)}@example.be` });
     expect(res.status).toBe(413);
+  });
+});
+
+describe('our own confirmation email', () => {
+  const confirm = {
+    secret: 'x'.repeat(40),
+    contactEmail: 'contact@example.be',
+    ownerName: 'Test Owner',
+  };
+  const linkIn = (text: string) =>
+    new URL(/https:\/\/example\.be\/api\/confirm\S+/.exec(text)?.[0] ?? '');
+
+  it('sends a plain email with a direct link instead of asking the provider', async () => {
+    const provider = new DevProvider();
+    const { post } = setup(provider, { confirm });
+    const res = await post(valid);
+    expect(res.headers.get('location')).toBe('/fr/signup/check-inbox/');
+    expect(provider.outbox).toHaveLength(0);
+    expect(provider.mails).toHaveLength(1);
+    const mail = provider.mails[0];
+    expect(mail?.to).toBe('jan@example.be');
+    expect(mail?.subject).toBe('Confirmez votre inscription à la pétition DNS');
+    expect(mail?.text).toContain('Test Owner');
+    // The link does not show the address, and nothing else in the email is a link elsewhere.
+    expect(linkIn(mail?.text ?? '').search).not.toContain('jan');
+    expect(
+      (mail?.text ?? '').match(/https?:\/\/[^\s/]+/g)?.every((u) => u === 'https://example.be'),
+    ).toBe(true);
+  });
+
+  it('adds the address to the list when the link is opened, and only then', async () => {
+    const provider = new DevProvider();
+    const { app, post } = setup(provider, { confirm });
+    await post(valid);
+    expect(provider.contacts).toHaveLength(0);
+    const link = linkIn(provider.mails[0]?.text ?? '');
+
+    const head = await app.request(link.pathname + link.search, { method: 'HEAD' });
+    expect(head.status).toBe(200);
+    expect(provider.contacts).toHaveLength(0);
+
+    const res = await app.request(link.pathname + link.search);
+    expect(res.status).toBe(303);
+    expect(res.headers.get('location')).toBe('/fr/signup/confirmed/');
+    expect(provider.contacts).toEqual([
+      { email: 'jan@example.be', lang: 'fr', region: 'brussels' },
+    ]);
+    expect(logged().join(' ')).not.toMatch(/jan@/i);
+  });
+
+  it('refuses a changed or expired link', async () => {
+    let time = 1_000_000;
+    const provider = new DevProvider();
+    const { app, post } = setup(provider, { confirm, now: () => time });
+    await post(valid);
+    const link = linkIn(provider.mails[0]?.text ?? '');
+
+    // One character changed in the middle (the last ones may hold unused bits).
+    const t = link.searchParams.get('t') ?? '';
+    const tampered = `${t.slice(0, 20)}${t[20] === 'A' ? 'B' : 'A'}${t.slice(21)}`;
+    const changed = await app.request(`${link.pathname}?lang=nl&t=${tampered}`);
+    expect(changed.headers.get('location')).toBe('/nl/signup/error/link/');
+
+    time += 8 * 24 * 60 * 60_000;
+    const late = await app.request(link.pathname + link.search);
+    expect(late.headers.get('location')).toBe('/fr/signup/error/link/');
+    expect(provider.contacts).toHaveLength(0);
+  });
+
+  it("falls back to the provider's confirmation when our email cannot be sent", async () => {
+    const dev = new DevProvider();
+    const provider: MailingProvider = {
+      name: 'half-broken',
+      requestOptIn: (request) => dev.requestOptIn(request),
+      sendConfirmation: () => Promise.reject(new Error('boom')),
+      addContact: (contact) => dev.addContact(contact),
+    };
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { app, post } = setup(provider, { confirm });
+    const res = await post(valid);
+    expect(res.headers.get('location')).toBe('/fr/signup/check-inbox/');
+    expect(dev.outbox).toHaveLength(1);
+    expect(JSON.stringify(error.mock.calls)).toContain('own confirmation');
+    expect(JSON.stringify(error.mock.calls)).not.toMatch(/jan@/i);
+    const health = (await (await app.request('/api/health')).json()) as { mail: string };
+    expect(health.mail).toBe('ok');
+    error.mockRestore();
+  });
+
+  it('shows the server error page when the list cannot be reached at confirmation', async () => {
+    const dev = new DevProvider();
+    const provider: MailingProvider = {
+      name: 'list-down',
+      requestOptIn: (request) => dev.requestOptIn(request),
+      sendConfirmation: (mail) => dev.sendConfirmation(mail),
+      addContact: () => Promise.reject(new Error('boom')),
+    };
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { app, post } = setup(provider, { confirm });
+    await post(valid);
+    const link = linkIn(dev.mails[0]?.text ?? '');
+    const res = await app.request(link.pathname + link.search);
+    expect(res.headers.get('location')).toBe('/fr/signup/error/server/');
+    error.mockRestore();
+  });
+
+  it('has no confirmation link when switched off', async () => {
+    const { app } = setup();
+    expect((await app.request('/api/confirm?t=abc')).status).toBe(404);
   });
 });
 

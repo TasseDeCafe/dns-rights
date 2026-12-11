@@ -128,13 +128,16 @@ def signup_outcomes():
     title(f"Signup outcomes, last {HOURS:g} hours (from the API log)")
     log = run("docker", "logs", "--since", f"{int(HOURS * 60)}m", API)
     outcomes = collections.Counter()
+    confirmations = collections.Counter()
     provider_errors = collections.Counter()
     for line in (log.stdout + log.stderr).splitlines():
-        if line.startswith("[subscribe] provider error:"):
+        if line.startswith(("[subscribe] provider error:", "[confirm] provider error:")):
             provider_errors[line.split("provider error:", 1)[1].strip()[:120]] += 1
         elif line.startswith("[subscribe] "):
             outcomes[line.split()[1]] += 1
-    if not outcomes and not provider_errors:
+        elif line.startswith("[confirm] "):
+            confirmations[line.split()[1]] += 1
+    if not outcomes and not provider_errors and not confirmations:
         print("no signup attempts logged (the API logs outcomes since the monitoring release)")
         return
     meaning = {
@@ -148,6 +151,15 @@ def signup_outcomes():
     }
     for outcome, n in outcomes.most_common():
         print(f"  {n:5d}  {outcome}: {meaning.get(outcome, '')}")
+    clicked = {
+        "ok": "link opened, address added to the list",
+        "link": "link changed or older than 7 days",
+        "server": "the list could not be reached",
+    }
+    if confirmations:
+        print("confirmation links:")
+    for outcome, n in confirmations.most_common():
+        print(f"  {n:5d}  {outcome}: {clicked.get(outcome, '')}")
     print("FAIL  mail provider errors:" if provider_errors else "ok    no mail provider errors")
     for what, n in provider_errors.most_common(5):
         print(f"  {n:5d}  {what}")

@@ -22,5 +22,8 @@ services:
       SITE_ORIGIN: http://localhost:18080
       MAIL_PROVIDER: dev
       DEV_OUTBOX: "true"
+      # Not a secret: only this local test stack uses it.
+      CONFIRM_SECRET: e2e-only-confirmation-secret-0123456789
+      OWNER_NAME: Test Owner
     volumes:
       - ../apps/api/dist/server.js:/app/server.js:ro

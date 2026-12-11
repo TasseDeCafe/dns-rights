@@ -1,6 +1,5 @@
 ---
-import type { Lang } from '@dns-rights/shared';
-import { CONFIRMATION_SENDER } from '../../../data/email';
+import { CONFIRMATION_SUBJECTS, type Lang, MAIL_SENDER_NAME } from '@dns-rights/shared';
 import { fill, langPaths, t } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
 
@@ -9,7 +8,7 @@ const { lang } = Astro.props as { lang: Lang };
 const d = t(lang).pages;
 const c = d.checkInbox;
 // A step may use any of these; fill() ignores the ones it does not mention.
-const email = { sender: CONFIRMATION_SENDER, subject: c.emailSubject, button: c.emailButton };
+const email = { sender: MAIL_SENDER_NAME, subject: CONFIRMATION_SUBJECTS[lang] };
 ---
 
 <Base lang={lang} path="signup/check-inbox/" title={c.title} noindex>

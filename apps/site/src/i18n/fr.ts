@@ -175,7 +175,7 @@ export const fr: Dict = {
     privacy: 'Lire la déclaration de confidentialité',
     submit: 'Me tenir au courant',
     after:
-      'Vous recevrez ensuite un e-mail. Cliquez sur le bouton qu’il contient\u00a0: votre inscription ne compte qu’après ce clic.',
+      'Vous recevrez ensuite un e-mail. Cliquez sur le lien qu’il contient\u00a0: votre inscription ne compte qu’après ce clic.',
     honeypot: 'Laissez ce champ vide',
   },
   faq: {
@@ -235,14 +235,11 @@ export const fr: Dict = {
       notYet: 'Votre inscription n’est pas encore terminée.',
       steps: [
         'Ouvrez l’e-mail de {sender}. Son objet est «\u00a0{subject}\u00a0».',
-        'Dans cet e-mail, cliquez sur le bouton «\u00a0{button}\u00a0». Votre inscription ne compte qu’après ce clic.',
+        'Cliquez sur le lien dans cet e-mail. Votre inscription ne compte qu’après ce clic.',
       ],
       why: 'Nous vérifions ainsi que l’adresse est bien la vôtre.',
       noEmail:
         'Pas d’e-mail après quelques minutes\u00a0? Regardez dans vos spams ou courriers indésirables. Toujours rien\u00a0? Inscrivez-vous à nouveau, si possible avec une autre adresse e-mail.',
-      // Same words as the confirmation email (docs/emails), so people recognise it.
-      emailSubject: 'Confirmez votre inscription à la pétition DNS',
-      emailButton: 'Confirmer mon inscription',
     },
     confirmed: {
       title: 'Votre inscription est confirmée',
@@ -256,6 +253,7 @@ export const fr: Dict = {
         rate: 'Trop de tentatives rapprochées. Réessayez dans dix minutes.',
         origin: 'Le formulaire ne venait pas de ce site. Réessayez depuis la page de la campagne.',
         server: 'L’envoi a échoué. Réessayez plus tard.',
+        link: 'Ce lien de confirmation ne fonctionne pas ou plus. Inscrivez-vous à nouveau\u00a0: vous recevrez un nouveau lien.',
       },
       retry: 'Réessayer',
     },
@@ -328,7 +326,7 @@ export const fr: Dict = {
         },
         {
           title: 'Qui les traite pour nous ?',
-          text: '{mailProcessor} gère la liste de diffusion et envoie les e-mails. L’e-mail de confirmation contient une image invisible et des liens de suivi de Brevo : Brevo compte les ouvertures et les clics de façon anonyme, sans les lier à votre adresse. Nous désactivons ce suivi dans les e-mails de la campagne. {hostProcessor} héberge ce site. Un contrat de sous-traitance est conclu avec chacun. Vos données restent dans l’Union européenne.',
+          text: '{mailProcessor} gère la liste de diffusion et envoie les e-mails. L’e-mail de confirmation est en texte simple et son lien mène directement à ce site. Brevo y ajoute une image invisible et compte les ouvertures de façon anonyme, sans les lier à votre adresse. Si cet e-mail ne peut pas être envoyé, vous recevez la confirmation standard de Brevo, où les clics sont comptés de la même façon. Nous désactivons ce suivi dans les e-mails de la campagne. {hostProcessor} héberge ce site. Un contrat de sous-traitance est conclu avec chacun. Vos données restent dans l’Union européenne.',
         },
         {
           title: 'Combien de temps ?',

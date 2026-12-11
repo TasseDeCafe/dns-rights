@@ -1,4 +1,6 @@
+import { MAIL_SENDER_NAME } from '@dns-rights/shared';
 import { z } from 'zod';
+import type { ConfirmSettings } from './app.ts';
 import { BrevoProvider } from './providers/brevo.ts';
 import { DevProvider } from './providers/dev.ts';
 import type { MailingProvider } from './providers/types.ts';
@@ -17,6 +19,15 @@ const schema = z
     BREVO_TEMPLATE_NL: id.optional(),
     BREVO_TEMPLATE_FR: id.optional(),
     BREVO_TEMPLATE_EN: id.optional(),
+    /**
+     * Turns on our own confirmation email (see app.ts). A long random value; whoever has
+     * it can read and make confirmation links. Without it, the provider's flow is used.
+     */
+    CONFIRM_SECRET: z.string().min(32).optional(),
+    /** Sender of that email and the address it gives for questions. Default: contact@<site>. */
+    MAIL_FROM: z.email().optional(),
+    /** Who runs the campaign; signs the confirmation email. */
+    OWNER_NAME: z.string().optional(),
     /** Exposes GET /api/dev/outbox. Only for local runs and end-to-end tests. */
     DEV_OUTBOX: z.stringbool().default(false),
   })
@@ -46,11 +57,20 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
   return parsed.data;
 }
 
+const mailFrom = (env: Env) => env.MAIL_FROM ?? `contact@${new URL(env.SITE_ORIGIN).hostname}`;
+
+/** Settings for our own confirmation email, or undefined when it is switched off. */
+export function confirmSettings(env: Env): ConfirmSettings | undefined {
+  if (!env.CONFIRM_SECRET) return undefined;
+  return { secret: env.CONFIRM_SECRET, contactEmail: mailFrom(env), ownerName: env.OWNER_NAME };
+}
+
 export function createProvider(env: Env): MailingProvider {
   if (env.MAIL_PROVIDER === 'brevo') {
     return new BrevoProvider({
       apiKey: env.BREVO_API_KEY as string,
       listId: env.BREVO_LIST_ID as number,
+      sender: { name: MAIL_SENDER_NAME, email: mailFrom(env) },
       templates: {
         nl: env.BREVO_TEMPLATE_NL as number,
         fr: env.BREVO_TEMPLATE_FR as number,

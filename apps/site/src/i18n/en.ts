@@ -175,7 +175,7 @@ export const en: Dict = {
     consent: 'I agree to receive emails about this campaign. I can unsubscribe at any time.',
     privacy: 'Read the privacy notice',
     submit: 'Keep me informed',
-    after: 'You will then get an email. Click the button in it: only then are you signed up.',
+    after: 'You will then get an email. Click the link in it: only then are you signed up.',
     honeypot: 'Leave this field empty',
   },
   faq: {
@@ -235,14 +235,11 @@ export const en: Dict = {
       notYet: 'You are not signed up yet.',
       steps: [
         'Open the email from {sender}. Its subject is “{subject}”.',
-        'In that email, click the button “{button}”. Only then are you signed up.',
+        'Click the link in that email. Only then are you signed up.',
       ],
       why: 'This is how we make sure the address is yours.',
       noEmail:
         'No email after a few minutes? Look in your spam or junk folder. Still nothing? Sign up again, with a different email address if you can.',
-      // Same words as the confirmation email (docs/emails), so people recognise it.
-      emailSubject: 'Confirm your sign-up for the DNS petition',
-      emailButton: 'Confirm my sign-up',
     },
     confirmed: {
       title: 'Your sign-up is confirmed',
@@ -256,6 +253,7 @@ export const en: Dict = {
         rate: 'Too many attempts in a short time. Try again in ten minutes.',
         origin: 'The form did not come from this website. Try again from the campaign page.',
         server: 'Sending failed. Please try again later.',
+        link: 'This confirmation link does not work, or no longer works. Sign up again and you will get a new link.',
       },
       retry: 'Try again',
     },
@@ -328,7 +326,7 @@ export const en: Dict = {
         },
         {
           title: 'Who processes it for us?',
-          text: '{mailProcessor} manages the mailing list and sends the emails. The confirmation email contains an invisible image and tracking links from Brevo: Brevo counts opens and clicks anonymously, without linking them to your address. We turn this tracking off in the campaign emails. {hostProcessor} hosts this website. A data processing agreement is in place with each. Your data stays in the European Union.',
+          text: '{mailProcessor} manages the mailing list and sends the emails. The confirmation email is plain text and its link goes straight to this site. Brevo adds an invisible image to it and counts opens anonymously, without linking them to your address. If that email cannot be sent, you get Brevo’s standard confirmation instead, in which clicks are counted the same way. We turn this tracking off in the campaign emails. {hostProcessor} hosts this website. A data processing agreement is in place with each. Your data stays in the European Union.',
         },
         {
           title: 'How long?',

@@ -1,4 +1,5 @@
 import {
+  CONFIRM_PATH,
   SIGNUP_FIELDS as F,
   FALLBACK_LANG,
   isLang,
@@ -9,9 +10,11 @@ import {
 } from '@dns-rights/shared';
 import { type Context, Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
+import { confirmationEmail } from './emails.ts';
 import { DevProvider } from './providers/dev.ts';
 import type { MailingProvider } from './providers/types.ts';
 import { RateLimiter } from './rate-limit.ts';
+import { createToken, readToken } from './token.ts';
 
 export interface AppDeps {
   provider: MailingProvider;
@@ -28,7 +31,26 @@ export interface AppDeps {
   /** Per-address limit, so nobody can flood someone's inbox with confirmations. */
   emailLimiter?: RateLimiter;
   devOutbox?: boolean;
+  /**
+   * Set: we send our own plain-text confirmation email and add the address to the list
+   * when its link is clicked. Not set, or when that email cannot be sent: the provider's
+   * built-in double opt-in is used.
+   */
+  confirm?: ConfirmSettings;
+  now?: () => number;
 }
+
+export interface ConfirmSettings {
+  /** Encrypts the confirmation links. */
+  secret: string;
+  /** Address shown in the email for questions (also its sender). */
+  contactEmail: string;
+  /** Who runs the campaign; signs the email when set. */
+  ownerName?: string | undefined;
+}
+
+/** How long a confirmation link works. */
+const CONFIRM_VALID_MS = 7 * 24 * 60 * 60_000;
 
 // Deliberately simple: one @, no spaces, a dot in the domain. The confirmation email
 // is the real validation.
@@ -69,6 +91,8 @@ function logOutcome(outcome: SignupError | 'ok' | 'honeypot', lang: Lang): void 
   console.info(`[subscribe] ${outcome} lang=${lang}`);
 }
 
+const message = (err: unknown) => (err instanceof Error ? err.message : String(err));
+
 function sameOrigin(c: Context, siteOrigin: string): boolean {
   const origin = c.req.header('origin');
   // Browsers send Origin on POST; old ones may not. Absent is allowed, foreign is not.
@@ -79,6 +103,7 @@ export function createApp(deps: AppDeps): Hono {
   const ipLimiter = deps.ipLimiter ?? new RateLimiter(5, 10 * 60_000);
   const sharedLimiter = deps.sharedLimiter ?? new RateLimiter(120, 10 * 60_000);
   const emailLimiter = deps.emailLimiter ?? new RateLimiter(3, 24 * 60 * 60_000);
+  const now = deps.now ?? Date.now;
   const app = new Hono();
   // Provider errors in a row: one blip is not an outage, a second one probably is.
   let providerErrors = 0;
@@ -133,18 +158,40 @@ export function createApp(deps: AppDeps): Hono {
       const rawRegion = field(F.region);
       const region = isRegion(rawRegion) ? rawRegion : undefined;
 
-      try {
-        await deps.provider.requestOptIn({
-          email,
-          lang,
-          region,
-          confirmedUrl: `${deps.siteOrigin}${signupPaths.confirmed(lang)}`,
+      let sent = false;
+      if (deps.confirm) {
+        const token = createToken(
+          deps.confirm.secret,
+          { email, lang, region },
+          now() + CONFIRM_VALID_MS,
+        );
+        const mail = confirmationEmail(lang, {
+          link: `${deps.siteOrigin}${CONFIRM_PATH}?lang=${lang}&t=${token}`,
+          siteOrigin: deps.siteOrigin,
+          contactEmail: deps.confirm.contactEmail,
+          ownerName: deps.confirm.ownerName,
         });
-      } catch (err) {
-        // Never log the address itself.
-        console.error('[subscribe] provider error:', err instanceof Error ? err.message : err);
-        providerErrors += 1;
-        return fail('server');
+        try {
+          await deps.provider.sendConfirmation({ to: email, ...mail });
+          sent = true;
+        } catch (err) {
+          // Never log the address itself. The provider's own confirmation is tried next.
+          console.error('[subscribe] provider error: own confirmation:', message(err));
+        }
+      }
+      if (!sent) {
+        try {
+          await deps.provider.requestOptIn({
+            email,
+            lang,
+            region,
+            confirmedUrl: `${deps.siteOrigin}${signupPaths.confirmed(lang)}`,
+          });
+        } catch (err) {
+          console.error('[subscribe] provider error:', message(err));
+          providerErrors += 1;
+          return fail('server');
+        }
       }
       providerErrors = 0;
       logOutcome('ok', lang);
@@ -152,9 +199,36 @@ export function createApp(deps: AppDeps): Hono {
     },
   );
 
+  // The link in our own confirmation email. The token is the signup itself, encrypted:
+  // nothing was stored when the form was sent.
+  const confirm = deps.confirm;
+  if (confirm) {
+    app.get(CONFIRM_PATH, async (c) => {
+      const asked = c.req.query('lang') ?? '';
+      const signup = readToken(confirm.secret, c.req.query('t') ?? '', now());
+      const lang: Lang = signup?.lang ?? (isLang(asked) ? asked : FALLBACK_LANG);
+      const done = (outcome: 'ok' | 'link' | 'server', path: string) => {
+        console.info(`[confirm] ${outcome} lang=${lang}`);
+        return c.redirect(path, 303);
+      };
+      if (!signup) return done('link', signupPaths.error(lang, 'link'));
+      // Mail scanners sometimes ask only for the headers of a link: that is not a click.
+      if (c.req.method === 'HEAD') return c.body(null, 200);
+      try {
+        await deps.provider.addContact(signup);
+      } catch (err) {
+        console.error('[confirm] provider error:', message(err));
+        return done('server', signupPaths.error(lang, 'server'));
+      }
+      return done('ok', signupPaths.confirmed(lang));
+    });
+  }
+
   if (deps.devOutbox && deps.provider instanceof DevProvider) {
-    const outbox = deps.provider.outbox;
-    app.get('/api/dev/outbox', (c) => c.json(outbox));
+    const dev = deps.provider;
+    app.get('/api/dev/outbox', (c) => c.json(dev.outbox));
+    app.get('/api/dev/mails', (c) => c.json(dev.mails));
+    app.get('/api/dev/contacts', (c) => c.json(dev.contacts));
   }
 
   app.notFound((c) => c.text('Not found', 404));
