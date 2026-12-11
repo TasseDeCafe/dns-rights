@@ -10,9 +10,10 @@ export const fr: Dict = {
     htmlLang: 'fr-BE',
     name: 'Français',
     siteName: 'Pétition DNS',
-    title: 'À partir du 2 janvier, 1.1.1.1 ne répond plus en Belgique',
+    // fact: cf-cutoff
+    title: 'Le 2 janvier, un annuaire d’internet disparaît de Belgique',
     description:
-      'Une initiative citoyenne pour une pétition à la Chambre : plus d’ordres de blocage visant les résolveurs DNS généralistes.',
+      'Des sites et des applications qui ne se chargent plus à cause d’une décision de justice. Une initiative citoyenne demande à la Chambre de changer les règles.',
   },
   nav: {
     skip: 'Aller au contenu',
@@ -21,11 +22,11 @@ export const fr: Dict = {
   },
   hero: {
     // fact: cf-cutoff
-    title: 'À partir du 2 janvier 2027, le 1.1.1.1 de Cloudflare ne répondra plus en Belgique.',
+    title: 'Le 2 janvier, l’un des annuaires d’internet disparaît de Belgique.',
     // fact: cf-cutoff, cf-court-order
-    lead: 'Si vous utilisez ce résolveur DNS, les sites web et les applications ne se chargeront plus. En cause : une ordonnance d’un tribunal bruxellois qui impose de bloquer des sites web. Nous demandons à la Chambre de modifier les règles de ces blocages.',
+    lead: 'Avant d’ouvrir un site ou une application, votre appareil cherche son adresse dans une sorte d’annuaire. Après une décision de justice, l’annuaire de Cloudflare (1.1.1.1) s’arrête en Belgique : si vous l’utilisez, sites et applications ne se chargeront plus. Nous demandons à la Chambre de changer les règles.',
     // fact: cf-cutoff
-    lookupCaption: 'Avec 1.1.1.1 en Belgique, dès le 2 janvier',
+    lookupCaption: 'Avec l’annuaire de Cloudflare, dès le 2 janvier',
     lookupRows: [
       { name: 'sites web', result: 'ne se chargent pas' },
       { name: 'applications', result: 'ne se chargent pas' },
@@ -40,50 +41,48 @@ export const fr: Dict = {
     countdownOne: 'Plus qu’un jour avant le 2 janvier.',
     countdownToday: 'C’est aujourd’hui, le 2 janvier.',
     // fact: cf-cutoff
-    countdownAfter: 'Depuis le 2 janvier, 1.1.1.1 ne répond plus en Belgique.',
+    countdownAfter: 'Depuis le 2 janvier, l’annuaire de Cloudflare ne répond plus en Belgique.',
   },
   what: {
     title: 'Que se passe-t-il ?',
     paragraphs: [
-      // fact: cf-cutoff
-      'Le DNS est l’annuaire d’internet : il trouve, à partir du nom d’un site web, l’adresse dont votre appareil a besoin. 1.1.1.1 est le résolveur DNS public de Cloudflare.',
+      'Chaque fois que vous ouvrez un site ou une application, votre appareil demande d’abord à un annuaire où le trouver. Cet annuaire s’appelle un service DNS. Votre fournisseur d’accès en a un, et il en existe des publics, comme 1.1.1.1 de Cloudflare.',
       // fact: cf-court-order, cf-penalty
-      'À la demande d’ayants droit, le tribunal de l’entreprise francophone de Bruxelles a ordonné à Cloudflare, Google et Cisco de bloquer des sites web prétendument contrefaisants via leurs résolveurs DNS publics, sous peine d’une astreinte de 100 000 euros par jour.',
-      // fact: cf-cutoff
-      'Cloudflare cessera donc de répondre aux requêtes 1.1.1.1 venant de Belgique le 2 janvier 2027.',
-      // fact: cf-ex-parte
-      'Selon Cloudflare, l’ordonnance a été rendue en mars 2025 sans que Cloudflare soit entendu. Cloudflare a fait appel, mais les astreintes commencent à courir en janvier 2027, avant que l’appel soit examiné.',
+      'À la demande d’ayants droit, un tribunal bruxellois a ordonné à trois éditeurs de ces annuaires, Cloudflare, Google et Cisco, d’en retirer certains sites web. Il s’agit de sites accusés de piratage. Celui qui n’exécute pas l’ordre risque une astreinte de 100 000 euros par jour.',
+      // fact: cf-ex-parte, cf-cutoff
+      'Selon Cloudflare, l’ordonnance a été rendue en mars 2025 sans que Cloudflare soit entendu. Cloudflare a fait appel, mais les astreintes commencent dès janvier, avant que l’appel soit examiné. Cloudflare arrête donc son annuaire en Belgique le 2 janvier 2027.',
     ],
   },
   stance: {
-    title: 'Notre position',
-    text: 'Cette campagne ne défend pas le piratage. Elle s’oppose à une méthode de blocage qui retire à tout le monde un service internet généraliste.',
+    title: 'Pourquoi cela nous concerne tous',
+    // fact: cf-cutoff
+    text: 'Lutter contre le piratage est légitime. Mais on ne combat pas quelques sites en retirant l’annuaire à tout le monde. Ceux qui utilisent 1.1.1.1 ne perdent pas seulement ces sites-là le 2 janvier : plus aucun site ni aucune application ne se charge.',
   },
   why: {
     title: 'Qui est touché ?',
     paragraphs: [
       // fact: cf-users
-      'Selon Cloudflare, des ménages, des administrations publiques, des hôpitaux, des universités, des banques et des institutions européennes utilisent 1.1.1.1 en Belgique.',
+      'Selon Cloudflare, des ménages, des administrations publiques, des hôpitaux, des universités, des banques et des institutions européennes utilisent son annuaire en Belgique.',
       // fact: cf-devices
-      'Cloudflare prévient aussi que certains appareils dont les réglages DNS sont figés pourraient cesser de fonctionner, et que des erreurs de géolocalisation pourraient toucher des personnes proches de la frontière belge.',
+      'Cloudflare prévient aussi que certains appareils sur lesquels 1.1.1.1 est réglé une fois pour toutes pourraient cesser de fonctionner. Et des personnes proches de la frontière pourraient être reconnues par erreur comme se trouvant en Belgique.',
     ],
   },
   asks: {
-    title: 'Que demande la pétition ?',
+    title: 'Que demandons-nous à la Chambre ?',
     intro:
-      'La pétition demande à la Chambre de modifier la procédure des ordres de blocage. Elle ne demande pas d’annuler une décision de justice : le Parlement ne le peut pas.',
+      'Viser les fautifs, pas l’annuaire. La pétition demande à la Chambre de changer les règles des ordres de blocage. Le Parlement ne peut pas annuler une décision de justice, et nous ne le demandons pas.',
     items: [
       {
-        title: 'Pas d’ordres de blocage visant les résolveurs DNS généralistes.',
-        text: 'Les mesures de blocage doivent être ciblées et proportionnées.',
+        title: 'Visez les sites, pas l’annuaire.',
+        text: 'Plus d’ordres de blocage contre des services DNS généralistes comme 1.1.1.1. Les mesures doivent être ciblées et proportionnées.',
       },
       {
-        title: 'Pas d’astreintes avant que le juge ait entendu le service concerné.',
-        text: 'Celui qui doit exécuter un ordre a d’abord la possibilité de se défendre.',
+        title: 'D’abord écouter, ensuite sanctionner.',
+        text: 'Pas d’astreintes avant qu’un juge ait entendu le service concerné.',
       },
       {
-        title: 'Transparence, contrôle et voie de recours.',
-        text: 'Des listes de blocage publiques, un contrôle indépendant et une voie de recours pour les sites bloqués à tort.',
+        title: 'Jouer cartes sur table.',
+        text: 'Des listes publiques des sites bloqués, un contrôle indépendant et un recours pour les sites bloqués à tort.',
       },
     ],
     note: 'Ce sont les demandes en langage clair. Le texte définitif suivra dès que la pétition sera déposée.',
@@ -91,7 +90,7 @@ export const fr: Dict = {
   threshold: {
     title: 'Quand la Chambre doit-elle écouter ?',
     // fact: law-threshold
-    text: 'Avec 25 000 signatures, le pétitionnaire a le droit d’être entendu par la Chambre. Elles doivent venir de personnes de 16 ans ou plus domiciliées en Belgique, dont au moins :',
+    text: 'À 25 000 signatures, la Chambre doit entendre le pétitionnaire. On peut signer dès 16 ans, si l’on habite en Belgique. Il faut au moins ce nombre de signatures par région :',
     regions: {
       flanders: 'Région flamande',
       wallonia: 'Région wallonne',
@@ -123,18 +122,18 @@ export const fr: Dict = {
     lost: 'Vous ne revenez pas sur la pétition après la connexion ? Rouvrez simplement le lien.',
   },
   dns: {
-    title: 'Utilisez-vous 1.1.1.1 ?',
+    title: 'Êtes-vous concerné ?',
     // fact: cf-check
     intro:
-      'Ouvrez la page de test de Cloudflare sur l’appareil et le réseau à vérifier, et regardez la ligne « Connected to 1.1.1.1 ».',
+      'Vérifiez-le en dix secondes, sur chaque appareil et chaque réseau wifi que vous utilisez : ouvrez la page de test de Cloudflare et regardez la ligne « Connected to 1.1.1.1 ».',
     button: 'Ouvrir la page de test de Cloudflare',
-    yes: 'Votre appareil ou votre réseau utilise 1.1.1.1. Modifiez vos réglages DNS avant le 2 janvier.',
-    no: 'Cet appareil n’utilise pas 1.1.1.1 sur ce réseau.',
-    switchTitle: 'Comment changer',
+    yes: 'Vous utilisez l’annuaire de Cloudflare. Modifiez vos réglages avant le 2 janvier.',
+    no: 'Cet appareil ne l’utilise pas, sur ce réseau. Rien à faire ici.',
+    switchTitle: 'Comment régler le problème',
     switchSteps: [
-      'Vérifiez les réglages DNS de votre routeur, de votre ordinateur et de votre smartphone.',
-      'Vous y voyez 1.1.1.1 ? Supprimez-le, ou passez le réglage DNS en automatique.',
-      'Au travail ou à l’école ? Demandez à votre responsable informatique.',
+      'Mettez le réglage DNS de votre box ou routeur, de votre ordinateur et de votre smartphone sur « automatique », ou supprimez 1.1.1.1 s’il y figure.',
+      'Vous ne savez pas comment faire ? Demandez à la personne qui a installé votre internet, ou cherchez « changer DNS » avec le nom de votre appareil.',
+      'Au travail ou à l’école ? Demandez à votre service informatique.',
     ],
   },
   share: {
@@ -143,9 +142,9 @@ export const fr: Dict = {
       'Envoyez-la à ceux qui pourraient utiliser 1.1.1.1. Chaque bouton ouvre votre propre application.',
     // fact: cf-cutoff
     messagePrelaunch:
-      'À partir du 2 janvier, le 1.1.1.1 de Cloudflare ne répondra plus en Belgique. Une pétition à la Chambre va demander de changer les règles du blocage DNS :',
-    messageLive: 'Signez la pétition à la Chambre pour changer les règles du blocage DNS :',
-    emailSubject: 'À partir du 2 janvier, 1.1.1.1 ne répond plus en Belgique',
+      'Le 2 janvier, l’annuaire de Cloudflare (1.1.1.1) disparaît de Belgique : ceux qui l’utilisent ne pourront plus charger sites et applications. Une pétition à la Chambre va demander de changer les règles :',
+    messageLive: 'Signez la pétition à la Chambre : visez les fautifs, pas l’annuaire d’internet.',
+    emailSubject: 'Le 2 janvier, un annuaire d’internet disparaît de Belgique',
     email: 'E-mail',
     copyLink: 'Copier le lien',
     copied: 'Copié',
@@ -180,7 +179,12 @@ export const fr: Dict = {
     items: [
       {
         q: 'Cette campagne défend-elle le piratage ?',
-        a: 'Non. Nous ne contestons pas la protection du droit d’auteur. Nous nous opposons à une méthode de blocage qui retire à tout le monde un service internet généraliste.',
+        a: 'Non. Lutter contre le piratage est légitime. Nous contestons la méthode : faire disparaître un annuaire que tout le monde utilise pour atteindre quelques sites.',
+      },
+      {
+        q: 'Le tribunal a-t-il interdit l’annuaire ?',
+        // fact: cf-court-order, cf-penalty, cf-cutoff
+        a: 'Non. Il a ordonné à Cloudflare, Google et Cisco de retirer certains sites de leur annuaire, sous peine de 100 000 euros par jour. Cloudflare arrête alors son annuaire en Belgique. Pour ceux qui l’utilisent, cela revient au même.',
       },
       {
         q: 'Qui est derrière ce site ?',
@@ -204,7 +208,12 @@ export const fr: Dict = {
       {
         q: 'Cela n’arrive-t-il qu’en Belgique ?',
         // fact: quad9-france
-        a: 'Non. Quad9, un résolveur DNS suisse à but non lucratif, a annoncé qu’il ne servirait plus les utilisateurs en France à partir du 24 novembre 2026, après une décision d’un tribunal parisien demandée par un ayant droit.',
+        a: 'Non. Quad9, un service DNS suisse à but non lucratif, a annoncé qu’il ne servirait plus les utilisateurs en France à partir du 24 novembre 2026, après une décision d’un tribunal parisien demandée par un ayant droit.',
+      },
+      {
+        q: 'Qu’est-ce que le DNS, exactement ? (l’explication technique)',
+        // fact: cf-court-order, cf-cutoff
+        a: 'Le DNS (Domain Name System) traduit les noms de domaine comme dnspetition.be en adresses IP, avec lesquelles les appareils se connectent. Un résolveur DNS fait cette recherche pour votre appareil ; 1.1.1.1 est le résolveur public de Cloudflare. L’ordonnance oblige Cloudflare, Google et Cisco à bloquer les sites qu’elle vise via leurs résolveurs publics. À partir du 2 janvier 2027, 1.1.1.1 ne répond plus aux requêtes venant d’adresses IP géolocalisées en Belgique, et les utilisateurs reçoivent une erreur DNS.',
       },
     ],
   },

@@ -12,9 +12,10 @@ export const nl = {
     htmlLang: 'nl-BE',
     name: 'Nederlands',
     siteName: 'DNS-petitie',
-    title: 'Vanaf 2 januari antwoordt 1.1.1.1 niet meer in België',
+    // fact: cf-cutoff
+    title: 'Op 2 januari verdwijnt een telefoonboek van het internet uit België',
     description:
-      'Een burgerinitiatief voor een petitie aan de Kamer: geen blokkeringsbevelen meer tegen algemene DNS-resolvers.',
+      'Websites en apps die niet meer laden door een gerechtelijk bevel. Een burgerinitiatief vraagt de Kamer om de regels te veranderen.',
   },
   nav: {
     skip: 'Naar de inhoud',
@@ -23,11 +24,11 @@ export const nl = {
   },
   hero: {
     // fact: cf-cutoff
-    title: 'Vanaf 2 januari 2027 geeft 1.1.1.1 van Cloudflare geen antwoord meer in België.',
+    title: 'Op 2 januari verdwijnt een van de telefoonboeken van het internet uit België.',
     // fact: cf-cutoff, cf-court-order
-    lead: 'Wie deze DNS-resolver gebruikt, zal websites en apps niet meer zien laden. Aanleiding is een Brussels gerechtelijk bevel om websites te blokkeren. Wij vragen de Kamer om de regels voor zulke blokkeringen aan te passen.',
+    lead: 'Voor je een website of app opent, zoekt je toestel eerst het adres op in een soort telefoonboek. Na een gerechtelijk bevel stopt het telefoonboek van Cloudflare (1.1.1.1) in België: wie het gebruikt, ziet websites en apps niet meer laden. Wij vragen de Kamer om de regels te veranderen.',
     // fact: cf-cutoff
-    lookupCaption: 'Met 1.1.1.1 in België, vanaf 2 januari',
+    lookupCaption: 'Met het telefoonboek van Cloudflare, vanaf 2 januari',
     lookupRows: [
       { name: 'websites', result: 'laden niet' },
       { name: 'apps', result: 'laden niet' },
@@ -41,50 +42,49 @@ export const nl = {
     countdownOne: 'Nog 1 dag tot 2 januari.',
     countdownToday: 'Vandaag is het 2 januari.',
     // fact: cf-cutoff
-    countdownAfter: 'Sinds 2 januari antwoordt 1.1.1.1 niet meer in België.',
+    countdownAfter:
+      'Sinds 2 januari is het telefoonboek van Cloudflare niet meer bereikbaar in België.',
   },
   what: {
-    title: 'Wat gebeurt er?',
+    title: 'Wat is er aan de hand?',
     paragraphs: [
-      // fact: cf-cutoff
-      'DNS is het telefoonboek van het internet: het zoekt bij de naam van een website het adres dat je toestel nodig heeft. 1.1.1.1 is de openbare DNS-resolver van Cloudflare.',
+      'Telkens als je een website of app opent, vraagt je toestel eerst aan een telefoonboek waar die te vinden is. Zo’n telefoonboek heet een DNS-dienst. Je internetprovider heeft er een, en er bestaan ook openbare, zoals 1.1.1.1 van Cloudflare.',
       // fact: cf-court-order, cf-penalty
-      'Op vraag van rechthebbenden heeft de Franstalige ondernemingsrechtbank van Brussel Cloudflare, Google en Cisco bevolen om vermeend inbreukmakende websites te blokkeren via hun openbare DNS-resolvers, op straffe van een dwangsom van 100.000 euro per dag.',
-      // fact: cf-cutoff
-      'Daarom stopt Cloudflare op 2 januari 2027 met het beantwoorden van 1.1.1.1-verzoeken uit België.',
-      // fact: cf-ex-parte
-      'Volgens Cloudflare werd het bevel in maart 2025 uitgevaardigd zonder dat Cloudflare gehoord werd. Cloudflare is in beroep gegaan, maar de dwangsommen beginnen in januari 2027 te lopen, nog voor het beroep behandeld wordt.',
+      'Op vraag van rechthebbenden heeft een Brusselse rechtbank drie uitgevers van zulke telefoonboeken, Cloudflare, Google en Cisco, bevolen om bepaalde websites eruit te schrappen. Het gaat om websites die van piraterij beschuldigd worden. Wie het bevel niet uitvoert, riskeert een dwangsom van 100.000 euro per dag.',
+      // fact: cf-ex-parte, cf-cutoff
+      'Volgens Cloudflare werd het bevel in maart 2025 gegeven zonder dat Cloudflare gehoord werd. Het is in beroep gegaan, maar de dwangsommen beginnen al in januari, voor dat beroep behandeld wordt. Daarom stopt Cloudflare op 2 januari 2027 met zijn telefoonboek in België.',
     ],
   },
   stance: {
-    title: 'Ons standpunt',
-    text: 'Deze campagne verdedigt geen piraterij. We hebben bezwaar tegen een blokkeringsmethode die een algemene internetdienst voor iedereen wegneemt.',
+    title: 'Waarom dit iedereen aangaat',
+    // fact: cf-cutoff
+    text: 'Piraterij bestrijden is legitiem. Maar je pakt een paar websites niet aan door iedereen zijn telefoonboek af te nemen. Wie 1.1.1.1 gebruikt, verliest op 2 januari niet alleen die websites: websites en apps laden dan helemaal niet meer.',
   },
   why: {
     title: 'Wie wordt getroffen?',
     paragraphs: [
       // fact: cf-users
-      'Volgens Cloudflare gebruiken gezinnen, overheidsdiensten, ziekenhuizen, universiteiten, banken en Europese instellingen in België 1.1.1.1.',
+      'Volgens Cloudflare gebruiken gezinnen, overheidsdiensten, ziekenhuizen, universiteiten, banken en Europese instellingen in België zijn telefoonboek.',
       // fact: cf-devices
-      'Cloudflare waarschuwt ook dat sommige toestellen met vastgelegde DNS-instellingen kunnen stoppen met werken, en dat fouten in de geolocatie mensen vlak bij de Belgische grens kunnen treffen.',
+      'Cloudflare waarschuwt ook dat sommige toestellen waarin 1.1.1.1 vast ingesteld is, kunnen stoppen met werken. En mensen vlak bij de Belgische grens kunnen per vergissing als ‘in België’ herkend worden.',
     ],
   },
   asks: {
-    title: 'Wat vraagt de petitie?',
+    title: 'Wat vragen we aan de Kamer?',
     intro:
-      'De petitie vraagt de Kamer om de procedure voor blokkeringsbevelen te wijzigen. Ze vraagt niet om een rechterlijke beslissing ongedaan te maken: dat kan het parlement niet.',
+      'Pak de overtreders aan, niet het telefoonboek. De petitie vraagt de Kamer om de regels voor blokkeringsbevelen te veranderen. Een rechterlijke beslissing ongedaan maken kan het parlement niet, en dat vragen we ook niet.',
     items: [
       {
-        title: 'Geen blokkeringsbevelen tegen algemene DNS-resolvers.',
-        text: 'Blokkeringsmaatregelen moeten gericht en evenredig zijn.',
+        title: 'Viseer de websites, niet het telefoonboek.',
+        text: 'Geen blokkeringsbevelen meer tegen algemene DNS-diensten zoals 1.1.1.1. Maatregelen moeten gericht en evenredig zijn.',
       },
       {
-        title: 'Geen dwangsommen voordat een rechter de getroffen dienst gehoord heeft.',
-        text: 'Wie een bevel moet uitvoeren, krijgt eerst de kans om zich te verdedigen.',
+        title: 'Eerst luisteren, dan beboeten.',
+        text: 'Geen dwangsommen voordat een rechter de getroffen dienst gehoord heeft.',
       },
       {
-        title: 'Openbaarheid, toezicht en een klachtenprocedure.',
-        text: 'Openbare blokkeringslijsten, onafhankelijk toezicht en een klachtenprocedure voor websites die ten onrechte geblokkeerd worden.',
+        title: 'Open kaart spelen.',
+        text: 'Openbare lijsten van geblokkeerde websites, onafhankelijk toezicht en een klachtenprocedure voor websites die ten onrechte geblokkeerd worden.',
       },
     ],
     note: 'Dit zijn de vragen in gewone taal. De definitieve tekst volgt zodra de petitie ingediend is.',
@@ -92,7 +92,7 @@ export const nl = {
   threshold: {
     title: 'Wanneer moet de Kamer luisteren?',
     // fact: law-threshold
-    text: 'Met 25.000 handtekeningen krijgt de indiener het recht om door de Kamer gehoord te worden. Ze moeten komen van mensen van minstens 16 jaar met domicilie in België, met minimaal:',
+    text: 'Bij 25.000 handtekeningen moet de Kamer de indiener horen. Tekenen kan vanaf 16 jaar, als je in België woont. Per gewest zijn er minstens zoveel handtekeningen nodig:',
     regions: {
       flanders: 'Vlaams Gewest',
       wallonia: 'Waals Gewest',
@@ -125,18 +125,18 @@ export const nl = {
     lost: 'Kom je na het aanmelden niet terug op de petitie? Open de link dan opnieuw.',
   },
   dns: {
-    title: 'Gebruik jij 1.1.1.1?',
+    title: 'Ben jij getroffen?',
     // fact: cf-check
     intro:
-      'Open de testpagina van Cloudflare op het toestel en het netwerk dat je wilt controleren, en kijk naar de regel ‘Connected to 1.1.1.1’.',
+      'Controleer het in tien seconden, op elk toestel en elk wifi-netwerk dat je gebruikt: open de testpagina van Cloudflare en kijk naar de regel ‘Connected to 1.1.1.1’.',
     button: 'Open de testpagina van Cloudflare',
-    yes: 'Je toestel of netwerk gebruikt 1.1.1.1. Pas je DNS-instellingen aan vóór 2 januari.',
-    no: 'Dit toestel gebruikt 1.1.1.1 niet op dit netwerk.',
-    switchTitle: 'Zo pas je het aan',
+    yes: 'Je gebruikt het telefoonboek van Cloudflare. Pas je instellingen aan vóór 2 januari.',
+    no: 'Dit toestel gebruikt het niet, op dit netwerk. Hier hoef je niets te doen.',
+    switchTitle: 'Zo los je het op',
     switchSteps: [
-      'Kijk in de DNS-instellingen van je router, je computer en je smartphone.',
-      'Staat daar 1.1.1.1? Verwijder het, of zet de DNS-instelling op automatisch.',
-      'Op het werk of op school? Vraag het aan je IT-verantwoordelijke.',
+      'Zet de DNS-instelling van je router, computer en smartphone op ‘automatisch’, of verwijder 1.1.1.1 als het daar ingevuld staat.',
+      'Weet je niet hoe? Vraag het aan wie je internet geïnstalleerd heeft, of zoek op ‘DNS wijzigen’ met de naam van je toestel.',
+      'Op het werk of op school? Vraag het aan je IT-dienst.',
     ],
   },
   share: {
@@ -144,9 +144,10 @@ export const nl = {
     intro: 'Stuur ze naar wie 1.1.1.1 zou kunnen gebruiken. Elke knop opent je eigen app.',
     // fact: cf-cutoff
     messagePrelaunch:
-      'Vanaf 2 januari geeft 1.1.1.1 van Cloudflare geen antwoord meer in België. Er komt een petitie aan de Kamer om de regels voor DNS-blokkering aan te passen:',
-    messageLive: 'Teken de petitie aan de Kamer om de regels voor DNS-blokkering aan te passen:',
-    emailSubject: 'Vanaf 2 januari antwoordt 1.1.1.1 niet meer in België',
+      'Op 2 januari verdwijnt het telefoonboek van Cloudflare (1.1.1.1) uit België: wie het gebruikt, ziet websites en apps niet meer laden. Er komt een petitie aan de Kamer om de regels te veranderen:',
+    messageLive:
+      'Teken de petitie aan de Kamer: pak de overtreders aan, niet het telefoonboek van het internet.',
+    emailSubject: 'Op 2 januari verdwijnt een telefoonboek van het internet uit België',
     email: 'E-mail',
     copyLink: 'Kopieer de link',
     copied: 'Gekopieerd',
@@ -180,7 +181,12 @@ export const nl = {
     items: [
       {
         q: 'Verdedigt deze campagne piraterij?',
-        a: 'Nee. We betwisten de bescherming van auteursrechten niet. We hebben bezwaar tegen een blokkeringsmethode die een algemene internetdienst voor iedereen wegneemt.',
+        a: 'Nee. Piraterij bestrijden is legitiem. Wij hebben bezwaar tegen de methode: een telefoonboek dat iedereen gebruikt, laten verdwijnen om enkele websites te raken.',
+      },
+      {
+        q: 'Heeft de rechtbank het telefoonboek verboden?',
+        // fact: cf-court-order, cf-penalty, cf-cutoff
+        a: 'Nee. Ze heeft Cloudflare, Google en Cisco bevolen om bepaalde websites uit hun telefoonboek te schrappen, op straffe van 100.000 euro per dag. Cloudflare stopt daarop met zijn telefoonboek in België. Voor wie het gebruikt, komt dat neer op hetzelfde.',
       },
       {
         q: 'Wie zit achter deze site?',
@@ -204,7 +210,12 @@ export const nl = {
       {
         q: 'Gebeurt dit alleen in België?',
         // fact: quad9-france
-        a: 'Nee. Quad9, een Zwitserse non-profit DNS-resolver, kondigde aan dat het vanaf 24 november 2026 geen gebruikers in Frankrijk meer bedient, na een bevel van een Parijse rechtbank op vraag van een rechthebbende.',
+        a: 'Nee. Quad9, een Zwitserse non-profit DNS-dienst, kondigde aan dat het vanaf 24 november 2026 geen gebruikers in Frankrijk meer bedient, na een bevel van een Parijse rechtbank op vraag van een rechthebbende.',
+      },
+      {
+        q: 'Wat is DNS precies? (de technische uitleg)',
+        // fact: cf-court-order, cf-cutoff
+        a: 'DNS (Domain Name System) vertaalt domeinnamen zoals dnspetition.be naar de IP-adressen waarmee toestellen verbinding maken. Een DNS-resolver doet die opzoeking voor je toestel; 1.1.1.1 is de openbare resolver van Cloudflare. Het bevel verplicht Cloudflare, Google en Cisco om de websites uit het bevel te blokkeren via hun openbare resolvers. Vanaf 2 januari 2027 beantwoordt 1.1.1.1 geen verzoeken meer van IP-adressen die in België gelokaliseerd worden en krijgen gebruikers een DNS-fout.',
       },
     ],
   },
