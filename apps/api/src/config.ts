@@ -35,7 +35,9 @@ const schema = z
 export type Env = z.infer<typeof schema>;
 
 export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
-  const parsed = schema.safeParse(source);
+  // An empty line in .env (e.g. `BREVO_LIST_ID=`) means "not set", not "".
+  const cleaned = Object.fromEntries(Object.entries(source).filter(([, v]) => v !== ''));
+  const parsed = schema.safeParse(cleaned);
   if (!parsed.success) {
     throw new Error(`Invalid API configuration:\n${z.prettifyError(parsed.error)}`);
   }

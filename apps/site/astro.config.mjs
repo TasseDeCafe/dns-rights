@@ -1,12 +1,16 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
+import { devApiProxy } from './dev-api-proxy.mjs';
 
 export default defineConfig({
   // Canonical origin; used for share links, social cards and the sitemap.
   site: process.env.SITE_URL || 'http://localhost:4321',
   output: 'static',
+  // `pnpm dev`: the signup form posts to the API running next to the site.
+  integrations: [devApiProxy('http://127.0.0.1:8787')],
   outDir: process.env.OUT_DIR || './dist',
-  trailingSlash: 'always',
+  // Pages are folders (/nl/privacy/); 'ignore' lets the dev server pass /api/* through.
+  trailingSlash: 'ignore',
   compressHTML: true,
   build: {
     // Every stylesheet and script is an external file, so the server's strict
@@ -16,8 +20,8 @@ export default defineConfig({
   },
   vite: {
     build: { assetsInlineLimit: 0 },
-    // `pnpm dev`: the signup form posts to the API running next to the site.
-    server: { proxy: { '/api': 'http://localhost:8787' } },
+    // One .env at the repository root serves both the site and the API.
+    envDir: '../../',
   },
   env: {
     schema: {
