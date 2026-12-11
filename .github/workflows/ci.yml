@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, types, unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  e2e:
+    name: End-to-end, accessibility, Lighthouse, links
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter e2e exec playwright install --with-deps chromium
+      - name: Build the site in both modes, and the API
+        run: pnpm --filter e2e build
+      - name: Start the production Caddy config with both builds
+        run: docker compose -f e2e/compose.yml up -d --wait
+      - name: Playwright
+        run: pnpm test:e2e
+      - name: Lighthouse (mobile, 95+ on performance and accessibility)
+        run: pnpm lighthouse
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config lychee.toml 'apps/site/dist-e2e/prelaunch/**/*.html'
+          fail: true
+      - if: failure()
+        run: docker compose -f e2e/compose.yml logs
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: |
+            e2e/playwright-report
+            e2e/.lighthouseci
+          retention-days: 14

@@ -1,0 +1,21 @@
+---
+import { LANGS, type Lang, SIGNUP_ERRORS, type SignupError } from '@dns-rights/shared';
+import { t } from '../../../../i18n';
+import Base from '../../../../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) =>
+    SIGNUP_ERRORS.map((reason) => ({ params: { lang, reason }, props: { lang, reason } })),
+  );
+}
+const { lang, reason } = Astro.props as { lang: Lang; reason: SignupError };
+const e = t(lang).pages.error;
+---
+
+<Base lang={lang} path={`signup/error/${reason}/`} title={e.title} noindex>
+  <div class="page wrap">
+    <h1>{e.title}</h1>
+    <p>{e.reasons[reason]}</p>
+    <a class="button" href={`/${lang}/#signup`}>{e.retry}</a>
+  </div>
+</Base>

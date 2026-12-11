@@ -1,0 +1,21 @@
+---
+import type { Lang } from '@dns-rights/shared';
+import Share from '../../../components/Share.astro';
+import { langPaths, t } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+---
+
+<Base lang={lang} path="signup/confirmed/" title={d.pages.confirmed.title} noindex>
+  <div class="page wrap">
+    <h1>{d.pages.confirmed.title}</h1>
+    <p>{d.pages.confirmed.text}</p>
+    <h2>{d.share.title}</h2>
+    <p>{d.share.intro}</p>
+    <Share lang={lang} />
+    <p><a href={`/${lang}/`}>{d.pages.back}</a></p>
+  </div>
+</Base>

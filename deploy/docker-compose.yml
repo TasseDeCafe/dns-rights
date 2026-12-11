@@ -1,0 +1,47 @@
+# Runs on the server: Caddy (TLS, static files, headers) and the signup API.
+# The deploy workflow uploads each site build to ./releases/<id>, points
+# ./releases/current at it, and puts the API bundle in ./api.
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?set SITE_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy:/etc/caddy/caddy:ro
+      # releases/current is a symlink to the live release; swapping it needs no restart.
+      - ./releases:/srv/releases:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+
+  api:
+    image: node:24-alpine
+    restart: unless-stopped
+    user: node
+    working_dir: /app
+    command: ["node", "server.js"]
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 8787
+    volumes:
+      - ./api/server.js:/app/server.js:ro
+    read_only: true
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8787/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  caddy_data:
+  caddy_config:

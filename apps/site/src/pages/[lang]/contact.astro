@@ -1,0 +1,20 @@
+---
+import type { Lang } from '@dns-rights/shared';
+import { fill, langPaths, t } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { config } from '../../lib/config';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const c = t(lang).pages.contact;
+const [before, after] = c.text.split('{email}');
+---
+
+<Base lang={lang} path="contact/" title={c.title}>
+  <div class="page wrap">
+    <h1>{c.title}</h1>
+    <p>{before}<a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>{after}</p>
+    <p>{fill(c.who, { name: config.ownerName })}</p>
+    <p>{c.code} <a href={config.repoUrl}>{config.repoUrl.replace('https://', '')}</a></p>
+  </div>
+</Base>

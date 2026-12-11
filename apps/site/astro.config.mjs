@@ -1,0 +1,37 @@
+// @ts-check
+import { defineConfig, envField } from 'astro/config';
+
+export default defineConfig({
+  // Canonical origin; used for share links, social cards and the sitemap.
+  site: process.env.SITE_URL || 'http://localhost:4321',
+  output: 'static',
+  outDir: process.env.OUT_DIR || './dist',
+  trailingSlash: 'always',
+  compressHTML: true,
+  build: {
+    // Every stylesheet and script is an external file, so the server's strict
+    // Content-Security-Policy (script-src 'self'; style-src 'self') needs no hashes.
+    inlineStylesheets: 'never',
+    format: 'directory',
+  },
+  vite: {
+    build: { assetsInlineLimit: 0 },
+    // `pnpm dev`: the signup form posts to the API running next to the site.
+    server: { proxy: { '/api': 'http://localhost:8787' } },
+  },
+  env: {
+    schema: {
+      // Empty = pre-launch mode. Set it to the petition's address to switch to live mode.
+      PETITION_URL: envField.string({ context: 'server', access: 'public', optional: true }),
+      OWNER_NAME: envField.string({ context: 'server', access: 'public', optional: true }),
+      CONTACT_EMAIL: envField.string({ context: 'server', access: 'public', optional: true }),
+      REPO_URL: envField.string({
+        context: 'server',
+        access: 'public',
+        default: 'https://github.com/TasseDeCafe/dns-rights',
+      }),
+      /** Set to "true" in production builds: missing owner details then fail the build. */
+      REQUIRE_OWNER: envField.boolean({ context: 'server', access: 'public', default: false }),
+    },
+  },
+});

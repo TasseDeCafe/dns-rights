@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.astro/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+coverage/
+e2e/test-results/
+e2e/playwright-report/
+e2e/.lighthouseci/
+.vscode/*
+dist-e2e/
+
+.idea/
+
+# Private until the owner decides to publish it
+/Claude Code brief*.md

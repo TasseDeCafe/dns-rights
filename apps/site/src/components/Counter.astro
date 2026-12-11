@@ -1,0 +1,31 @@
+---
+import { type Lang, THRESHOLDS } from '@dns-rights/shared';
+import { signatures } from '../data/signatures';
+import { fill, formatDate, formatNumber, t } from '../i18n';
+import Directory from './Directory.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const n = (v: number) => formatNumber(lang, v);
+const row = (key: 'flanders' | 'wallonia' | 'brussels') => ({
+  name: d.threshold.regions[key],
+  value: `${n(signatures.regions[key])} / ${n(THRESHOLDS[key])}`,
+});
+---
+
+<section class="section" aria-labelledby="counter-title">
+  <div class="wrap">
+    <h2 id="counter-title">{d.counter.title}</h2>
+    <p>
+      <strong>{fill(d.counter.of, { n: n(signatures.total), total: n(THRESHOLDS.total) })}</strong>
+    </p>
+    <progress class="progress" max={THRESHOLDS.total} value={signatures.total}>
+      {n(signatures.total)}
+    </progress>
+    <Directory rows={[row('flanders'), row('wallonia'), row('brussels')]} />
+    <p class="muted">{fill(d.counter.updated, { date: formatDate(lang, signatures.updated) })}</p>
+  </div>
+</section>

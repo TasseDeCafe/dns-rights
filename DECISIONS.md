@@ -1,0 +1,15 @@
+# Decisions
+
+One line per deviation from the brief (`docs/brief.md`), newest last.
+
+- 2026-12-11: Separate Hono API next to the static Astro site (not Astro server endpoints): pages stay plain files that survive an API outage.
+- 2026-12-11: Hosting on one Hetzner server (Caddy + API), no CDN: OONI reports Bunny CDN was also hit by the Spanish LaLiga IP blocks; the authoritative DNS server for the later resolver check also needs a server.
+- 2026-12-11: Double opt-in, storage and unsubscribe are run by the mail provider (draft: Brevo, France); our server stores no email addresses.
+- 2026-12-11: Spam protection is a honeypot, an Origin check and per-IP/per-address rate limits; no CAPTCHA, because every CAPTCHA either needs JavaScript or a third party.
+- 2026-12-11: Countdown counts whole days (Cloudflare gives no time of day); rendered at build, rebuilt daily, refreshed by a small script.
+- 2026-12-11: Signup errors have one static page per reason (no query string), so they work without JavaScript.
+- 2026-12-11: URL slugs are English in every language (/nl/privacy/, /fr/sources/) to keep one route per page.
+- 2026-12-11: Share kit adds Telegram and Facebook links; Signal and Mastodon have no share URL, so visitors copy a ready-made message.
+- 2026-12-11: Walkthrough screenshots are omitted rather than shown as placeholders until the owner supplies them.
+- 2026-12-11: The Chamber's platform also answers on petitions.lachambre.be (seen by the owner); deep links still use the two addresses in the brief until verified.
+- 2026-12-11: Paper-form facts and CSAM login facts are shown but marked "to verify" on the sources page until read on the live platform.

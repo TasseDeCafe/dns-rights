@@ -1,0 +1,31 @@
+---
+import type { Lang } from '@dns-rights/shared';
+import { processors } from '../../data/processors';
+import { fill, langPaths, t } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { config } from '../../lib/config';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const p = t(lang).pages.privacy;
+const values = {
+  name: config.ownerName,
+  email: config.contactEmail,
+  mailProcessor: processors[lang].mail,
+  hostProcessor: processors[lang].host,
+};
+---
+
+<Base lang={lang} path="privacy/" title={p.title}>
+  <div class="page wrap">
+    <h1>{p.title}</h1>
+    {
+      p.sections.map((s) => (
+        <>
+          <h2>{s.title}</h2>
+          <p>{fill(s.text, values)}</p>
+        </>
+      ))
+    }
+  </div>
+</Base>

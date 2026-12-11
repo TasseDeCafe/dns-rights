@@ -1,0 +1,16 @@
+# End-to-end test server: the production snippets, without TLS.
+# :8080 serves the pre-launch build, :8081 the live build.
+{
+	auto_https off
+	admin off
+}
+
+import /etc/caddy/caddy/*.caddy
+
+:8080 {
+	import site /srv/prelaunch api:8787
+}
+
+:8081 {
+	import site /srv/live api:8787
+}

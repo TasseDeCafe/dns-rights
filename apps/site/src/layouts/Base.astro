@@ -1,0 +1,92 @@
+---
+import { LANGS, type Lang } from '@dns-rights/shared';
+import { fill, t } from '../i18n';
+import { config } from '../lib/config';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+  /** Path after the language prefix, e.g. 'privacy/' ('' for the landing page). */
+  path?: string;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { lang, path = '', title, description, noindex = false } = Astro.props;
+const d = t(lang);
+const site = Astro.site as URL;
+const canonical = new URL(`/${lang}/${path}`, site).href;
+const pageTitle = title ? `${title} | ${d.meta.siteName}` : d.meta.title;
+const pageDescription = description ?? d.meta.description;
+const ogImage = new URL(`/og/${lang}.png`, site).href;
+---
+
+<!doctype html>
+<html lang={d.meta.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={t(l).meta.htmlLang} href={new URL(`/${l}/${path}`, site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffd84d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={d.meta.siteName} />
+    <meta property="og:title" content={title ?? d.meta.title} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={d.meta.htmlLang.replace('-', '_')} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={d.meta.title} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{d.nav.skip}</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="site-name" href={`/${lang}/`}>{d.meta.siteName}</a>
+        <nav aria-label={d.nav.language}>
+          <ul class="lang-switch">
+            {
+              LANGS.map((l) => (
+                <li>
+                  <a
+                    href={`/${l}/${path}`}
+                    hreflang={t(l).meta.htmlLang}
+                    lang={t(l).meta.htmlLang}
+                    aria-current={l === lang ? 'true' : undefined}
+                  >
+                    <span aria-hidden="true">{l.toUpperCase()}</span>
+                    <span class="visually-hidden">{t(l).meta.name}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>{fill(d.footer.runBy, { name: config.ownerName })}</p>
+        <ul>
+          <li><a href={`/${lang}/contact/`}>{d.footer.contact}</a></li>
+          <li><a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a></li>
+          <li><a href={`/${lang}/privacy/`}>{d.footer.privacy}</a></li>
+          <li><a href={`/${lang}/sources/`}>{d.footer.sources}</a></li>
+          <li><a href={config.repoUrl}>{d.footer.code}</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

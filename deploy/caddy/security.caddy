@@ -1,0 +1,20 @@
+# Security headers for every response. Shared by production, staging and the
+# end-to-end tests, so the tests check exactly what visitors get.
+(security) {
+	header {
+		# Everything is served from this origin: no third-party scripts, styles,
+		# fonts, frames or trackers. Every script and stylesheet is an external file.
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		-Server
+	}
+}
+
+# HSTS only where TLS is real (not in the local test setup).
+(hsts) {
+	header Strict-Transport-Security "max-age=31536000"
+}

@@ -1,0 +1,65 @@
+---
+import type { Lang } from '@dns-rights/shared';
+import { t } from '../i18n';
+import { config } from '../lib/config';
+import { shareLinks } from '../lib/share';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang).share;
+const url = new URL(`/${lang}/`, Astro.site).href;
+const message = config.mode === 'live' ? s.messageLive : s.messagePrelaunch;
+const links = shareLinks({ url, message, emailSubject: s.emailSubject, emailLabel: s.email });
+---
+
+<div class="share">
+  <ul class="share-links">
+    {
+      links.map((l) => (
+        <li>
+          <a class="button button-quiet" href={l.href} data-share={l.id}>
+            {l.label}
+          </a>
+        </li>
+      ))
+    }
+    <li>
+      <button class="button button-quiet" type="button" data-copy={url} data-copied={s.copied} hidden>
+        {s.copyLink}
+      </button>
+    </li>
+  </ul>
+  <label for="share-message" class="muted">{s.messageLabel}</label>
+  <textarea id="share-message" class="share-message" readonly>{`${message} ${url}`}</textarea>
+  <button
+    class="button button-quiet"
+    type="button"
+    data-copy={`${message} ${url}`}
+    data-copied={s.copied}
+    hidden
+  >
+    {s.copyMessage}
+  </button>
+</div>
+
+<script>
+  // Copy buttons only appear when the Clipboard API is available.
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    if (!navigator.clipboard) continue;
+    button.hidden = false;
+    const label = button.textContent ?? '';
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        button.textContent = button.dataset.copied ?? label;
+        setTimeout(() => {
+          button.textContent = label;
+        }, 2000);
+      } catch {
+        // Clipboard refused (permissions); the text stays selectable in the textarea.
+      }
+    });
+  }
+</script>

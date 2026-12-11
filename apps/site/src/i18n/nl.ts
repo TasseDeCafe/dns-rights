@@ -1,0 +1,320 @@
+/**
+ * Dutch (Belgian) copy. This file is the reference: every other language must
+ * have exactly the same keys and the same {placeholders} (checked by the type
+ * system and by i18n.test.ts).
+ *
+ * Factual sentences cite their fact id from src/data/facts.ts in a comment.
+ */
+export const nl = {
+  meta: {
+    /** Set to true once the owner has reviewed this language. */
+    reviewed: false,
+    htmlLang: 'nl-BE',
+    name: 'Nederlands',
+    siteName: 'DNS-petitie',
+    title: 'Vanaf 2 januari antwoordt 1.1.1.1 niet meer in België',
+    description:
+      'Een burgerinitiatief voor een petitie aan de Kamer: geen blokkeringsbevelen meer tegen algemene DNS-resolvers.',
+  },
+  nav: {
+    skip: 'Naar de inhoud',
+    language: 'Taal',
+    home: 'Campagne',
+  },
+  hero: {
+    // fact: cf-cutoff
+    title: 'Vanaf 2 januari 2027 geeft 1.1.1.1 van Cloudflare geen antwoord meer in België.',
+    // fact: cf-cutoff, cf-court-order
+    lead: 'Wie deze DNS-resolver gebruikt, zal websites en apps niet meer zien laden. Aanleiding is een Brussels gerechtelijk bevel om websites te blokkeren. Wij vragen de Kamer om de regels voor zulke blokkeringen aan te passen.',
+    // fact: cf-cutoff
+    lookupCaption: 'Met 1.1.1.1 in België, vanaf 2 januari',
+    lookupRows: [
+      { name: 'websites', result: 'laden niet' },
+      { name: 'apps', result: 'laden niet' },
+    ],
+    ctaPrelaunch: 'Laat me weten wanneer de petitie opent',
+    notePrelaunch: 'De petitie is nog niet open. We laten je weten wanneer je kan tekenen.',
+    ctaLive: 'Teken op de website van de Kamer',
+    // fact: platform-login
+    noteLive: 'Je meldt je daar aan met itsme of je eID. Wij zien je gegevens nooit.',
+    countdownMany: 'Nog {n} dagen tot 2 januari.',
+    countdownOne: 'Nog 1 dag tot 2 januari.',
+    countdownToday: 'Vandaag is het 2 januari.',
+    // fact: cf-cutoff
+    countdownAfter: 'Sinds 2 januari antwoordt 1.1.1.1 niet meer in België.',
+  },
+  what: {
+    title: 'Wat gebeurt er?',
+    paragraphs: [
+      // fact: cf-cutoff
+      'DNS is het telefoonboek van het internet: het zoekt bij de naam van een website het adres dat je toestel nodig heeft. 1.1.1.1 is de openbare DNS-resolver van Cloudflare.',
+      // fact: cf-court-order, cf-penalty
+      'Op vraag van rechthebbenden heeft de Franstalige ondernemingsrechtbank van Brussel Cloudflare, Google en Cisco bevolen om vermeend inbreukmakende websites te blokkeren via hun openbare DNS-resolvers, op straffe van een dwangsom van 100.000 euro per dag.',
+      // fact: cf-cutoff
+      'Daarom stopt Cloudflare op 2 januari 2027 met het beantwoorden van 1.1.1.1-verzoeken uit België.',
+      // fact: cf-ex-parte
+      'Volgens Cloudflare werd het bevel in maart 2025 uitgevaardigd zonder dat Cloudflare gehoord werd. Cloudflare is in beroep gegaan, maar de dwangsommen beginnen in januari 2027 te lopen, nog voor het beroep behandeld wordt.',
+    ],
+  },
+  stance: {
+    title: 'Ons standpunt',
+    text: 'Deze campagne verdedigt geen piraterij. We hebben bezwaar tegen een blokkeringsmethode die een algemene internetdienst voor iedereen wegneemt.',
+  },
+  why: {
+    title: 'Wie wordt getroffen?',
+    paragraphs: [
+      // fact: cf-users
+      'Volgens Cloudflare gebruiken gezinnen, overheidsdiensten, ziekenhuizen, universiteiten, banken en Europese instellingen in België 1.1.1.1.',
+      // fact: cf-devices
+      'Cloudflare waarschuwt ook dat sommige toestellen met vastgelegde DNS-instellingen kunnen stoppen met werken, en dat fouten in de geolocatie mensen vlak bij de Belgische grens kunnen treffen.',
+    ],
+  },
+  asks: {
+    title: 'Wat vraagt de petitie?',
+    intro:
+      'De petitie vraagt de Kamer om de procedure voor blokkeringsbevelen te wijzigen. Ze vraagt niet om een rechterlijke beslissing ongedaan te maken: dat kan het parlement niet.',
+    items: [
+      {
+        title: 'Geen blokkeringsbevelen tegen algemene DNS-resolvers.',
+        text: 'Blokkeringsmaatregelen moeten gericht en evenredig zijn.',
+      },
+      {
+        title: 'Geen dwangsommen voordat een rechter de getroffen dienst gehoord heeft.',
+        text: 'Wie een bevel moet uitvoeren, krijgt eerst de kans om zich te verdedigen.',
+      },
+      {
+        title: 'Openbaarheid, toezicht en een klachtenprocedure.',
+        text: 'Openbare blokkeringslijsten, onafhankelijk toezicht en een klachtenprocedure voor websites die ten onrechte geblokkeerd worden.',
+      },
+    ],
+    note: 'Dit zijn de vragen in gewone taal. De definitieve tekst volgt zodra de petitie ingediend is.',
+  },
+  threshold: {
+    title: 'Wanneer moet de Kamer luisteren?',
+    // fact: law-threshold
+    text: 'Met 25.000 handtekeningen krijgt de indiener het recht om door de Kamer gehoord te worden. Ze moeten komen van mensen van minstens 16 jaar met domicilie in België, met minimaal:',
+    regions: {
+      flanders: 'Vlaams Gewest',
+      wallonia: 'Waals Gewest',
+      brussels: 'Brussels Hoofdstedelijk Gewest',
+    },
+    total: 'Totaal',
+    // fact: law-abroad
+    abroad:
+      'Belgen die bij een Belgisch consulaat in het buitenland ingeschreven zijn, tellen ook mee.',
+  },
+  counter: {
+    title: 'Handtekeningen tot nu toe',
+    of: '{n} van {total}',
+    updated:
+      'Met de hand bijgewerkt op {date}. Het officiële aantal staat op de website van de Kamer.',
+  },
+  sign: {
+    title: 'Hoe teken je?',
+    introPrelaunch:
+      'Zodra de petitie open is, duurt tekenen enkele minuten. Je tekent op de website van de Kamer, nooit op deze site.',
+    introLive:
+      'Tekenen duurt enkele minuten. Je tekent op de website van de Kamer, nooit op deze site.',
+    // fact: platform-login
+    steps: [
+      'Tik op de knop ‘Teken op de website van de Kamer’. Je komt op de pagina van de petitie.',
+      'Tik op aanmelden. Je gaat naar CSAM, de federale aanmeldingsdienst, waar je kiest voor itsme of je eID-kaartlezer.',
+      'Keur de aanmelding goed in de itsme-app en keer terug naar de petitie. Teken je voor het eerst, dan vul je eerst een kort profiel in.',
+      'Bevestig je steun aan de petitie.',
+    ],
+    lost: 'Kom je na het aanmelden niet terug op de petitie? Open de link dan opnieuw.',
+  },
+  dns: {
+    title: 'Gebruik jij 1.1.1.1?',
+    // fact: cf-check
+    intro:
+      'Open de testpagina van Cloudflare op het toestel en het netwerk dat je wilt controleren, en kijk naar de regel ‘Connected to 1.1.1.1’.',
+    button: 'Open de testpagina van Cloudflare',
+    yes: 'Je toestel of netwerk gebruikt 1.1.1.1. Pas je DNS-instellingen aan vóór 2 januari.',
+    no: 'Dit toestel gebruikt 1.1.1.1 niet op dit netwerk.',
+    switchTitle: 'Zo pas je het aan',
+    switchSteps: [
+      'Kijk in de DNS-instellingen van je router, je computer en je smartphone.',
+      'Staat daar 1.1.1.1? Verwijder het, of zet de DNS-instelling op automatisch.',
+      'Op het werk of op school? Vraag het aan je IT-verantwoordelijke.',
+    ],
+  },
+  share: {
+    title: 'Deel deze pagina',
+    intro: 'Stuur ze naar wie 1.1.1.1 zou kunnen gebruiken. Elke knop opent je eigen app.',
+    // fact: cf-cutoff
+    messagePrelaunch:
+      'Vanaf 2 januari geeft 1.1.1.1 van Cloudflare geen antwoord meer in België. Er komt een petitie aan de Kamer om de regels voor DNS-blokkering aan te passen:',
+    messageLive: 'Teken de petitie aan de Kamer om de regels voor DNS-blokkering aan te passen:',
+    emailSubject: 'Vanaf 2 januari antwoordt 1.1.1.1 niet meer in België',
+    email: 'E-mail',
+    copyLink: 'Kopieer de link',
+    copied: 'Gekopieerd',
+    messageLabel: 'Voor Signal, Mastodon of elders: kopieer dit bericht.',
+    copyMessage: 'Kopieer het bericht',
+  },
+  signup: {
+    title: 'Blijf op de hoogte',
+    introPrelaunch:
+      'We mailen je zodra de petitie open is, en op belangrijke momenten van de campagne.',
+    introLive: 'We mailen je op belangrijke momenten van de campagne.',
+    notSignature:
+      'Campagne-updates, geen handtekening. Alleen een handtekening op de website van de Kamer telt.',
+    email: 'E-mailadres',
+    region: 'Gewest (niet verplicht)',
+    regions: {
+      none: 'Zeg ik liever niet',
+      flanders: 'Vlaanderen',
+      wallonia: 'Wallonië',
+      brussels: 'Brussel',
+      abroad: 'Buitenland',
+    },
+    consent: 'Ik wil e-mails over deze campagne ontvangen. Ik kan me altijd uitschrijven.',
+    privacy: 'Lees de privacyverklaring',
+    submit: 'Hou me op de hoogte',
+    after: 'Je krijgt een e-mail om je inschrijving te bevestigen.',
+    honeypot: 'Laat dit veld leeg',
+  },
+  faq: {
+    title: 'Vragen',
+    items: [
+      {
+        q: 'Verdedigt deze campagne piraterij?',
+        a: 'Nee. We betwisten de bescherming van auteursrechten niet. We hebben bezwaar tegen een blokkeringsmethode die een algemene internetdienst voor iedereen wegneemt.',
+      },
+      {
+        q: 'Wie zit achter deze site?',
+        a: 'Een onafhankelijk burgerinitiatief van {name}, die de Belgische nationaliteit heeft en in Spanje woont. Deze site heeft geen band met de Kamer, de overheid, Cloudflare of een ander bedrijf. De broncode is openbaar.',
+      },
+      {
+        q: 'Ik heb geen itsme.',
+        // fact: platform-login, platform-paper
+        a: 'Je kan je ook aanmelden met je eID en een kaartlezer. De Kamer heeft ook papieren formulieren; papieren en online handtekeningen worden samengeteld.',
+      },
+      {
+        q: 'Ik woon in het buitenland.',
+        // fact: law-abroad
+        a: 'Ben je Belg, minstens 16 jaar en ingeschreven bij een Belgisch consulaat, dan kan je de petitie steunen. Je telt mee voor het gewest van de gemeente waar je op de kiezerslijst staat.',
+      },
+      {
+        q: 'Ik ben geen Belg.',
+        // fact: law-threshold
+        a: 'Woon je in België en ben je minstens 16? Dan telt je handtekening mee, wat je nationaliteit ook is. Woon je niet in België, dan kan je helpen door deze pagina te delen.',
+      },
+      {
+        q: 'Gebeurt dit alleen in België?',
+        // fact: quad9-france
+        a: 'Nee. Quad9, een Zwitserse non-profit DNS-resolver, kondigde aan dat het vanaf 24 november 2026 geen gebruikers in Frankrijk meer bedient, na een bevel van een Parijse rechtbank op vraag van een rechthebbende.',
+      },
+    ],
+  },
+  footer: {
+    runBy:
+      'Een onafhankelijk burgerinitiatief van {name}. Geen band met de Kamer, de overheid of Cloudflare.',
+    contact: 'Contact',
+    privacy: 'Privacy',
+    sources: 'Bronnen',
+    code: 'Broncode',
+  },
+  pages: {
+    checkInbox: {
+      title: 'Kijk in je mailbox',
+      text: 'We hebben je een e-mail gestuurd. Klik op de link erin om je inschrijving te bevestigen. Niets ontvangen? Kijk bij je spam.',
+    },
+    confirmed: {
+      title: 'Je inschrijving is bevestigd',
+      text: 'Bedankt. We mailen je wanneer de petitie open is. Uitschrijven kan via de link onderaan elke e-mail.',
+    },
+    error: {
+      title: 'Je inschrijving is niet gelukt',
+      reasons: {
+        consent: 'Vink het vakje aan om e-mails te ontvangen, en probeer opnieuw.',
+        email: 'Dat e-mailadres lijkt niet te kloppen. Controleer het en probeer opnieuw.',
+        rate: 'Te veel pogingen kort na elkaar. Probeer het over tien minuten opnieuw.',
+        origin: 'Het formulier kwam niet van deze site. Probeer opnieuw vanaf de campagnepagina.',
+        server: 'Het versturen is mislukt. Probeer het later opnieuw.',
+      },
+      retry: 'Opnieuw proberen',
+    },
+    back: 'Terug naar de campagne',
+    notFound: {
+      title: 'Deze pagina bestaat niet',
+      text: 'Controleer het adres, of ga terug naar de campagne.',
+    },
+    contact: {
+      title: 'Contact',
+      text: 'Vragen, een fout op de site, of wil je organisatie de campagne steunen? Mail naar {email}.',
+      who: 'Deze site is een onafhankelijk burgerinitiatief van {name}. Ze heeft geen band met de Kamer van volksvertegenwoordigers, de Belgische overheid, Cloudflare of een ander bedrijf.',
+      code: 'De broncode van deze site is openbaar:',
+    },
+    sources: {
+      title: 'Bronnen',
+      intro:
+        'Elke feitelijke bewering op deze site komt uit een van deze bronnen. Naast elke bewering staat de datum waarop we de bron gecontroleerd hebben.',
+      checked: 'gecontroleerd op {date}',
+      unchecked: 'nog te controleren',
+      claims: {
+        'cf-cutoff':
+          'Vanaf 2 januari 2027 beantwoordt Cloudflare geen 1.1.1.1-verzoeken meer van IP-adressen die in België gelokaliseerd worden. Getroffen gebruikers krijgen een DNS-fout, zodat websites en apps niet laden.',
+        'cf-court-order':
+          'De oorzaak is een bevel van de Franstalige ondernemingsrechtbank van Brussel, gevraagd door de rechthebbenden DAZN en The 12th Player. Het beveelt Cloudflare, Google en Cisco om vermeend inbreukmakende websites te blokkeren via hun openbare DNS-resolvers.',
+        'cf-penalty': 'De dwangsom bij niet-naleving bedraagt 100.000 euro per dag.',
+        'cf-ex-parte':
+          'Het bevel werd in maart 2025 uitgevaardigd zonder dat Cloudflare gehoord werd. Cloudflare is in beroep gegaan. De dwangsommen beginnen in januari 2027, voor het beroep behandeld wordt.',
+        'cf-users':
+          'Volgens Cloudflare zijn er onder de gebruikers van 1.1.1.1 in België gezinnen, overheidsdiensten, ziekenhuizen, universiteiten, banken en Europese instellingen.',
+        'cf-devices':
+          'Volgens Cloudflare kunnen sommige toestellen met vastgelegde DNS-instellingen stoppen met werken, en kunnen fouten in de geolocatie gebruikers vlak bij de Belgische grens treffen.',
+        'cf-check':
+          'Op one.one.one.one/help kan iedereen nagaan of hij of zij ‘Connected to 1.1.1.1’ is.',
+        'law-threshold':
+          'De indiener heeft het recht om door de Kamer gehoord te worden als de petitie 25.000 handtekeningen heeft van mensen van minstens 16 jaar met domicilie in België: minstens 14.500 in het Vlaams Gewest, 8.000 in het Waals Gewest en 2.500 in het Brussels Hoofdstedelijk Gewest (art. 4).',
+        'law-conditions':
+          'De petitie moet een concrete vraag stellen, in overeenstemming zijn met het Europees Verdrag voor de Rechten van de Mens en onder de federale bevoegdheid vallen (art. 4).',
+        'law-abroad':
+          'Belgen van minstens 16 jaar die bij een Belgisch consulaat in het buitenland ingeschreven zijn, kunnen een petitie steunen. Ze tellen mee voor het gewest van de gemeente waar ze op de kiezerslijst staan (art. 4/1).',
+        'platform-login':
+          'Online tekenen gebeurt op het platform van de Kamer, na een elektronische aanmelding via CSAM, met itsme of een eID-kaartlezer.',
+        'platform-paper':
+          'Papieren en online handtekeningen kunnen gecombineerd worden. Handtekeningen mogen tot twee jaar lang verzameld worden.',
+        'quad9-france':
+          'Quad9, een Zwitserse non-profit DNS-resolver, kondigde aan dat het vanaf 24 november 2026 geen gebruikers in Frankrijk meer bedient, na een bevel van een Parijse rechtbank op vraag van beIN Sports.',
+      },
+    },
+    privacy: {
+      title: 'Privacyverklaring',
+      sections: [
+        {
+          title: 'Wie is verantwoordelijk?',
+          text: '{name}, als privépersoon. Contact: {email}.',
+        },
+        {
+          title: 'Welke gegevens?',
+          text: 'Als je je inschrijft: je e-mailadres, je taal en, als je dat kiest, je gewest. Niets anders. Je handtekening op de petitie zien wij nooit: die zet je op de website van de Kamer.',
+        },
+        {
+          title: 'Waarom?',
+          text: 'Om je e-mails over deze campagne te sturen. Omdat steun voor een petitie een politieke mening kan tonen, vragen we je uitdrukkelijke toestemming (artikel 6.1.a en 9.2.a van de AVG). Je bevestigt je inschrijving via een link in een e-mail.',
+        },
+        {
+          title: 'Wie verwerkt ze voor ons?',
+          text: '{mailProcessor} beheert de mailinglijst en verstuurt de e-mails. {hostProcessor} host deze site. Met beide is een verwerkersovereenkomst gesloten. Je gegevens blijven in de Europese Unie.',
+        },
+        {
+          title: 'Hoe lang?',
+          text: 'Tot je je uitschrijft, en uiterlijk drie maanden na het einde van de campagne. Dan wissen we de lijst.',
+        },
+        {
+          title: 'Wat gebeurt er als je de site bezoekt?',
+          text: 'Geen cookies, geen trackers, geen advertenties en geen externe lettertypes. De server houdt een technisch logboek met ingekorte IP-adressen bij, dat na 14 dagen gewist wordt.',
+        },
+        {
+          title: 'Je rechten',
+          text: 'Je kan je gegevens inzien, laten verbeteren of laten wissen, en je toestemming altijd intrekken via de uitschrijflink of door te mailen naar {email}. Je kan ook klacht indienen bij de Gegevensbeschermingsautoriteit (www.gegevensbeschermingsautoriteit.be).',
+        },
+      ],
+    },
+  },
+};
+
+export type Dict = typeof nl;

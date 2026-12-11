@@ -1,0 +1,17 @@
+# Link check for the built site (CI). Share-intent URLs and test hosts are skipped.
+exclude = [
+  '^http://localhost',
+  '^mailto:',
+  '^https://wa\.me/',
+  '^https://t\.me/share',
+  '^https://bsky\.app/intent',
+  '^https://www\.facebook\.com/sharer',
+  '^https://www\.linkedin\.com/sharing',
+  # The Chamber's platform answers automated requests with a bot check.
+  '^https://[a-z.]*belgium\.be/',
+  '^https://petitions\.lachambre\.be/',
+]
+max_retries = 3
+timeout = 20
+accept = ["200..=299", "403", "429"]
+include_fragments = true

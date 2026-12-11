@@ -1,0 +1,44 @@
+import { describe, expect, it, vi } from 'vitest';
+import { BrevoError, BrevoProvider } from './brevo.ts';
+
+const request = {
+  email: 'jan@example.be',
+  lang: 'nl' as const,
+  region: 'flanders' as const,
+  confirmedUrl: 'https://example.be/nl/signup/confirmed/',
+};
+
+function provider(response: Response) {
+  const fetch = vi.fn(async () => response);
+  const p = new BrevoProvider({ apiKey: 'k', listId: 7, templates: { nl: 11, fr: 12 }, fetch });
+  return { p, fetch };
+}
+
+describe('BrevoProvider', () => {
+  it('posts the double opt-in request with the language template', async () => {
+    const { p, fetch } = provider(new Response('{}', { status: 201 }));
+    await p.requestOptIn(request);
+    const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe('https://api.brevo.com/v3/contacts/doubleOptinConfirmation');
+    expect((init.headers as Record<string, string>)['api-key']).toBe('k');
+    expect(JSON.parse(init.body as string)).toEqual({
+      email: 'jan@example.be',
+      attributes: { LANG: 'nl', REGION: 'flanders' },
+      includeListIds: [7],
+      templateId: 11,
+      redirectionUrl: 'https://example.be/nl/signup/confirmed/',
+    });
+  });
+
+  it('treats an already-known contact as success', async () => {
+    const { p } = provider(
+      new Response(JSON.stringify({ code: 'duplicate_parameter' }), { status: 400 }),
+    );
+    await expect(p.requestOptIn(request)).resolves.toBeUndefined();
+  });
+
+  it('throws on other errors', async () => {
+    const { p } = provider(new Response(JSON.stringify({ code: 'unauthorized' }), { status: 401 }));
+    await expect(p.requestOptIn(request)).rejects.toBeInstanceOf(BrevoError);
+  });
+});

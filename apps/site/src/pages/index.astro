@@ -1,0 +1,53 @@
+---
+import { LANGS } from '@dns-rights/shared';
+import Countdown from '../components/Countdown.astro';
+import { t } from '../i18n';
+import '../styles/global.css';
+
+// Bilingual entry page. The web server sends visitors straight to /nl/ or /fr/
+// when their browser language says so; everyone else chooses here.
+const site = Astro.site as URL;
+---
+
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t('nl').meta.siteName} | {t('fr').meta.siteName}</title>
+    <meta name="description" content={`${t('nl').meta.description} ${t('fr').meta.description}`} />
+    <link rel="canonical" href={site.href} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={t(l).meta.htmlLang} href={new URL(`/${l}/`, site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={site.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffd84d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={`${t('nl').meta.title} / ${t('fr').meta.title}`} />
+    <meta property="og:url" content={site.href} />
+    <meta property="og:image" content={new URL('/og/nl.png', site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <main id="main" class="hero">
+      <div class="wrap">
+        {
+          LANGS.map((l) => (
+            <div lang={t(l).meta.htmlLang}>
+              <h1>{t(l).hero.title}</h1>
+              <Countdown lang={l} />
+            </div>
+          ))
+        }
+        <nav class="chooser" aria-label="Taal / Langue">
+          {
+            LANGS.map((l) => (
+              <a class="button" href={`/${l}/`} hreflang={t(l).meta.htmlLang} lang={t(l).meta.htmlLang}>
+                {t(l).meta.name}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </main>
+  </body>
+</html>

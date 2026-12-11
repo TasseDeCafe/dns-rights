@@ -1,0 +1,160 @@
+---
+import { type Lang, petitionUrlFor, THRESHOLDS } from '@dns-rights/shared';
+import Countdown from '../../components/Countdown.astro';
+import Counter from '../../components/Counter.astro';
+import Directory from '../../components/Directory.astro';
+import Share from '../../components/Share.astro';
+import Signup from '../../components/Signup.astro';
+import { fill, formatNumber, langPaths, t } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { config } from '../../lib/config';
+
+export const getStaticPaths = langPaths;
+
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+const live = config.mode === 'live';
+const petitionUrl = petitionUrlFor(config.petitionUrl, lang);
+const n = (v: number) => formatNumber(lang, v);
+---
+
+<Base lang={lang}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <h1 id="hero-title">{d.hero.title}</h1>
+      <p class="lead">{d.hero.lead}</p>
+      <Directory
+        caption={d.hero.lookupCaption}
+        rows={d.hero.lookupRows.map((r) => ({ name: r.name, value: r.result, tone: 'error' as const }))}
+      />
+      <div class="hero-actions">
+        {
+          live && petitionUrl ? (
+            <>
+              <a class="button" href={petitionUrl} data-cta="sign">{d.hero.ctaLive}</a>
+              <p class="note">{d.hero.noteLive}</p>
+            </>
+          ) : (
+            <>
+              <a class="button" href="#signup" data-cta="signup">{d.hero.ctaPrelaunch}</a>
+              <p class="note">{d.hero.notePrelaunch}</p>
+            </>
+          )
+        }
+      </div>
+      <Countdown lang={lang} />
+    </div>
+  </section>
+
+  {live && <Counter lang={lang} />}
+
+  <section class="section" aria-labelledby="what-title">
+    <div class="wrap">
+      <h2 id="what-title">{d.what.title}</h2>
+      {d.what.paragraphs.map((p) => <p>{p}</p>)}
+      <aside class="stance" aria-labelledby="stance-title">
+        <h2 id="stance-title">{d.stance.title}</h2>
+        <p>{d.stance.text}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title">{d.why.title}</h2>
+      {d.why.paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="asks-title">
+    <div class="wrap">
+      <h2 id="asks-title">{d.asks.title}</h2>
+      <p>{d.asks.intro}</p>
+      <ul class="asks">
+        {
+          d.asks.items.map((item) => (
+            <li>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="muted">{d.asks.note}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="threshold-title">
+    <div class="wrap">
+      <h2 id="threshold-title">{d.threshold.title}</h2>
+      <p>{d.threshold.text}</p>
+      <Directory
+        rows={[
+          { name: d.threshold.regions.flanders, value: n(THRESHOLDS.flanders) },
+          { name: d.threshold.regions.wallonia, value: n(THRESHOLDS.wallonia) },
+          { name: d.threshold.regions.brussels, value: n(THRESHOLDS.brussels) },
+          { name: d.threshold.total, value: n(THRESHOLDS.total), tone: 'total' },
+        ]}
+      />
+      <p class="muted">{d.threshold.abroad}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sign-title" id="how-to-sign">
+    <div class="wrap">
+      <h2 id="sign-title">{d.sign.title}</h2>
+      <p>{live ? d.sign.introLive : d.sign.introPrelaunch}</p>
+      <ol class="steps">
+        {d.sign.steps.map((step) => <li><span>{step}</span></li>)}
+      </ol>
+      <p class="muted">{d.sign.lost}</p>
+      {live && petitionUrl && <a class="button" href={petitionUrl}>{d.hero.ctaLive}</a>}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="dns-title" id="check-dns">
+    <div class="wrap">
+      <h2 id="dns-title">{d.dns.title}</h2>
+      <p>{d.dns.intro}</p>
+      <a class="button button-quiet" href="https://one.one.one.one/help">{d.dns.button}</a>
+      <dl class="results">
+        <div><dt lang="en">Yes</dt><dd>{d.dns.yes}</dd></div>
+        <div><dt lang="en">No</dt><dd>{d.dns.no}</dd></div>
+      </dl>
+      <h3>{d.dns.switchTitle}</h3>
+      <ul class="plain-list">
+        {d.dns.switchSteps.map((step) => <li>{step}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="share-title" id="share">
+    <div class="wrap">
+      <h2 id="share-title">{d.share.title}</h2>
+      <p>{d.share.intro}</p>
+      <Share lang={lang} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="signup-title" id="signup">
+    <div class="wrap">
+      <h2 id="signup-title">{d.signup.title}</h2>
+      <p>{live ? d.signup.introLive : d.signup.introPrelaunch}</p>
+      <Signup lang={lang} />
+    </div>
+  </section>
+
+  <section class="section faq" aria-labelledby="faq-title" id="faq">
+    <div class="wrap">
+      <h2 id="faq-title">{d.faq.title}</h2>
+      {
+        d.faq.items.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{fill(item.a, { name: config.ownerName })}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</Base>

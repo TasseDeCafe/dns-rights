@@ -1,0 +1,28 @@
+---
+/** Phone-directory rows: a name, a dotted leader line and a value. */
+interface Row {
+  name: string;
+  value: string;
+  tone?: 'error' | 'total';
+}
+interface Props {
+  rows: Row[];
+  caption?: string;
+}
+const { rows, caption } = Astro.props;
+---
+
+<div class="directory">
+  {caption && <p class="directory-caption">{caption}</p>}
+  <dl>
+    {
+      rows.map((row) => (
+        <div class:list={['directory-row', row.tone && `is-${row.tone}`]}>
+          <dt>{row.name}</dt>
+          <span class="leader" aria-hidden="true" />
+          <dd>{row.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>
