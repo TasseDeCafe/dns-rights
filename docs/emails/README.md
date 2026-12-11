@@ -8,7 +8,7 @@ personal confirmation link. Sender: `DNS-petitie / Pétition DNS <contact@dnspet
 | --- | --- | --- | --- |
 | Dutch | Bevestig je inschrijving voor de DNS-petitie | `doi-nl.html` | 2 |
 | French | Confirmez votre inscription à la pétition DNS | `doi-fr.html` | 1 |
-| English | Confirm your sign-up for the DNS petition | `doi-en.html` | (fill in) |
+| English | Confirm your sign-up for the DNS petition | `doi-en.html` | 3 |
 
 The template ids go into the server's `/opt/dns-rights/.env.production` as
 `BREVO_TEMPLATE_NL`, `BREVO_TEMPLATE_FR` and `BREVO_TEMPLATE_EN`.

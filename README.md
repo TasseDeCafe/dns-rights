@@ -102,7 +102,7 @@ Set up on 2026-12-11:
 - Sender `DNS-petitie / Pétition DNS <contact@dnspetition.be>`; contact@ forwards to the
   owner's inbox (OVH email redirect).
 - List 3 "Campagne DNS-petitie / Pétition DNS"; contact attributes `LANG`, `REGION`.
-- Double opt-in templates: #2 Dutch, #1 French, both with the tag `optin` (required:
+- Double opt-in templates: #2 Dutch, #1 French, #3 English, all with the tag `optin` (required:
   without it Brevo answers "An active DOI template does not exist"). Source in
   `docs/emails/`.
 - API key `dnspetition-server`: Contacts only, usable only from the server's IPs. Stored
