@@ -29,6 +29,10 @@ ssh "$host" "mkdir -p $root/caddy/sites"
 rsync -az "deploy/caddy/sites/$env.caddy" "$host:$root/caddy/sites/"
 rsync -az deploy/docker-compose.yml "$host:$root/"
 rsync -az apps/api/dist/server.js "$host:$root/api/$env.js"
+# The server's own five-minute check (scripts/server-monitor.py; README, "Monitoring").
+ssh "$host" "mkdir -p $root/monitor/scripts $root/monitor/deploy/env"
+rsync -az scripts/check-live.sh scripts/server-monitor.py "$host:$root/monitor/scripts/"
+rsync -az deploy/env/production.env "$host:$root/monitor/deploy/env/"
 ssh "$host" sh -s -- "$env" "$release" < deploy/remote-deploy.sh
 
 echo "Smoke test $SITE_URL"

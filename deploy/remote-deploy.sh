@@ -19,6 +19,11 @@ docker compose $profiles up -d --remove-orphans
 docker compose $profiles restart "api-$env"
 docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile
 
+# The server's own check of the live site, every five minutes (one line in the deploy
+# user's crontab, replaced on each deploy so it always points at the current script).
+job="*/5 * * * * /usr/bin/python3 /opt/dns-rights/monitor/scripts/server-monitor.py > /opt/dns-rights/monitor/last-run.log 2>&1"
+{ crontab -l 2> /dev/null | grep -v 'server-monitor.py' || true; echo "$job"; } | crontab -
+
 # Keep the five most recent releases of this environment.
 ls -1dt "releases/$env"/2* 2>/dev/null | tail -n +6 | xargs -r rm -rf
 echo "deployed $env $release"
