@@ -49,7 +49,7 @@ jobs:
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --config lychee.toml 'apps/site/dist-e2e/prelaunch/**/*.html'
+          args: --config lychee.toml --root-dir ${{ github.workspace }}/apps/site/dist-e2e/prelaunch 'apps/site/dist-e2e/prelaunch/**/*.html'
           fail: true
       - if: failure()
         run: docker compose -f e2e/compose.yml logs
