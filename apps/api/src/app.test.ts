@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, isSharedAddress } from './app.ts';
 import { DevProvider } from './providers/dev.ts';
 import type { MailingProvider } from './providers/types.ts';
@@ -26,6 +26,14 @@ function setup(
 }
 
 const valid = { email: 'Jan@Example.be', lang: 'fr', consent: 'yes', region: 'brussels' };
+
+// Every signup attempt logs one outcome line; keep the test output quiet and inspectable.
+let info: ReturnType<typeof vi.spyOn>;
+beforeEach(() => {
+  info = vi.spyOn(console, 'info').mockImplementation(() => {});
+});
+afterEach(() => info.mockRestore());
+const logged = () => info.mock.calls.map((call: unknown[]) => call.join(' '));
 
 describe('POST /api/subscribe', () => {
   it('asks the provider for a double opt-in and redirects to "check your inbox"', async () => {
@@ -130,6 +138,43 @@ describe('POST /api/subscribe', () => {
     expect(res.headers.get('location')).toBe('/fr/signup/error/server/');
     expect(JSON.stringify(log.mock.calls)).not.toContain('example.be');
     log.mockRestore();
+  });
+
+  it('logs one line per attempt with the outcome and language, never the address', async () => {
+    const { post } = setup();
+    await post(valid);
+    await post({ ...valid, consent: '' });
+    await post({ ...valid, website: 'https://spam.example' });
+    expect(logged()).toEqual([
+      expect.stringContaining('[dev-mail]'),
+      '[subscribe] ok lang=fr',
+      '[subscribe] consent lang=fr',
+      '[subscribe] honeypot lang=fr',
+    ]);
+    expect(logged().join(' ')).not.toMatch(/jan@/i);
+    expect(logged().join(' ')).not.toContain('203.0.113.7');
+  });
+
+  it('reports the mail as failing after two provider errors in a row, and recovers', async () => {
+    let broken = true;
+    const flaky: MailingProvider = {
+      name: 'flaky',
+      requestOptIn: () => (broken ? Promise.reject(new Error('boom')) : Promise.resolve()),
+    };
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { app, post } = setup(flaky);
+    const mail = async () =>
+      ((await (await app.request('/api/health')).json()) as { mail: string }).mail;
+
+    expect(await mail()).toBe('ok');
+    await post({ ...valid, email: 'a@example.be' });
+    expect(await mail()).toBe('ok');
+    await post({ ...valid, email: 'b@example.be' });
+    expect(await mail()).toBe('failing');
+    broken = false;
+    await post({ ...valid, email: 'c@example.be' });
+    expect(await mail()).toBe('ok');
+    error.mockRestore();
   });
 
   it('rejects oversized bodies', async () => {

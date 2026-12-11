@@ -63,6 +63,8 @@ pnpm test:e2e                # Playwright against Docker (Caddy :18080 prelaunch
 pnpm lighthouse              # Lighthouse CI against the same stack (needs it running:
                              #   docker compose -f e2e/compose.yml up -d)
 scripts/verify-server.sh     # checks the live server after a deploy that touched Caddy or compose
+scripts/status.sh [hours]    # health report: site up, signup outcomes, errors, confirmation emails
+scripts/check-live.sh        # the outside checks alone (the Monitor workflow runs them every 10 min)
 ```
 
 Screenshots for design review: start the e2e stack, then drive Playwright's Chromium
