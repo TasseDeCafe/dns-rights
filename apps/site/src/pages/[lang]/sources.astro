@@ -18,12 +18,12 @@ const s = t(lang).pages.sources;
         FACT_IDS.map((id) => {
           const fact = FACTS[id];
           const source: Source = SOURCES[fact.source];
+          const publisher = source.url ? source.publisher : `${source.publisher}, ${s.notPublic}`;
           return (
             <li id={id}>
               <p>{s.claims[id]}</p>
               <p class="muted">
-                {source.url ? <a href={source.url}>{source.title}</a> : source.title} ({source.publisher}
-                {source.url ? '' : `, ${s.notPublic}`}),{' '}
+                {source.url ? <a href={source.url}>{source.title}</a> : source.title} ({publisher}),{' '}
                 {fact.checked ? fill(s.checked, { date: formatDate(lang, fact.checked) }) : s.unchecked}
               </p>
             </li>
