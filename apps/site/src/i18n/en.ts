@@ -175,7 +175,7 @@ export const en: Dict = {
     consent: 'I agree to receive emails about this campaign. I can unsubscribe at any time.',
     privacy: 'Read the privacy notice',
     submit: 'Keep me informed',
-    after: 'You will receive an email to confirm your sign-up.',
+    after: 'You will then get an email. Click the button in it: only then are you signed up.',
     honeypot: 'Leave this field empty',
   },
   faq: {
@@ -231,8 +231,18 @@ export const en: Dict = {
   },
   pages: {
     checkInbox: {
-      title: 'Check your inbox',
-      text: 'We have sent you an email. Click the link in it to confirm your sign-up. Nothing received? Look in your spam folder.',
+      title: 'One more step: confirm your email address',
+      notYet: 'You are not signed up yet.',
+      steps: [
+        'Open the email from {sender}. Its subject is “{subject}”.',
+        'In that email, click the button “{button}”. Only then are you signed up.',
+      ],
+      why: 'This is how we make sure the address is yours.',
+      noEmail:
+        'No email after a few minutes? Look in your spam or junk folder. Still nothing? Sign up again, with a different email address if you can.',
+      // Same words as the confirmation email (docs/emails), so people recognise it.
+      emailSubject: 'Confirm your sign-up for the DNS petition',
+      emailButton: 'Confirm my sign-up',
     },
     confirmed: {
       title: 'Your sign-up is confirmed',

@@ -1,17 +1,26 @@
 ---
 import type { Lang } from '@dns-rights/shared';
-import { langPaths, t } from '../../../i18n';
+import { CONFIRMATION_SENDER } from '../../../data/email';
+import { fill, langPaths, t } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang).pages;
+const c = d.checkInbox;
+// A step may use any of these; fill() ignores the ones it does not mention.
+const email = { sender: CONFIRMATION_SENDER, subject: c.emailSubject, button: c.emailButton };
 ---
 
-<Base lang={lang} path="signup/check-inbox/" title={d.checkInbox.title} noindex>
+<Base lang={lang} path="signup/check-inbox/" title={c.title} noindex>
   <div class="page wrap">
-    <h1>{d.checkInbox.title}</h1>
-    <p>{d.checkInbox.text}</p>
-    <a class="button" href={`/${lang}/`}>{d.back}</a>
+    <h1>{c.title}</h1>
+    <p class="notice">{c.notYet}</p>
+    <ol class="steps">
+      {c.steps.map((step) => <li><span>{fill(step, email)}</span></li>)}
+    </ol>
+    <p>{c.why}</p>
+    <p class="muted">{c.noEmail}</p>
+    <a class="button button-quiet" href={`/${lang}/`}>{d.back}</a>
   </div>
 </Base>

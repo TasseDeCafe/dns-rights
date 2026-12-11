@@ -174,7 +174,8 @@ export const fr: Dict = {
       'J’accepte de recevoir des e-mails sur cette campagne. Je peux me désinscrire à tout moment.',
     privacy: 'Lire la déclaration de confidentialité',
     submit: 'Me tenir au courant',
-    after: 'Vous recevrez un e-mail pour confirmer votre inscription.',
+    after:
+      'Vous recevrez ensuite un e-mail. Cliquez sur le bouton qu’il contient\u00a0: votre inscription ne compte qu’après ce clic.',
     honeypot: 'Laissez ce champ vide',
   },
   faq: {
@@ -230,8 +231,18 @@ export const fr: Dict = {
   },
   pages: {
     checkInbox: {
-      title: 'Vérifiez votre boîte mail',
-      text: 'Nous vous avons envoyé un e-mail. Cliquez sur le lien qu’il contient pour confirmer votre inscription. Rien reçu ? Regardez dans vos spams.',
+      title: 'Encore une étape\u00a0: confirmez votre adresse e-mail',
+      notYet: 'Votre inscription n’est pas encore terminée.',
+      steps: [
+        'Ouvrez l’e-mail de {sender}. Son objet est «\u00a0{subject}\u00a0».',
+        'Dans cet e-mail, cliquez sur le bouton «\u00a0{button}\u00a0». Votre inscription ne compte qu’après ce clic.',
+      ],
+      why: 'Nous vérifions ainsi que l’adresse est bien la vôtre.',
+      noEmail:
+        'Pas d’e-mail après quelques minutes\u00a0? Regardez dans vos spams ou courriers indésirables. Toujours rien\u00a0? Inscrivez-vous à nouveau, si possible avec une autre adresse e-mail.',
+      // Same words as the confirmation email (docs/emails), so people recognise it.
+      emailSubject: 'Confirmez votre inscription à la pétition DNS',
+      emailButton: 'Confirmer mon inscription',
     },
     confirmed: {
       title: 'Votre inscription est confirmée',

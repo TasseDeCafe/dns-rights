@@ -447,7 +447,9 @@ a:hover {
   border-radius: 0.75rem;
 }
 
-.not-signature {
+/* Yellow band for the one thing a visitor must not miss. */
+.not-signature,
+.notice {
   margin: 0 0 1.25rem;
   padding: 0.6rem 0.8rem;
   background: var(--yellow);
@@ -489,6 +491,12 @@ a:hover {
   height: 1.4rem;
   margin: 0.15rem 0 0;
   accent-color: var(--ink);
+}
+
+/* What happens after the button: the signup only counts once the email is confirmed. */
+.signup .after {
+  margin: 0.9rem 0 0;
+  font-weight: 600;
 }
 
 /* ---------- FAQ ---------- */
