@@ -13,4 +13,5 @@ One line per deviation from the brief (`docs/brief.md`), newest last.
 - 2026-12-11: Walkthrough screenshots are omitted rather than shown as placeholders until the owner supplies them.
 - 2026-12-11: The petitions platform is petitions.lachambre.be (Drupal 11), not the Decidim addresses in the brief. Dutch and French petition pages have different, translated addresses, so the one switch value became two (PETITION_URL_NL, PETITION_URL_FR); setting either one switches the site to live mode.
 - 2026-12-11: The Decidim GraphQL counter idea does not apply to the real platform; the automatic counter needs a new approach (the petition page shows totals per region).
-- 2026-12-11: Server is an OVH Public Cloud instance (d2-2, Gravelines) in the owner's OVH account: OVH VPS had no stock in EU datacenters with anti-DDoS, and one provider keeps billing simple.
+- 2026-12-11: Server is a Hetzner Cloud CX23 in Falkenstein (Germany): OVH VPS had no stock in EU datacenters with anti-DDoS, and OVH's Public Cloud checkout refused the owner's card. Domains and DNS stay at OVH.
+- 2026-12-11: Staging (staging.dnspetition.be, noindex, signups only logged) and production share one server, one Caddy and separate API processes; public build settings live in deploy/env/<env>.env so the owner can switch to live mode by editing one committed file.

@@ -5,7 +5,7 @@
 	admin off
 }
 
-import /etc/caddy/caddy/*.caddy
+import /etc/caddy/snippets/*.caddy
 
 :8080 {
 	import site /srv/prelaunch api:8787

@@ -8,7 +8,7 @@ services:
       - "18081:8081"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - ../deploy/caddy:/etc/caddy/caddy:ro
+      - ../deploy/caddy/snippets:/etc/caddy/snippets:ro
       - ../apps/site/dist-e2e/prelaunch:/srv/prelaunch:ro
       - ../apps/site/dist-e2e/live:/srv/live:ro
     depends_on:

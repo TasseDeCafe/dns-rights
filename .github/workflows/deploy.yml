@@ -1,9 +1,11 @@
 name: Deploy
 
-# Staging deploys on every push to main. Production deploys only when started by
-# hand, and the "production" environment requires the owner's approval.
-# The daily run rebuilds production so the server-rendered countdown stays right
-# for visitors without JavaScript.
+# Staging deploys on every push to main.
+# Production deploys only when started by hand (Actions → Deploy → Run workflow),
+# plus a nightly rebuild once production is live (PRODUCTION_LIVE=true) so the
+# server-rendered countdown stays right for visitors without JavaScript.
+# Off until the repository variable DEPLOY_ENABLED is "true" (see README, "Deploys
+# from GitHub"). Until then, deploy from the owner's Mac: scripts/deploy.sh staging
 on:
   push:
     branches: [main]
@@ -23,8 +25,9 @@ concurrency:
 
 jobs:
   deploy:
-    # Off until the server exists: set the repository variable DEPLOY_ENABLED=true.
-    if: vars.DEPLOY_ENABLED == 'true'
+    if: >-
+      vars.DEPLOY_ENABLED == 'true' &&
+      (github.event_name != 'schedule' || vars.PRODUCTION_LIVE == 'true')
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment || (github.event_name == 'schedule' && 'production') || 'staging' }}
     steps:
@@ -36,40 +39,15 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
-      - name: Build
-        run: pnpm build
-        env:
-          SITE_URL: ${{ vars.SITE_URL }}
-          PETITION_URL_NL: ${{ vars.PETITION_URL_NL }}
-          PETITION_URL_FR: ${{ vars.PETITION_URL_FR }}
-          OWNER_NAME: ${{ vars.OWNER_NAME }}
-          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
-          REQUIRE_OWNER: "true"
-      - name: Upload and restart
+      - name: SSH access to the server
         env:
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          SSH_HOST: ${{ vars.DEPLOY_HOST }}
-          SSH_USER: ${{ vars.DEPLOY_USER }}
           KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
-          APP_DIR: ${{ vars.DEPLOY_DIR }}
+          HOST: ${{ vars.DEPLOY_HOST }}
         run: |
           install -m 700 -d ~/.ssh
-          echo "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
-          echo "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          target="$SSH_USER@$SSH_HOST"
-          release="site-$(date +%Y%m%d%H%M%S)"
-          # Upload the new site next to the old one, then switch atomically.
-          rsync -az --delete apps/site/dist/ "$target:$APP_DIR/releases/$release/"
-          rsync -az deploy/Caddyfile deploy/docker-compose.yml "$target:$APP_DIR/"
-          rsync -az --delete deploy/caddy/ "$target:$APP_DIR/caddy/"
-          rsync -az apps/api/dist/server.js "$target:$APP_DIR/api/server.js"
-          ssh "$target" "cd $APP_DIR \
-            && ln -sfn $release releases/current.new && mv -T releases/current.new releases/current \
-            && docker compose up -d --remove-orphans \
-            && docker compose restart api \
-            && ls -1dt releases/site-* | tail -n +6 | xargs -r rm -rf"
-      - name: Smoke test
-        run: |
-          curl -fsS "${{ vars.SITE_URL }}/api/health"
-          curl -fsS -o /dev/null "${{ vars.SITE_URL }}/nl/"
-          curl -fsS -o /dev/null "${{ vars.SITE_URL }}/fr/"
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf 'Host dnspetition\n  HostName %s\n  User deploy\n  IdentityFile ~/.ssh/deploy\n  IdentitiesOnly yes\n' "$HOST" > ~/.ssh/config
+      - name: Deploy
+        run: scripts/deploy.sh "${{ inputs.environment || (github.event_name == 'schedule' && 'production') || 'staging' }}"

@@ -1,0 +1,9 @@
+# dnspetition.be: deployed by hand with the owner's approval.
+dnspetition.be {
+	import hsts
+	import site /srv/releases/production/current api-production:8787
+}
+
+www.dnspetition.be, dnspetitie.be, www.dnspetitie.be {
+	redir https://dnspetition.be{uri} permanent
+}

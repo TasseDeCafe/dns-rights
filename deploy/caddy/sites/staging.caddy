@@ -1,0 +1,5 @@
+# staging.dnspetition.be: every push to main. Not indexed; signups are only logged.
+staging.dnspetition.be {
+	header X-Robots-Tag "noindex, nofollow"
+	import site /srv/releases/staging/current api-staging:8787
+}

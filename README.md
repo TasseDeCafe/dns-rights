@@ -15,14 +15,14 @@ platform. It never collects signatures itself.
 
 ### Switch to live mode when the Chamber publishes the petition
 
-1. In GitHub: **Settings → Environments → production → Variables**, set
-   `PETITION_URL_NL` and `PETITION_URL_FR` to the petition's Dutch and French pages on
-   petitions.lachambre.be (switch the language on the petition page to get the other
+1. On GitHub, edit `deploy/env/production.env` (pencil icon) and paste the petition's
+   Dutch and French pages on petitions.lachambre.be into `PETITION_URL_NL` and
+   `PETITION_URL_FR` (switch the language on the petition page to get the other
    address). Setting just one already works: both languages then link to it.
-2. **Actions → Deploy → Run workflow → production**, then approve the run.
+2. Commit, then deploy production (see "Deployment").
 
 Every call to action now says "Sign on the Chamber's website" and links to the petition.
-Do the same on the `staging` environment first if you want to check it.
+To preview live mode first, do the same in `deploy/env/staging.env`.
 
 ### Update the signature counter
 
@@ -32,7 +32,7 @@ Edit `apps/site/src/data/signatures.json` on GitHub (pencil icon) and commit to 
 { "updated": "2027-01-10", "total": 1234, "regions": { "flanders": 700, "wallonia": 400, "brussels": 134 } }
 ```
 
-Then run the production deploy as above. A typo fails the build instead of showing a
+Then deploy production (see "Deployment"). A typo fails the build instead of showing a
 wrong number.
 
 ### Change the text
@@ -57,31 +57,30 @@ link check on every push and pull request.
 
 ## Deployment
 
-### One-time server setup (OVH Public Cloud, about €6 per month)
+One Hetzner Cloud server (CX23, Falkenstein, Ubuntu 26.04, about €6.50 a month) runs
+Caddy and the signup API for both environments:
 
-1. Create an Ubuntu 26.04 instance (d2-2, region Gravelines) in the Public Cloud project
-   with the SSH key `~/.ssh/dnspetition_ed25519.pub`. Allow ports 22, 80 and 443.
-2. Install Docker, create a `deploy` user in the `docker` group and the app directory:
-   ```sh
-   apt-get update && apt-get install -y docker.io docker-compose-v2 rsync
-   adduser --disabled-password deploy && usermod -aG docker deploy
-   install -d -o deploy -g deploy /opt/dns-rights/releases /opt/dns-rights/api
-   ```
-3. Create `/opt/dns-rights/.env` (owned by `deploy`, mode 600) with `SITE_DOMAIN`,
-   `ACME_EMAIL`, `SITE_ORIGIN`, `MAIL_PROVIDER=brevo` and the `BREVO_*` values
-   (see `.env.example`).
-4. Point the domain's `A`/`AAAA` records (and `www`) at the server. Caddy gets TLS
-   certificates automatically.
-5. In GitHub, create the environments `staging` and `production` (production with
-   "Required reviewers": you). In each, set the variables `SITE_URL`, `OWNER_NAME`,
-   `CONTACT_EMAIL`, `PETITION_URL_NL` and `PETITION_URL_FR` (empty for now), `DEPLOY_HOST`, `DEPLOY_USER`,
-   `DEPLOY_DIR` (`/opt/dns-rights`), `DEPLOY_KNOWN_HOSTS` (output of
-   `ssh-keyscan <host>`), and the secret `DEPLOY_SSH_KEY` (a key allowed for `deploy`).
-   Finally set the repository variable `DEPLOY_ENABLED=true`.
+| Environment | Address | Mail | Deployed |
+| --- | --- | --- | --- |
+| staging | https://staging.dnspetition.be (not indexed) | logged, never sent | every push to `main` |
+| production | https://dnspetition.be | Brevo double opt-in | by hand, with the owner's approval |
 
-Pushes to `main` then deploy to staging. Production deploys are started by hand and
-need your approval; a nightly run keeps the countdown correct for visitors without
-JavaScript. Each deploy keeps the last five releases on the server.
+`scripts/deploy.sh staging|production` builds with `deploy/env/<env>.env`, uploads a new
+release next to the old ones, switches it atomically and smoke-tests it. It needs the
+SSH alias `dnspetition` (user `deploy`, key `~/.ssh/dnspetition_ed25519`). The server's
+API settings live in `/opt/dns-rights/.env.staging` and `.env.production` (never in git).
+
+The server was created with `deploy/cloud-init.yaml` (deploy user, Docker, key-only SSH,
+automatic security updates) behind the Hetzner firewall `dnspetition-web`
+(ports 22, 80, 443). Manage it with `hcloud` (context `dnspetition`).
+
+### Deploys from GitHub
+
+`.github/workflows/deploy.yml` stays off until the repository variable `DEPLOY_ENABLED`
+is `true`. It needs a dedicated SSH key for GitHub (secret `DEPLOY_SSH_KEY`, its public
+half in the server's `~deploy/.ssh/authorized_keys`), and the variables `DEPLOY_HOST`
+and `DEPLOY_KNOWN_HOSTS` (output of `ssh-keyscan <host>`). Production stays manual; set
+`PRODUCTION_LIVE=true` after launch for the nightly rebuild.
 
 ### OVH API access (DNS, VPS, email redirects)
 

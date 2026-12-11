@@ -1,0 +1,5 @@
+# Campaign server: one Caddy for staging and production.
+# Each environment has its own file in sites/; the production one is only copied to
+# the server by the first production deploy (which the owner approves).
+import snippets/*.caddy
+import sites/*.caddy

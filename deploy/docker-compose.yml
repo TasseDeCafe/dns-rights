@@ -1,6 +1,8 @@
-# Runs on the server: Caddy (TLS, static files, headers) and the signup API.
-# The deploy workflow uploads each site build to ./releases/<id>, points
-# ./releases/current at it, and puts the API bundle in ./api.
+# Runs on the server in /opt/dns-rights (see scripts/deploy.sh):
+#   caddy/            Caddyfile, snippets/ and sites/ (one file per environment)
+#   releases/<env>/   one folder per site build; <env>/current points at the live one
+#   api/<env>.js      the signup API bundle per environment
+#   .env.<env>        API settings per environment (secrets, never in git)
 services:
   caddy:
     image: caddy:2-alpine
@@ -9,38 +11,41 @@ services:
       - "80:80"
       - "443:443"
       - "443:443/udp"
-    environment:
-      SITE_DOMAIN: ${SITE_DOMAIN:?set SITE_DOMAIN}
-      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL}
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./caddy:/etc/caddy/caddy:ro
-      # releases/current is a symlink to the live release; swapping it needs no restart.
+      - ./caddy:/etc/caddy:ro
       - ./releases:/srv/releases:ro
       - caddy_data:/data
       - caddy_config:/config
-    depends_on:
-      - api
 
-  api:
+  api-staging:
+    profiles: [staging]
     image: node:24-alpine
     restart: unless-stopped
     user: node
-    working_dir: /app
-    command: ["node", "server.js"]
-    env_file: .env
+    command: ["node", "/app/server.js"]
+    env_file: .env.staging
     environment:
       NODE_ENV: production
       HOST: 0.0.0.0
       PORT: 8787
     volumes:
-      - ./api/server.js:/app/server.js:ro
+      - ./api/staging.js:/app/server.js:ro
     read_only: true
-    healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8787/api/health"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
+
+  api-production:
+    profiles: [production]
+    image: node:24-alpine
+    restart: unless-stopped
+    user: node
+    command: ["node", "/app/server.js"]
+    env_file: .env.production
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 8787
+    volumes:
+      - ./api/production.js:/app/server.js:ro
+    read_only: true
 
 volumes:
   caddy_data:
