@@ -25,8 +25,8 @@ export const nl = {
   hero: {
     // fact: cf-cutoff
     title: 'Op 2 januari verdwijnt een van de telefoonboeken van het internet uit België.',
-    // fact: cf-cutoff, cf-court-order
-    lead: 'Voor je een website of app opent, zoekt je toestel eerst het adres op in een soort telefoonboek. Na een gerechtelijk bevel stopt het telefoonboek van Cloudflare (1.1.1.1) in België: wie het gebruikt, ziet websites en apps niet meer laden. Wij vragen de Kamer om de regels te veranderen.',
+    // fact: cf-cutoff, cf-court-order, cisco-cutoff
+    lead: 'Voor je een website of app opent, zoekt je toestel eerst het adres op in een soort telefoonboek. Na een gerechtelijk bevel stopt het telefoonboek van Cloudflare (1.1.1.1) in België: wie het gebruikt, ziet websites en apps niet meer laden. Dat van Cisco (OpenDNS) stopt al op 17 december. Wij vragen de Kamer om de regels te veranderen.',
     // fact: cf-cutoff
     lookupCaption: 'Met het telefoonboek van Cloudflare, vanaf 2 januari',
     lookupRows: [
@@ -57,6 +57,8 @@ export const nl = {
       'Op vraag van rechthebbenden heeft een Brusselse rechtbank drie uitgevers van zulke telefoonboeken, Cloudflare, Google en Cisco, bevolen om bepaalde websites eruit te schrappen. Het gaat om websites die van piraterij beschuldigd worden. Wie het bevel niet uitvoert, riskeert een dwangsom van 100.000 euro per dag.',
       // fact: cf-ex-parte, cf-cutoff
       'Volgens Cloudflare werd het bevel in maart 2025 gegeven zonder dat Cloudflare gehoord werd. Het is in beroep gegaan, maar de dwangsommen beginnen al in januari, voor dat beroep behandeld wordt. Daarom stopt Cloudflare op 2 januari 2027 met zijn telefoonboek in België.',
+      // fact: cisco-cutoff, cisco-appeal
+      'Ook Cisco stopt. Volgens Cisco is zijn telefoonboek OpenDNS vanaf 17 december 2026 niet meer beschikbaar in België, door een Belgisch gerechtelijk bevel om bepaalde websites te blokkeren. Cisco is eveneens in beroep gegaan.',
     ],
   },
   stance: {
@@ -136,9 +138,12 @@ export const nl = {
     button: 'Open de testpagina van Cloudflare',
     yes: 'Je gebruikt het telefoonboek van Cloudflare. Pas je instellingen aan vóór 2 januari.',
     no: 'Dit toestel gebruikt het niet, op dit netwerk. Hier hoef je niets te doen.',
+    // fact: cisco-cutoff
+    opendns:
+      'Gebruik je OpenDNS van Cisco? Dat werkt in België niet meer vanaf 17 december. De testpagina hierboven ziet dat niet: kijk in je instellingen, en staat OpenDNS daar, volg dan ook de stappen hieronder.',
     switchTitle: 'Zo los je het op',
     switchSteps: [
-      'Zet de DNS-instelling van je router, computer en smartphone op ‘automatisch’, of verwijder 1.1.1.1 als het daar ingevuld staat.',
+      'Zet de DNS-instelling van je router, computer en smartphone op ‘automatisch’, of verwijder 1.1.1.1 of de adressen van OpenDNS als ze daar ingevuld staan.',
       'Weet je niet hoe? Vraag het aan wie je internet geïnstalleerd heeft, of zoek op ‘DNS wijzigen’ met de naam van je toestel.',
       'Op het werk of op school? Vraag het aan je IT-dienst.',
     ],
@@ -189,8 +194,8 @@ export const nl = {
       },
       {
         q: 'Heeft de rechtbank het telefoonboek verboden?',
-        // fact: cf-court-order, cf-penalty, cf-cutoff
-        a: 'Nee. Ze heeft Cloudflare, Google en Cisco bevolen om bepaalde websites uit hun telefoonboek te schrappen, op straffe van 100.000 euro per dag. Cloudflare stopt daarop met zijn telefoonboek in België. Voor wie het gebruikt, komt dat neer op hetzelfde.',
+        // fact: cf-court-order, cf-penalty, cf-cutoff, cisco-cutoff
+        a: 'Nee. Ze heeft Cloudflare, Google en Cisco bevolen om bepaalde websites uit hun telefoonboek te schrappen, op straffe van 100.000 euro per dag. Cloudflare stopt daarop met zijn telefoonboek in België, en Cisco met OpenDNS. Voor wie ze gebruikt, komt dat neer op hetzelfde.',
       },
       {
         q: 'Wie zit achter deze site?',
@@ -218,14 +223,14 @@ export const nl = {
       },
       {
         q: 'Wat is DNS precies? (de technische uitleg)',
-        // fact: cf-court-order, cf-cutoff
-        a: 'DNS (Domain Name System) vertaalt domeinnamen zoals dnspetition.be naar de IP-adressen waarmee toestellen verbinding maken. Een DNS-resolver doet die opzoeking voor je toestel; 1.1.1.1 is de openbare resolver van Cloudflare. Het bevel verplicht Cloudflare, Google en Cisco om de websites uit het bevel te blokkeren via hun openbare resolvers. Vanaf 2 januari 2027 beantwoordt 1.1.1.1 geen verzoeken meer van IP-adressen die in België gelokaliseerd worden en krijgen gebruikers een DNS-fout.',
+        // fact: cf-court-order, cf-cutoff, cisco-cutoff
+        a: 'DNS (Domain Name System) vertaalt domeinnamen zoals dnspetition.be naar de IP-adressen waarmee toestellen verbinding maken. Een DNS-resolver doet die opzoeking voor je toestel; 1.1.1.1 is de openbare resolver van Cloudflare. Het bevel verplicht Cloudflare, Google en Cisco om de websites uit het bevel te blokkeren via hun openbare resolvers. Vanaf 2 januari 2027 beantwoordt 1.1.1.1 geen verzoeken meer van IP-adressen die in België gelokaliseerd worden en krijgen gebruikers een DNS-fout. Volgens Cisco is OpenDNS vanaf 17 december 2026 niet meer beschikbaar voor gebruikers in België.',
       },
     ],
   },
   footer: {
     runBy:
-      'Een onafhankelijk burgerinitiatief van {name}. Geen band met de Kamer, de overheid of Cloudflare.',
+      'Een onafhankelijk burgerinitiatief van {name}. Geen band met de Kamer, de overheid, Cloudflare of Cisco.',
     contact: 'Contact',
     privacy: 'Privacy',
     sources: 'Bronnen',
@@ -307,6 +312,9 @@ export const nl = {
           'Het petitieplatform van de Kamer bestaat in het Nederlands, het Frans en het Duits.',
         'petition-filed':
           'Deze petitie werd op 11 december 2026 ingediend op het platform van de Kamer, in het Frans, Nederlands en Duits, met een vraag om gehoord te worden.',
+        'cisco-cutoff':
+          'Cisco meldt dat zijn DNS-dienst OpenDNS vanaf 17 december 2026 niet meer beschikbaar is voor gebruikers in België, door een gerechtelijk bevel in België dat blokkeringsmaatregelen oplegt om de toegang tot bepaalde domeinen te verhinderen.',
+        'cisco-appeal': 'Cisco is tegen die beslissing in beroep gegaan; de procedure loopt nog.',
         'quad9-france':
           'Quad9, een Zwitserse non-profit DNS-resolver, kondigde aan dat het vanaf 24 november 2026 geen gebruikers in Frankrijk meer bedient, na een bevel van een Parijse rechtbank op vraag van beIN Sports.',
       },

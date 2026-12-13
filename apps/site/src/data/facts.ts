@@ -40,6 +40,12 @@ export const SOURCES = {
     // then (it will probably gain the petition number), see docs/petition-filing.md.
     published: '2026-12-11',
   },
+  cisco: {
+    title: 'OpenDNS Service Unavailable to Users In Belgium',
+    publisher: 'Cisco Community (Security Knowledge Base)',
+    url: 'https://community.cisco.com/t5/security-knowledge-base/opendns-service-unavailable-to-users-in-belgium/ta-p/5590519',
+    published: '2026-12-10',
+  },
   torrentfreak: {
     title: 'DNS Resolver Quad9 Will Leave France After Court Orders Piracy Blocking Penalty',
     publisher: 'TorrentFreak',
@@ -66,6 +72,10 @@ export const FACTS = {
   'platform-review': { source: 'platform', checked: '2026-12-11' },
   'platform-languages': { source: 'platform', checked: '2026-12-11' },
   'petition-filed': { source: 'filing', checked: '2026-12-11' },
+  // Checked by the owner on 2026-12-13 from a screenshot of the Cisco page (the page
+  // refuses automated fetches).
+  'cisco-cutoff': { source: 'cisco', checked: '2026-12-13' },
+  'cisco-appeal': { source: 'cisco', checked: '2026-12-13' },
   'quad9-france': { source: 'torrentfreak', checked: '2026-12-11' },
 } as const satisfies Record<string, { source: SourceId; checked: string | null }>;
 

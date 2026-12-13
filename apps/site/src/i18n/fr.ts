@@ -23,8 +23,8 @@ export const fr: Dict = {
   hero: {
     // fact: cf-cutoff
     title: 'Le 2 janvier, l’un des annuaires d’internet disparaît de Belgique.',
-    // fact: cf-cutoff, cf-court-order
-    lead: 'Avant d’ouvrir un site ou une application, votre appareil cherche son adresse dans une sorte d’annuaire. Après une décision de justice, l’annuaire de Cloudflare (1.1.1.1) s’arrête en Belgique : si vous l’utilisez, sites et applications ne se chargeront plus. Nous demandons à la Chambre de changer les règles.',
+    // fact: cf-cutoff, cf-court-order, cisco-cutoff
+    lead: 'Avant d’ouvrir un site ou une application, votre appareil cherche son adresse dans une sorte d’annuaire. Après une décision de justice, l’annuaire de Cloudflare (1.1.1.1) s’arrête en Belgique : si vous l’utilisez, sites et applications ne se chargeront plus. Celui de Cisco (OpenDNS) s’arrête dès le 17 décembre. Nous demandons à la Chambre de changer les règles.',
     // fact: cf-cutoff
     lookupCaption: 'Avec l’annuaire de Cloudflare, dès le 2 janvier',
     lookupRows: [
@@ -54,6 +54,8 @@ export const fr: Dict = {
       'À la demande d’ayants droit, un tribunal bruxellois a ordonné à trois éditeurs de ces annuaires, Cloudflare, Google et Cisco, d’en retirer certains sites web. Il s’agit de sites accusés de piratage. Celui qui n’exécute pas l’ordre risque une astreinte de 100 000 euros par jour.',
       // fact: cf-ex-parte, cf-cutoff
       'Selon Cloudflare, l’ordonnance a été rendue en mars 2025 sans que Cloudflare soit entendu. Cloudflare a fait appel, mais les astreintes commencent dès janvier, avant que l’appel soit examiné. Cloudflare arrête donc son annuaire en Belgique le 2 janvier 2027.',
+      // fact: cisco-cutoff, cisco-appeal
+      'Cisco s’arrête aussi. Selon Cisco, son annuaire OpenDNS n’est plus disponible en Belgique à partir du 17 décembre 2026, à cause d’une décision de justice belge qui impose de bloquer certains sites. Cisco a lui aussi fait appel.',
     ],
   },
   stance: {
@@ -132,9 +134,12 @@ export const fr: Dict = {
     button: 'Ouvrir la page de test de Cloudflare',
     yes: 'Vous utilisez l’annuaire de Cloudflare. Modifiez vos réglages avant le 2 janvier.',
     no: 'Cet appareil ne l’utilise pas, sur ce réseau. Rien à faire ici.',
+    // fact: cisco-cutoff
+    opendns:
+      'Vous utilisez OpenDNS de Cisco ? Il ne fonctionne plus en Belgique à partir du 17 décembre. La page de test ci-dessus ne le détecte pas : regardez vos réglages et, si OpenDNS y figure, suivez aussi les étapes ci-dessous.',
     switchTitle: 'Comment régler le problème',
     switchSteps: [
-      'Mettez le réglage DNS de votre box ou routeur, de votre ordinateur et de votre smartphone sur « automatique », ou supprimez 1.1.1.1 s’il y figure.',
+      'Mettez le réglage DNS de votre box ou routeur, de votre ordinateur et de votre smartphone sur « automatique », ou supprimez 1.1.1.1 ou les adresses d’OpenDNS s’ils y figurent.',
       'Vous ne savez pas comment faire ? Demandez à la personne qui a installé votre internet, ou cherchez « changer DNS » avec le nom de votre appareil.',
       'Au travail ou à l’école ? Demandez à votre service informatique.',
     ],
@@ -187,8 +192,8 @@ export const fr: Dict = {
       },
       {
         q: 'Le tribunal a-t-il interdit l’annuaire ?',
-        // fact: cf-court-order, cf-penalty, cf-cutoff
-        a: 'Non. Il a ordonné à Cloudflare, Google et Cisco de retirer certains sites de leur annuaire, sous peine de 100 000 euros par jour. Cloudflare arrête alors son annuaire en Belgique. Pour ceux qui l’utilisent, cela revient au même.',
+        // fact: cf-court-order, cf-penalty, cf-cutoff, cisco-cutoff
+        a: 'Non. Il a ordonné à Cloudflare, Google et Cisco de retirer certains sites de leur annuaire, sous peine de 100 000 euros par jour. Cloudflare arrête alors son annuaire en Belgique, et Cisco arrête OpenDNS. Pour ceux qui les utilisent, cela revient au même.',
       },
       {
         q: 'Qui est derrière ce site ?',
@@ -216,14 +221,14 @@ export const fr: Dict = {
       },
       {
         q: 'Qu’est-ce que le DNS, exactement ? (l’explication technique)',
-        // fact: cf-court-order, cf-cutoff
-        a: 'Le DNS (Domain Name System) traduit les noms de domaine comme dnspetition.be en adresses IP, avec lesquelles les appareils se connectent. Un résolveur DNS fait cette recherche pour votre appareil ; 1.1.1.1 est le résolveur public de Cloudflare. L’ordonnance oblige Cloudflare, Google et Cisco à bloquer les sites qu’elle vise via leurs résolveurs publics. À partir du 2 janvier 2027, 1.1.1.1 ne répond plus aux requêtes venant d’adresses IP géolocalisées en Belgique, et les utilisateurs reçoivent une erreur DNS.',
+        // fact: cf-court-order, cf-cutoff, cisco-cutoff
+        a: 'Le DNS (Domain Name System) traduit les noms de domaine comme dnspetition.be en adresses IP, avec lesquelles les appareils se connectent. Un résolveur DNS fait cette recherche pour votre appareil ; 1.1.1.1 est le résolveur public de Cloudflare. L’ordonnance oblige Cloudflare, Google et Cisco à bloquer les sites qu’elle vise via leurs résolveurs publics. À partir du 2 janvier 2027, 1.1.1.1 ne répond plus aux requêtes venant d’adresses IP géolocalisées en Belgique, et les utilisateurs reçoivent une erreur DNS. Selon Cisco, OpenDNS n’est plus disponible pour les utilisateurs en Belgique à partir du 17 décembre 2026.',
       },
     ],
   },
   footer: {
     runBy:
-      'Une initiative citoyenne indépendante de {name}. Sans lien avec la Chambre, les autorités ni Cloudflare.',
+      'Une initiative citoyenne indépendante de {name}. Sans lien avec la Chambre, les autorités, Cloudflare ni Cisco.',
     contact: 'Contact',
     privacy: 'Confidentialité',
     sources: 'Sources',
@@ -305,6 +310,10 @@ export const fr: Dict = {
           'La plateforme des pétitions de la Chambre existe en néerlandais, en français et en allemand.',
         'petition-filed':
           'Cette pétition a été déposée sur la plateforme de la Chambre le 11 décembre 2026, en français, en néerlandais et en allemand, avec une demande d’audition.',
+        'cisco-cutoff':
+          'Cisco indique que son service DNS OpenDNS n’est plus disponible pour les utilisateurs en Belgique à partir du 17 décembre 2026, en raison d’une décision de justice en Belgique qui impose des mesures de blocage pour empêcher l’accès à certains domaines.',
+        'cisco-appeal':
+          'Cisco a fait appel de cette décision ; la procédure est toujours en cours.',
         'quad9-france':
           'Quad9, un résolveur DNS suisse à but non lucratif, a annoncé qu’il ne servirait plus les utilisateurs en France à partir du 24 novembre 2026, après une décision d’un tribunal parisien demandée par beIN Sports.',
       },

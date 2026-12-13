@@ -24,8 +24,8 @@ export const en: Dict = {
   hero: {
     // fact: cf-cutoff
     title: 'On 2 January, one of the internet’s phone books disappears from Belgium.',
-    // fact: cf-cutoff, cf-court-order
-    lead: 'Before your device opens a website or an app, it looks up the address in a kind of phone book. After a court order, Cloudflare’s phone book (1.1.1.1) stops working in Belgium: if you use it, websites and apps will no longer load. We are asking the Belgian Chamber of Representatives to change the rules.',
+    // fact: cf-cutoff, cf-court-order, cisco-cutoff
+    lead: 'Before your device opens a website or an app, it looks up the address in a kind of phone book. After a court order, Cloudflare’s phone book (1.1.1.1) stops working in Belgium: if you use it, websites and apps will no longer load. Cisco’s (OpenDNS) stops even sooner, on 17 December. We are asking the Belgian Chamber of Representatives to change the rules.',
     // fact: cf-cutoff
     lookupCaption: 'With Cloudflare’s phone book, from 2 January',
     lookupRows: [
@@ -55,6 +55,8 @@ export const en: Dict = {
       'At the request of rights holders, a Brussels court ordered three providers of these phone books, Cloudflare, Google and Cisco, to remove certain websites from them. These are websites accused of piracy. Whoever does not comply risks a penalty of 100,000 euros a day.',
       // fact: cf-ex-parte, cf-cutoff
       'According to Cloudflare, the order was issued in March 2025 without Cloudflare being heard. Cloudflare has appealed, but the penalties start in January, before the appeal is heard. So Cloudflare stops its phone book in Belgium on 2 January 2027.',
+      // fact: cisco-cutoff, cisco-appeal
+      'Cisco is stopping too. According to Cisco, its phone book OpenDNS is no longer available in Belgium from 17 December 2026, because of a Belgian court order requiring it to block certain websites. Cisco has also appealed.',
     ],
   },
   stance: {
@@ -134,9 +136,12 @@ export const en: Dict = {
     button: 'Open Cloudflare’s test page',
     yes: 'You use Cloudflare’s phone book. Change your settings before 2 January.',
     no: 'This device doesn’t use it, on this network. Nothing to do here.',
+    // fact: cisco-cutoff
+    opendns:
+      'Do you use Cisco’s OpenDNS? It stops working in Belgium on 17 December. The test page above does not detect it: look at your settings, and if OpenDNS is there, follow the steps below too.',
     switchTitle: 'How to fix it',
     switchSteps: [
-      'Set the DNS setting of your modem or router, your computer and your smartphone to “automatic”, or remove 1.1.1.1 if it is listed.',
+      'Set the DNS setting of your modem or router, your computer and your smartphone to “automatic”, or remove 1.1.1.1 or the OpenDNS addresses if they are listed.',
       'Not sure how? Ask whoever set up your internet, or search for “change DNS” with the name of your device.',
       'At work or at school? Ask your IT department.',
     ],
@@ -187,8 +192,8 @@ export const en: Dict = {
       },
       {
         q: 'Did the court ban the phone book?',
-        // fact: cf-court-order, cf-penalty, cf-cutoff
-        a: 'No. It ordered Cloudflare, Google and Cisco to remove certain websites from their phone book, under penalty of 100,000 euros a day. Cloudflare is therefore stopping its phone book in Belgium. For the people who use it, the result is the same.',
+        // fact: cf-court-order, cf-penalty, cf-cutoff, cisco-cutoff
+        a: 'No. It ordered Cloudflare, Google and Cisco to remove certain websites from their phone book, under penalty of 100,000 euros a day. Cloudflare is therefore stopping its phone book in Belgium, and Cisco is stopping OpenDNS. For the people who use them, the result is the same.',
       },
       {
         q: 'Who is behind this website?',
@@ -216,14 +221,14 @@ export const en: Dict = {
       },
       {
         q: 'What is DNS, exactly? (the technical explanation)',
-        // fact: cf-court-order, cf-cutoff
-        a: 'DNS (the Domain Name System) translates domain names such as dnspetition.be into IP addresses, which devices use to connect. A DNS resolver does this lookup for your device; 1.1.1.1 is Cloudflare’s public resolver. The order requires Cloudflare, Google and Cisco to block the websites it targets through their public resolvers. From 2 January 2027, 1.1.1.1 no longer answers queries from IP addresses geolocated in Belgium, and users get a DNS error.',
+        // fact: cf-court-order, cf-cutoff, cisco-cutoff
+        a: 'DNS (the Domain Name System) translates domain names such as dnspetition.be into IP addresses, which devices use to connect. A DNS resolver does this lookup for your device; 1.1.1.1 is Cloudflare’s public resolver. The order requires Cloudflare, Google and Cisco to block the websites it targets through their public resolvers. From 2 January 2027, 1.1.1.1 no longer answers queries from IP addresses geolocated in Belgium, and users get a DNS error. According to Cisco, OpenDNS is no longer available to users in Belgium from 17 December 2026.',
       },
     ],
   },
   footer: {
     runBy:
-      'An independent citizens’ initiative by {name}. Not affiliated with the Chamber, the authorities or Cloudflare.',
+      'An independent citizens’ initiative by {name}. Not affiliated with the Chamber, the authorities, Cloudflare or Cisco.',
     contact: 'Contact',
     privacy: 'Privacy',
     sources: 'Sources',
@@ -305,6 +310,9 @@ export const en: Dict = {
           'The Chamber’s petitions platform is available in Dutch, French and German.',
         'petition-filed':
           'This petition was filed on the Chamber’s platform on 11 December 2026, in French, Dutch and German, with a request to be heard.',
+        'cisco-cutoff':
+          'Cisco says that its DNS service OpenDNS is no longer available to users in Belgium from 17 December 2026, because of a court order in Belgium requiring blocking measures to prevent access to certain domains.',
+        'cisco-appeal': 'Cisco has appealed this decision, and the legal proceedings are ongoing.',
         'quad9-france':
           'Quad9, a Swiss non-profit DNS resolver, announced that it would stop serving users in France from 24 November 2026, after a Paris court decision requested by beIN Sports.',
       },
