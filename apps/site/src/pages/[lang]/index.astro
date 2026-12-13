@@ -121,6 +121,7 @@ const n = (v: number) => formatNumber(lang, v);
         <div><dt lang="en">Yes</dt><dd>{d.dns.yes}</dd></div>
         <div><dt lang="en">No</dt><dd>{d.dns.no}</dd></div>
       </dl>
+      <p>{d.dns.opendns}</p>
       <h3>{d.dns.switchTitle}</h3>
       <ul class="plain-list">
         {d.dns.switchSteps.map((step) => <li>{step}</li>)}
